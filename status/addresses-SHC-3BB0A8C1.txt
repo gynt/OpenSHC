@@ -13407,7 +13407,7 @@ SHC_3BB0A8C1_0x0043A8E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0043A960 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0043A9F0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0043A9F0 | 66.7% | Register allocation
 
 SHC_3BB0A8C1_0x0043AF40 | 100.0% | Reimplemented
 
@@ -13481,7 +13481,7 @@ SHC_3BB0A8C1_0x0043C6A0 | 100.0% | Reimplemented, identical code; the loop-end c
 
 SHC_3BB0A8C1_0x0043C700 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0043C840 | 0.0% | Pending
+SHC_3BB0A8C1_0x0043C840 | 80.6% | Register allocation
 
 SHC_3BB0A8C1_0x0043C9F0 | 100.0% | Reimplemented
 
@@ -13505,7 +13505,7 @@ SHC_3BB0A8C1_0x0043D120 | 100.0% | Reimplemented, identical code; the loop-end c
 
 SHC_3BB0A8C1_0x0043D1D0 | 100.0% | Reimplemented, identical code; the loop-end compare (one past the table) is the next global's symbol in the original, unnamed in ours
 
-SHC_3BB0A8C1_0x0043D280 | 0.0% | Pending
+SHC_3BB0A8C1_0x0043D280 | 99.0% | Instruction scheduling
 
 SHC_3BB0A8C1_0x0043D420 | 100.0% | Reimplemented
 
@@ -17021,7 +17021,7 @@ SHC_3BB0A8C1_0x00455390 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004554A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00455540 | 0.0% | Pending
+SHC_3BB0A8C1_0x00455540 | 32.2% | Style pass, asm differs
 
 SHC_3BB0A8C1_0x004557B0 | 100.0% | Reimplemented
 
@@ -22249,7 +22249,7 @@ SHC_3BB0A8C1_0x0047BF20 | 97.5% | Reimplemented, but structural issue due to wro
 
 SHC_3BB0A8C1_0x0047C400 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0047C5D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0047C5D0 | 22.0% | Style pass, asm differs
 
 SHC_3BB0A8C1_0x0047C670 | 100.0% | Reimplemented
 
@@ -67895,7 +67895,7 @@ SHC_3BB0A8C1_0x0058099B | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00580A13 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00580A1D | 0.0% | Pending
+SHC_3BB0A8C1_0x00580A1D | 19.4% | Style pass, asm differs
 
 SHC_3BB0A8C1_0x00580A5A | 0.0% | Pending
 
