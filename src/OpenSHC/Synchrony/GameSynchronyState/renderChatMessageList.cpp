@@ -43,10 +43,10 @@ namespace Synchrony {
                             .ColorTable1[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor
                                     [this->DAT_ChatEventArray[this->chatMessageRenderIndex].subjectPlayer]]),
                     0, 0x13, FALSE, (iVar1 / 32) + 0x20);
+                char* message = this->DAT_ChatMessageArray[this->chatMessageRenderIndex];
                 iVar1 = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineTextUnk,
                     &DAT_TextManagerObject::instance.fontSizeClassArray[0x13])(
-                    this->DAT_ChatMessageArray[this->chatMessageRenderIndex], 0, 0,
-                    0x1ee - DAT_TextManagerObject::instance.currentXOffset_0x0, 0, 0, 1);
+                    message, 0, 0, 0x1ee - DAT_TextManagerObject::instance.currentXOffset_0x0, 0, 0, 1);
                 if (0x18 < iVar1) {
                     iVar1 = (DAT_ButtonBackgroundBlendStrength::instance + -0x20) * 0x20;
                     yPos = yPos + -0x12;
