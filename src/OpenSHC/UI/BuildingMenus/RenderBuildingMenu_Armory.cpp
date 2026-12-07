@@ -77,10 +77,10 @@ namespace UI {
         iVar6 = 0x10;
         color = 0;
         alignment = OpenSHC::Text::TTA_LEFT;
-        int iVar1 = DAT_MenuHandlerState::instance.y + 0x1fb;
-        iVar3 = DAT_MenuHandlerState::instance.y + 0x1d3;
         iVar4 = DAT_MenuHandlerState::instance.x + 0x1e;
         int iVar2 = DAT_MenuHandlerState::instance.x + 0x19;
+        int iVar1 = DAT_MenuHandlerState::instance.y + 0x1fb;
+        iVar3 = DAT_MenuHandlerState::instance.y + 0x1d3;
         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_ARMOURY, 0),
@@ -90,8 +90,8 @@ namespace UI {
         do {
             iVar2 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                         .currentResources[DAT_ArmoryMenuResourceTypes::instance[iVar5]];
-            iVar6 = _positionPtr->y + iVar1;
             iVar8 = _positionPtr->x + iVar4;
+            iVar6 = _positionPtr->y + iVar1;
             iVar3 = DAT_ArmoryMenuResourceIcons::instance[iVar5];
             if (iVar2 < 1) {
                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
@@ -102,11 +102,11 @@ namespace UI {
                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, iVar3, iVar8, iVar6);
             }
             if (DAT_MouseState::instance.leftClickStart != 0) {
-                iVar3 = DAT_ArmoryMenuResourceIcons::instance[iVar5];
+                iVar3 = DAT_ArmoryMenuResourceIcons::instance[iVar5] + GMFirstPictureIndex::instance[0x2e] - 1;
                 BVar7 = MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
                     _positionPtr->x + iVar4, _positionPtr->y + iVar1,
-                    (int)(DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[0x2e] + iVar3 + -1].width),
-                    (int)(DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[0x2e] + iVar3 + -1].height));
+                    (int)(DAT_GMImageHeaders::instance.imh[iVar3].width),
+                    (int)(DAT_GMImageHeaders::instance.imh[iVar3].height));
                 if ((BVar7 != FALSE)
                     && (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                             .buildingEntryInfos[BEIE_MARKETPLACE]
