@@ -19927,7 +19927,7 @@ SHC_3BB0A8C1_0x00465E60 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00465F20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00465F90 | 0.0% | Pending
+SHC_3BB0A8C1_0x00465F90 | 61.9% | Ported to main's headers, asm differs
 
 SHC_3BB0A8C1_0x004660B0 | 100.0% | Reimplemented
 
@@ -22369,7 +22369,7 @@ SHC_3BB0A8C1_0x0047E420 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0047E490 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0047E5B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0047E5B0 | 96.4% | Ported to main's headers, asm differs
 
 SHC_3BB0A8C1_0x0047E5D0 | 0.0% | Pending
 
@@ -22403,7 +22403,7 @@ SHC_3BB0A8C1_0x0047F7E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0047F860 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0047FB50 | 0.0% | Pending
+SHC_3BB0A8C1_0x0047FB50 | 84.1% | Ported to main's headers, asm differs
 
 SHC_3BB0A8C1_0x0047FBA0 | 0.0% | Pending
 
@@ -22421,7 +22421,7 @@ SHC_3BB0A8C1_0x004800B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004800E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00480210 | 0.0% | Pending
+SHC_3BB0A8C1_0x00480210 | 95.3% | Ported to main's headers, asm differs
 
 SHC_3BB0A8C1_0x00480440 | 100.0% | Reimplemented
 
@@ -22581,7 +22581,7 @@ SHC_3BB0A8C1_0x004834B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00483570 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00483850 | 0.0% | Pending
+SHC_3BB0A8C1_0x00483850 | 68.8% | Ported to main's headers, asm differs
 
 SHC_3BB0A8C1_0x00483A00 | 100.0% | Reimplemented
 
@@ -23181,11 +23181,11 @@ SHC_3BB0A8C1_0x0048C660 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0048C750 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0048C7B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0048C7B0 | 35.9% | Ported to main's headers, asm differs
 
 SHC_3BB0A8C1_0x0048CB00 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0048CC90 | 0.0% | Pending
+SHC_3BB0A8C1_0x0048CC90 | 58.8% | Ported to main's headers, asm differs
 
 SHC_3BB0A8C1_0x0048CCF0 | 0.0% | Pending
 
