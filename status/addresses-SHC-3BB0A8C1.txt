@@ -50459,7 +50459,7 @@ SHC_3BB0A8C1_0x005326F1 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x005326F2 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00532700 | 78.9% | Asm differs
+SHC_3BB0A8C1_0x00532700 | 93.2% | Asm differs: the arrow arms' shared push tail is kept in the harcher arm (tail merge at preencode, FgDoCommonTailMerge) where the original keeps it in the +30 arm, with either arm order; ballista arm ecx/edx swap
 
 SHC_3BB0A8C1_0x00532B40 | 0.0% | Pending
 
@@ -50801,7 +50801,7 @@ SHC_3BB0A8C1_0x005340F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00534130 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00534240 | 50.0% | Asm differs
+SHC_3BB0A8C1_0x00534240 | 59.3% | Asm differs: frame matches; the original zeroes ebx (direction counter, reused for the == 0 tests) and stores isNear before the early returns, keeps targetTile in ebp and the unit pointer in edi, and re-reads y for the second loop; declaring isNear/direction at the top reproduces the zero register but flips the allocation (49%)
 
 SHC_3BB0A8C1_0x00534380 | 100.0% | Reimplemented
 
@@ -51233,7 +51233,7 @@ SHC_3BB0A8C1_0x005371A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005371E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005371F0 | 57.6% | Style pass, asm differs
+SHC_3BB0A8C1_0x005371F0 | 75.3% | Asm differs: frame matches; the original keeps unitID*0x490 in ebp across the four navigability calls and reloads owner, ours spills it and gives ebp to the north tile (GlobalRegAlloc); the four direction loops share tails differently
 
 SHC_3BB0A8C1_0x00537700 | 100.0% | Reimplemented
 
@@ -61413,7 +61413,7 @@ SHC_3BB0A8C1_0x00549C70 | 100.0% | Reimplemented (counted: only the address labe
 
 SHC_3BB0A8C1_0x0054A770 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0054A7B0 | 67.2% | Style pass, asm differs
+SHC_3BB0A8C1_0x0054A7B0 | 77.1% | Asm differs: frame matches; after the enemy loop ours keeps a zero in ecx and compares lookForEnemy through it, the original compares immediates, jumps from the hunt path straight to the clamp (reusing esi) and computes the approach x*8/y*8 together; writing those shapes (early return, hoisted *8) is structurally closer but flips the global allocation (64-77%)
 
 SHC_3BB0A8C1_0x0054AA40 | 0.0% | Pending
 
