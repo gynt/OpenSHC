@@ -90,16 +90,15 @@ namespace UI {
         do {
             iVar2 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                         .currentResources[DAT_ArmoryMenuResourceTypes::instance[iVar5]];
-            iVar8 = _positionPtr->x + iVar4;
-            iVar6 = _positionPtr->y + iVar1;
-            iVar3 = DAT_ArmoryMenuResourceIcons::instance[iVar5];
             if (iVar2 < 1) {
                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
-                    DAT_TextureRenderCoreObject::ptr)(
-                    OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, iVar3, iVar8, iVar6, 0x10);
+                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2,
+                    DAT_ArmoryMenuResourceIcons::instance[iVar5], _positionPtr->x + iVar4, _positionPtr->y + iVar1,
+                    0x10);
             } else {
                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, iVar3, iVar8, iVar6);
+                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
+                    DAT_ArmoryMenuResourceIcons::instance[iVar5], _positionPtr->x + iVar4, _positionPtr->y + iVar1);
             }
             if (DAT_MouseState::instance.leftClickStart != 0) {
                 iVar3 = DAT_ArmoryMenuResourceIcons::instance[iVar5] + GMFirstPictureIndex::instance[0x2e] - 1;
