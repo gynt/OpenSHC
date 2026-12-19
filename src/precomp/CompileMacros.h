@@ -69,6 +69,11 @@
 // command carries one chunk and two parameters of 4 bytes.
 #define OPENSHC_MAP_HASH_CHUNK_BYTES (OPENSHC_MAP_TILES_COUNT / 128 * 4)
 
+// Maps and saves are read and written through a buffer that holds every section of the file, 6000000 bytes in the
+// original, which holds compressed sections where it can. The tile layers take 39 bytes a tile uncompressed, so each
+// tile a larger grid adds to the original's 80400 makes it 40 bytes larger.
+#define OPENSHC_MAP_FILE_BUFFER_SIZE (6000000 + (OPENSHC_MAP_TILES_COUNT - 80400) * 40)
+
 // The diamond needs an even grid and the sectors and heat-map cells a whole number of them per side. The map sizes a
 // game can be started with go up to 400 (MC_MAP_SIZE_400), and they have to fit.
 #if OPENSHC_MAP_SIZE % 10 != 0
