@@ -14,7 +14,7 @@ namespace Map {
         OpenSHC::Map::UpgradeMapLogicToVersion_Unknown2();
         OpenSHC::Map::UpgradeMapLogicToVersion_Unknown3();
         if (this->mapSize == 0) {
-            this->mapSize = MC_MAP_XY_LIMIT;
+            this->mapSize = MC_MAP_SIZE_400;
         }
         if (receivedMapVersion == packagerMapVersion) {
             return;

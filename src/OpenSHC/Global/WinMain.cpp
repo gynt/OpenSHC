@@ -197,8 +197,8 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     if (!DAT_GameSynchronyState.useTCPIP) {
         DAT_TileMapState.setupAllMapSections();
     }
-    DAT_TileMapState.mapSize = OpenSHC::Map::MC_MAP_XY_LIMIT;
-    DAT_TileMapState.resetHeightAndMapBorders(400);
+    DAT_TileMapState.mapSize = OpenSHC::Map::MC_MAP_SIZE_400;
+    DAT_TileMapState.resetHeightAndMapBorders(OpenSHC::Map::MC_MAP_SIZE_400);
     DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
     DAT_PathFindingState.updatePathLinkageLayerForEachBuildingAtEachTile();
     DAT_PathFindingState.updateSeparateAreaTileMap(1);
