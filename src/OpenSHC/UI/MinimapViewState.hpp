@@ -21,7 +21,7 @@ namespace UI {
 
 #pragma pack(push, 1)
 
-    // SIZE: 0x00061BF8 with the original's grid (OPENSHC_MAP_SIZE_ORIGINAL); the offsets below are that grid's too
+    // SIZE: 0x00061BF8
     class MinimapViewState {
     public:
         undefined4 needsRedraw; // 0x00000000 length: 4
@@ -43,7 +43,7 @@ namespace UI {
         int someMiniMapCounterTill4; // 0x00000040 length: 4
         ushort field_0x44[80000]; // 0x00000044 length: 160000
         ushort minimapPixelBuffer[80000]; // 0x00027144 length: 160000
-        short loadedMiniMap[OPENSHC_MAP_HALF][OPENSHC_MAP_HALF]; // 0x0004E244 length: 80000
+        short loadedMiniMap[200][200]; // 0x0004E244 length: 80000
         MapHeaderSection4IntStruct DAT_MapU4B64; // 0x00061AC4 length: 64
         int spawnMomentX[20]; // 0x00061B04 length: 80
         int spawnMomentY[20]; // 0x00061B54 length: 80
@@ -97,8 +97,7 @@ namespace UI {
         void renderMiniMapForSaving(int param_1, int param_2, int param_3, int param_4);
     };
 
-    static_assert_cpp98_obj(
-        OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL || sizeof(MinimapViewState) == 400376, MinimapViewState);
+    static_assert_cpp98_obj(sizeof(MinimapViewState) == 400376, MinimapViewState);
 
 #pragma pack(pop)
 
