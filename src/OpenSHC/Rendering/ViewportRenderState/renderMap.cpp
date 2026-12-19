@@ -2327,11 +2327,11 @@ namespace Rendering {
             }
             if (layerTileIndex == _viewportHeight) {
                 _vpWidthPlus1_1 = _viewportHeight;
-                alphaUnk = 200;
+                alphaUnk = OPENSHC_MAP_HALF; // a short row of the screen-point table
                 DAT_RenderMap_DrawSomeX = this->viewportState.unknownScreenXRelated + 16;
             } else {
                 _vpWidthPlus1_1 = _viewportHeight + 1;
-                alphaUnk = 201;
+                alphaUnk = OPENSHC_MAP_HALF + 1; // a long row
                 DAT_RenderMap_DrawSomeX = this->viewportState.unknownScreenXRelated;
             }
             if ((!_flatView) && (zoomColumnUnk = _zoomOffset, _zoomOffset < _vpWidthPlus1_1)) {
