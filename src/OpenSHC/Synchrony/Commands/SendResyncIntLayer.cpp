@@ -16,8 +16,9 @@ namespace Synchrony {
     void Commands::SendResyncIntLayer()
     {
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
-        // two parameters, the second being the chunk's number, and one chunk of the logic layer: 628 tiles, 2512 bytes
-        DAT_GameSynchronyState.DAT_CommandSize = 2520;
+        // two parameters, the second being the chunk's number, and one chunk of the logic layer:
+        // OPENSHC_MAP_HASH_CHUNK_BYTES / 4 tiles
+        DAT_GameSynchronyState.DAT_CommandSize = OPENSHC_MAP_HASH_CHUNK_BYTES + 8;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             DAT_GameSynchronyState.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam0,
@@ -27,8 +28,10 @@ namespace Synchrony {
                 4, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                &DAT_TileMapState.LogicLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 628], 2512,
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+                &DAT_TileMapState
+                    .LogicLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * (OPENSHC_MAP_HASH_CHUNK_BYTES / 4)],
+                OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             return;
         }
         // only the clients take the host's copy of the layer
@@ -40,9 +43,9 @@ namespace Synchrony {
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam1, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        int const chunkStart = DAT_GameSynchronyState.DAT_GameCommandParam1 * 628;
+        int const chunkStart = DAT_GameSynchronyState.DAT_GameCommandParam1 * (OPENSHC_MAP_HASH_CHUNK_BYTES / 4);
         OpenSHC::Synchrony::Commands::MemCopyFromParameter(
-            (char*)&DAT_TileMapState.LogicLayer[chunkStart], 2512, chunkStart);
+            (char*)&DAT_TileMapState.LogicLayer[chunkStart], OPENSHC_MAP_HASH_CHUNK_BYTES, chunkStart);
     }
 
 }

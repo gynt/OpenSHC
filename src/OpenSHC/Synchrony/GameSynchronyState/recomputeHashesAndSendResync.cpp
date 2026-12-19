@@ -134,100 +134,112 @@ namespace Synchrony {
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[5] = subTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID] += subTotal;
         subTotal = 0;
-        // every tile layer is hashed in blocks of 0x9d0 bytes
+        // every tile layer is hashed in a fixed number of chunks of OPENSHC_MAP_HASH_CHUNK_BYTES (0x9d0 on the
+        // original's grid)
         for (int row = 0; row < 128; row = row + 1) {
-            hash = DAT_DirectionAlgorithmState.computeHash(2512, DAT_TileMapState.LogicLayer + row * 628);
+            hash = DAT_DirectionAlgorithmState.computeHash(
+                OPENSHC_MAP_HASH_CHUNK_BYTES, DAT_TileMapState.LogicLayer + row * (OPENSHC_MAP_HASH_CHUNK_BYTES / 4));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0].componentArray[row] = hash;
         }
         for (int row = 0; row < 64; row = row + 1) {
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[1].componentArray[row] = 0;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[2].componentArray[row] = 0;
-            hash = DAT_DirectionAlgorithmState.computeHash(2512, (int*)(DAT_TileMapState.OrganismLayer + row * 1256));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.OrganismLayer + row * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[3].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(2512, (int*)(DAT_TileMapState.BuildingLayer + row * 1256));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.BuildingLayer + row * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[4].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(2512, (int*)(DAT_TileMapState.UnitLayer + row * 1256));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.UnitLayer + row * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[5].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(2512, (int*)(DAT_TileMapState.EntityLayer + row * 1256));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.EntityLayer + row * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[6].componentArray[row] = hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[7].componentArray[row] = 0;
-            hash = DAT_DirectionAlgorithmState.computeHash(
-                2512, (int*)(DAT_TileMapState.PathConnectionLayer + row * 1256));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.PathConnectionLayer + row * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[8].componentArray[row] = hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[9].componentArray[row] = 0;
         }
         for (int row = 0; row < 32; row = row + 1) {
-            hash = DAT_DirectionAlgorithmState.computeHash(2512, (int*)(DAT_TileMapState.DamageLayer + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.DamageLayer + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[10].componentArray[row] = hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[11].componentArray[row] = 0;
-            hash = DAT_DirectionAlgorithmState.computeMaskedBitAccumulator(
-                2512, (uint*)(DAT_TileMapState.WallOwnerLayer + row * 2512), 0x7070707);
+            hash = DAT_DirectionAlgorithmState.computeMaskedBitAccumulator(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (uint*)(DAT_TileMapState.WallOwnerLayer + row * OPENSHC_MAP_HASH_CHUNK_BYTES), 0x7070707);
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[12].componentArray[row] = hash;
-            hash
-                = DAT_DirectionAlgorithmState.computeHash(2512, (int*)(DAT_TileMapState.PathLinkageLayer + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.PathLinkageLayer + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[13].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(2512, (int*)(DAT_TileMapState.OccupancyLayer + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.OccupancyLayer + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[14].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(2512, (int*)(DAT_TileMapState.HeightLayer + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.HeightLayer + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[15].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(2512, (int*)(DAT_TileMapState.AIInfoLayer + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.AIInfoLayer + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[16].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(2512, (int*)(DAT_TileMapState.AIZoneLayer + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.AIZoneLayer + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[17].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(2512, (int*)(DAT_TileMapState.SEC_TileMap1104 + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.SEC_TileMap1104 + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[18].componentArray[row] = hash;
-            hash
-                = DAT_DirectionAlgorithmState.computeHash(2512, (int*)(DAT_TileMapState.unitDeathHeatMap + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.unitDeathHeatMap + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[19].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(
-                2512, (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[0] + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[0] + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[20].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(
-                2512, (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[1] + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[1] + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[21].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(
-                2512, (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[2] + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[2] + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[22].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(
-                2512, (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[3] + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[3] + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[23].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(
-                2512, (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[4] + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[4] + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[24].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(
-                2512, (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[5] + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[5] + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[25].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(
-                2512, (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[6] + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[6] + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[26].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(
-                2512, (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[7] + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[7] + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[27].componentArray[row] = hash;
-            hash = DAT_DirectionAlgorithmState.computeHash(
-                2512, (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[8] + row * 2512));
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_HASH_CHUNK_BYTES,
+                (int*)(DAT_TileMapState.SEC_PathfindingCostTileMap1105[8] + row * OPENSHC_MAP_HASH_CHUNK_BYTES));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[28].componentArray[row] = hash;
         }

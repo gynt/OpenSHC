@@ -15,8 +15,8 @@ namespace Synchrony {
     void Commands::ResyncShortLayer()
     {
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
-        // the layer's number, the chunk's number and one chunk of the layer: 1256 tiles, 2512 bytes
-        DAT_GameSynchronyState.DAT_CommandSize = 2520;
+        // the layer's number, the chunk's number and one chunk of the layer: OPENSHC_MAP_HASH_CHUNK_BYTES / 2 tiles
+        DAT_GameSynchronyState.DAT_CommandSize = OPENSHC_MAP_HASH_CHUNK_BYTES + 8;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             DAT_GameSynchronyState.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam0,
@@ -28,56 +28,65 @@ namespace Synchrony {
             switch (DAT_GameSynchronyState.DAT_GameCommandParam0) {
             case 1:
                 DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                    &DAT_TileMapState.RandomLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                    OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                    &DAT_TileMapState
+                        .RandomLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                    OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                     OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
                 break;
             case 2:
                 DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                    &DAT_TileMapState.WalkLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                    OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                    &DAT_TileMapState
+                        .WalkLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                    OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                     OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
                 break;
             case 3:
                 DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                    &DAT_TileMapState.OrganismLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                    OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                    &DAT_TileMapState.OrganismLayer[DAT_GameSynchronyState.DAT_GameCommandParam1
+                        * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                    OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                     OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
                 break;
             case 4:
                 DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                    &DAT_TileMapState.BuildingLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                    OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                    &DAT_TileMapState.BuildingLayer[DAT_GameSynchronyState.DAT_GameCommandParam1
+                        * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                    OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                     OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
                 break;
             case 5:
                 DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                    &DAT_TileMapState.UnitLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                    OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                    &DAT_TileMapState
+                        .UnitLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                    OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                     OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
                 break;
             case 6:
                 DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                    &DAT_TileMapState.EntityLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                    OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                    &DAT_TileMapState
+                        .EntityLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                    OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                     OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
                 break;
             case 7:
                 DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                    &DAT_TileMapState.CertainPathLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                    OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                    &DAT_TileMapState.CertainPathLayer[DAT_GameSynchronyState.DAT_GameCommandParam1
+                        * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                    OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                     OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
                 break;
             case 8:
                 DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                    &DAT_TileMapState.PathConnectionLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                    OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                    &DAT_TileMapState.PathConnectionLayer[DAT_GameSynchronyState.DAT_GameCommandParam1
+                        * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                    OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                     OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
                 break;
             case 9:
                 DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                    &DAT_TileMapState.MacroLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                    OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                    &DAT_TileMapState
+                        .MacroLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                    OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                     OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
                 break;
             }
@@ -95,48 +104,66 @@ namespace Synchrony {
         switch (DAT_GameSynchronyState.DAT_GameCommandParam0) {
         case 1:
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                &DAT_TileMapState.RandomLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+                &DAT_TileMapState
+                    .RandomLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
             break;
         case 2:
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                &DAT_TileMapState.WalkLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+                &DAT_TileMapState
+                    .WalkLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
             break;
         case 3:
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                &DAT_TileMapState.OrganismLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+                &DAT_TileMapState
+                    .OrganismLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
             break;
         case 4:
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                &DAT_TileMapState.BuildingLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+                &DAT_TileMapState
+                    .BuildingLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
             break;
         case 5:
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                &DAT_TileMapState.UnitLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+                &DAT_TileMapState
+                    .UnitLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
             break;
         case 6:
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                &DAT_TileMapState.EntityLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+                &DAT_TileMapState
+                    .EntityLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
             break;
         case 7:
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                &DAT_TileMapState.CertainPathLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+                &DAT_TileMapState.CertainPathLayer[DAT_GameSynchronyState.DAT_GameCommandParam1
+                    * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
             break;
         case 8:
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                &DAT_TileMapState.PathConnectionLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+                &DAT_TileMapState.PathConnectionLayer[DAT_GameSynchronyState.DAT_GameCommandParam1
+                    * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
             break;
         case 9:
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                &DAT_TileMapState.MacroLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * 1256], 2512,
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+                &DAT_TileMapState
+                    .MacroLayer[DAT_GameSynchronyState.DAT_GameCommandParam1 * (OPENSHC_MAP_HASH_CHUNK_BYTES / 2)],
+                OPENSHC_MAP_HASH_CHUNK_BYTES, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
             break;
         }
     }
