@@ -27,7 +27,7 @@ namespace UI {
             scale = 2;
         }
         int const columns = OpenSHC::Map::MC_MAP_XY_LIMIT / widthFactor * scale;
-        int const lastRow = scale * OpenSHC::Map::MC_MAP_SIZE_200;
+        int const lastRow = scale * OPENSHC_MAP_HALF;
         if (DAT_TileMapState.mapSize <= OpenSHC::Map::MC_MAP_SIZE_200) {
             firstRow = (OpenSHC::Map::MC_MAP_XY_LIMIT - OpenSHC::Map::MC_MAP_SIZE_200) / 2;
             divisor = 1;
@@ -106,6 +106,24 @@ namespace UI {
             }
             rowBase += rowLength;
         }
+#if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
+        // The positions are pixels of the saved preview, which shows a map of more than 200 tiles in 200 pixels
+        // starting at the map's first 400 tiles (renderMiniMapForSaving). On a larger grid that start is not the
+        // picture's, and a map larger than 400 tiles is drawn smaller (drawReducedPreview in drawMinimap.cpp).
+        if (DAT_TileMapState.mapSize > OpenSHC::Map::MC_MAP_SIZE_200) {
+            int const shown = DAT_TileMapState.mapSize > OpenSHC::Map::MC_MAP_SIZE_400 ? DAT_TileMapState.mapSize
+                                                                                       : OpenSHC::Map::MC_MAP_SIZE_400;
+            int const first = (OPENSHC_MAP_SIZE - shown) / 4;
+            for (int player = 0; player < countof(this->DAT_MapU4B64.keepPositions); ++player) {
+                if (this->DAT_MapU4B64.keepPositions[player].x != -1) {
+                    this->DAT_MapU4B64.keepPositions[player].x
+                        = (this->DAT_MapU4B64.keepPositions[player].x - first) * OpenSHC::Map::MC_MAP_SIZE_400 / shown;
+                    this->DAT_MapU4B64.keepPositions[player].y
+                        = (this->DAT_MapU4B64.keepPositions[player].y - first) * OpenSHC::Map::MC_MAP_SIZE_400 / shown;
+                }
+            }
+        }
+#endif
     }
 
 }

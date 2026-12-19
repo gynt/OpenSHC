@@ -39,6 +39,28 @@ namespace UI {
     // a row of the minimap picture (200 pixels) in bytes, named here for the assembly (it cannot name a qualified one)
     using OpenSHC::UI::Enums::MMC_BUFFER_ROW_BYTES;
 
+#if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
+    // The previews show the whole map at half size (MDF_HALF_SIZE): a pixel of the picture for every tile across and
+    // every other screen row, 200 pixels for the 400 tiles of the original's largest map. A larger map does not fit, so
+    // the preview steps through the picture instead. The units are left out.
+    static void drawReducedPreview(ushort const* picture, int xPos, int yPos, int width, int height)
+    {
+        int const mapSize = DAT_TileMapState.mapSize;
+        // the map's first pixel in the picture, in both directions
+        int const first = (OPENSHC_MAP_SIZE - mapSize) / 4;
+        for (int y = 0; y < height; ++y) {
+            ushort const* const source
+                = picture + (first + y * (mapSize / 2) / height) * (MMC_BUFFER_ROW_BYTES / sizeof(ushort)) + first;
+            ushort* const target = (ushort*)((byte*)DAT_PencilRenderCore.surfacePtr
+                                       + (yPos + y) * DAT_PencilRenderCore.horizontalByteSize)
+                + xPos;
+            for (int x = 0; x < width; ++x) {
+                target[x] = source[x * (mapSize / 2) / width];
+            }
+        }
+    }
+#endif
+
     // draws the minimap: the terrain picture, every unit as a dot in its player's colour, and the viewport's box
     // FUNCTION: STRONGHOLDCRUSADER 0x004B66C0
     void MinimapViewState::drawMinimap(int xPos, int yPos, int width, int height, uint flags, int xOffset, int yOffset,
@@ -110,6 +132,19 @@ namespace UI {
         if (flags & MDF_HALF_SIZE) {
             scale = 2;
         }
+#if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
+        if (intoPreview != 0 && DAT_TileMapState.mapSize > Map::MC_MAP_SIZE_400) {
+            if (intoPreview > 0) {
+                DAT_PencilRenderCore.surfacePtr = (ushort*)this->loadedMiniMap;
+                DAT_PencilRenderCore.horizontalByteSize = sizeof(this->loadedMiniMap[0]);
+                this->someMiniMapCounterTill4 = 0;
+            } else {
+                DAT_PencilRenderCore.setupPencilSurface();
+            }
+            drawReducedPreview(buffer, xPos, yPos, width, height);
+            return;
+        }
+#endif
         // a small map sits in the middle of the picture of the grid
         if (DAT_TileMapState.mapSize <= Map::MC_MAP_SIZE_200) {
             sourceColumnBase = (OPENSHC_MAP_SIZE - Map::MC_MAP_SIZE_200) / 2;

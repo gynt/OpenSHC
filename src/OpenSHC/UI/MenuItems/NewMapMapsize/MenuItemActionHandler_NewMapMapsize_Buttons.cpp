@@ -42,6 +42,13 @@ namespace UI {
             if (button <= 0) {
                 return;
             }
+#if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
+            // the fifth button makes a map of the whole grid, and goes on as the 400 button, which keeps mapSize
+            if (button == 5) {
+                mapSize = OPENSHC_MAP_SIZE;
+                button = 4;
+            }
+#endif
             if (button > 4) {
                 if (button == 7) {
                     DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_CUSTOM_SCENARIOS, 0);
@@ -65,7 +72,7 @@ namespace UI {
             DAT_TileMapState.field_0x55487c = 200;
             DAT_TileMapState.forceFullTileMapRedraw();
             DAT_GameState.processGameTick();
-            for (int row = 0; row < 40; ++row) {
+            for (int row = 0; row < OPENSHC_MAP_SECTORS_PER_SIDE; ++row) {
                 DAT_WildlifeState.updateWildlifeGrid(row);
             }
             DAT_WildlifeState.updateWildlife();

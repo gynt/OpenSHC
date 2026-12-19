@@ -79,6 +79,11 @@ namespace UI {
             case 1:
                 mapSize = OpenSHC::Map::MC_MAP_SIZE_160;
                 break;
+#if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
+            case 5:
+                mapSize = OPENSHC_MAP_SIZE;
+                break;
+#endif
             }
             char sizeText[20];
             // "%dx%d"

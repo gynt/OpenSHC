@@ -3274,6 +3274,10 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 75, 237 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 1073742175 }, 3 },
         { 33554435, { { 75, 307 } }, 0, 0, { 0 }, { 3 }, { 0 }, { 1073742176 }, 3 },
         { 33554435, { { 75, 377 } }, 0, 0, { 0 }, { 4 }, { 0 }, { 1073742177 }, 3 },
+#if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
+        // the whole grid, in the 400 button's picture
+        { 33554435, { { 75, 447 } }, 0, 0, { 0 }, { 5 }, { 0 }, { 1073742177 }, 3 },
+#endif
         { 33554435, { { 0, 450 } }, 0, 0, { 0 }, { 7 }, { 0 }, { 1073742173 }, 3 },
         { 102 } }, // MenuItems_NewMapMapsize
     { { 16777216, { { 0 } }, 0, 0,

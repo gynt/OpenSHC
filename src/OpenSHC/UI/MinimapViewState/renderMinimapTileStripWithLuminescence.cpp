@@ -45,7 +45,7 @@ namespace UI {
         int columnDivisor = 2;
         // The assembly below takes the buffer's address from this local.
         ushort* const buffer = this->field_0x44;
-        // the strip covers rows stripStart% .. stripStart + stripLength% of the 400 screen tile rows
+        // the strip covers rows stripStart% .. stripStart + stripLength% of the grid's screen tile rows
         // (int): the original divides signed (stripStart is a uint in the header).
         int const firstStripRow = (int)(stripStart * Map::MC_MAP_XY_LIMIT) / 100;
         int const endStripRow = (int)((stripStart + stripLength) * Map::MC_MAP_XY_LIMIT) / 100;
@@ -54,7 +54,8 @@ namespace UI {
             scale = 2;
         }
         int const columns = Map::MC_MAP_XY_LIMIT / widthFactor * scale;
-        int const rowCount = scale * Map::MC_MAP_SIZE_200;
+        // the grid's screen rows, every other one at half the size
+        int const rowCount = scale * OPENSHC_MAP_HALF;
         if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_565) {
             isRGB565 = TRUE;
         }

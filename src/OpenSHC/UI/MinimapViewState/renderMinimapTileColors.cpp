@@ -46,7 +46,7 @@ namespace UI {
         int rowBase = VC_SCREEN_POINT_TABLE_START;
         int scale = 1;
         int columnDivisor = 2;
-        // the strip covers rows stripStart% .. stripStart + stripLength% of the 400 screen tile rows
+        // the strip covers rows stripStart% .. stripStart + stripLength% of the grid's screen tile rows
         int const firstStripRow = stripStart * Map::MC_MAP_XY_LIMIT / 100;
         // (int) for a signed division (divided unsigned, the match is lost).
         int const endStripRow = (int)(stripStart + stripLength) * Map::MC_MAP_XY_LIMIT / 100;
@@ -55,7 +55,8 @@ namespace UI {
             scale = 2;
         }
         int const columns = Map::MC_MAP_XY_LIMIT / widthFactor * scale;
-        int const rowCount = scale * Map::MC_MAP_SIZE_200;
+        // the grid's screen rows, every other one at half the size
+        int const rowCount = scale * OPENSHC_MAP_HALF;
         if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_565) {
             isRGB565 = TRUE;
         }
