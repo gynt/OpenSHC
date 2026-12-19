@@ -13,6 +13,7 @@ About the OpenSHC Project
 - :doc:`Technical information <wiki/technical-information>`
 - :doc:`Matching tricks and why they should go <wiki/matching-tricks>`
 - :doc:`The order of the global constructors <wiki/initialization-order>`
+- :doc:`The size of the map <wiki/map-size>`
 
 Tutorials
 -------------
