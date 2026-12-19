@@ -40,7 +40,7 @@ set "PRESET=%~1"
 :: --- Split what follows the preset into the target and the configure options ---
 set "REST=!ARGS:*%PRESET%=!"
 :: a quoted preset leaves its closing quote behind; quotes are of no use without spaces
-set "REST=!REST:"=!"
+if defined REST set "REST=!REST:"=!"
 set "TARGET="
 set "CONFIGURE_ARGS="
 set "BUILD_DIR="
