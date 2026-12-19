@@ -180,26 +180,41 @@ On a grid larger than the original's (`OPENSHC_MAP_SIZE` above 400), the game ha
   `UpgradeMapLogicToVersion_102` copies the logic layer to the stack too (640 KB at 800); it runs before the lookup
   is built, not inside it. Moving both arrays off the stack would remove the need.
 - **Files of another grid.** Maps and saves store each layer by its `sizeof`, so the original's files have layers of
-  another size. A build of another size does not read them: `readMapOrSavFile` compares the logic layer's size with
-  its own, and in its place sets up an empty map of the whole grid. The original's maps are still listed, and
-  loading one gives that empty map.
+  another size. `readMapOrSavFile` compares the logic layer's size with its own. A map of the original's grid is
+  converted: it is centred in the larger grid, as the original centres a 160 or 200 tile map in its own, so the tile
+  at (x, y) moves to (x + 200, y + 200) at 800. Each tile layer is read into a buffer and copied row by row to its
+  place (the pathfinding costs of section 1105 are nine planes); the tiles around it are zero, and the random layer
+  gets random numbers there. Then the buildings, trees, rocks, units, entities, seagulls, moats, pitch ditches and
+  climb data move: tile coordinates by 200, micro positions (eight per tile) by 1600, and tile numbers to their new
+  tile. The wildlife grid (1034) and the AI heat maps (1114) are left out, `prepareMap` rebuilds the one and a map
+  has no heat yet. The map keeps its size from section 1050, so a 400 map plays as a 400 map in the middle of the
+  grid. A saved game of the original's grid is not converted, since its tribes, AI and attack state hold positions
+  too, nor is a file of any other grid: those still give an empty map of the whole grid.
+
+  Crusader DE did the same for its larger maps: it converts maps older than its version 0xD2 with the same offset and
+  the same fields for these structures (`FUN_180046030` and `FUN_180046150` in CrusaderDE.dll), and goes on to the
+  tribes, AI and attack state. It also gave the converted sections new IDs (1001 becomes 3003) to tell the formats
+  apart; OpenSHC tells them apart by the logic layer's size and keeps the IDs.
 
 At 800 this was tried in the game: a new map of the whole grid, edited in its far corners, saved and loaded again;
 two keeps placed in the editor, so the map shows in the skirmish list as a two-player map with its keeps on the
 preview; and a skirmish on it against an AI lord, who built a walled castle and recruited troops while the player
-built a granary. An original map chosen in the skirmish list starts on the empty map.
+built a granary. An original map, Close Encounters, played as a skirmish against an AI lord: the keeps, stockpiles,
+trees, rocks and animals stood in their places, and the lord built a walled castle, a quarry and orchards.
 
 `VC_MAP_SURFACE_HEIGHT` (2076) is not the grid's: its uses clamp a screen y in two building renderers.
 
 ## What a larger map still needs
 
-- **The original's maps.** Reading one into a larger grid needs a conversion that places the 400 diamond in the
-  middle of the larger one: the tile layers by row, and the buildings, units, trees and other objects moved by the
-  offset. Until then the lists could leave them out.
+- **The original's saved games.** Converting one also needs the tribes, the AI state and the attack information
+  moved, as Crusader DE does; their layouts differ from DE's, so its offsets do not carry over.
 - **The map-size settings.** `MapSizes`, `MC_MAP_SIZE_*`, the editor's quick map-type change and the settings that
   depend on the map size, such as `getCastleBuildRangeForMapSize`, know only 100 to 400.
 - **Narrow tile numbers and coordinates.** Some structures, commands and network packets keep a tile number or a
   coordinate in 16 bits or fewer. A tile number above 65535 or a coordinate above 32767 does not fit.
-- **Network packets.** The resync commands grow with the grid: a chunk of a tile layer is 10024 bytes at 800, and a
-  heat-map column has `OPENSHC_MAP_AI_CELLS_PER_SIDE` cells. They fit the command buffer, but whether the network
-  layer sends packets that large has not been checked, and a game between builds of different sizes cannot work.
+- **Network packets.** The resync commands grow with the grid: a chunk of a tile layer is 10024 bytes at 800, and the
+  heat-map hashes are `OPENSHC_MAP_AI_CELLS_PER_SIDE` cells. Checked in the code, not in a game: a chunk and its
+  eight bytes of header fit the packet's 60995 bytes and the 61100 bytes it is decoded into, and `transmitCommand`
+  sends it guaranteed, which DirectPlay splits up. The heat-map hashes are 320 bytes at 800, the size
+  `ShareDesyncedHashes` sets aside for them. The click commands send x and y in two bytes and tile numbers in four.
+  A game between builds of different sizes cannot work.
