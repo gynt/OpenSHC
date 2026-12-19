@@ -13,7 +13,7 @@ namespace AI {
     {
         int areaSizes[10000];
         DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(areaSizes), 0, areaSizes);
-        for (int tile = 0; tile < 80400; ++tile) {
+        for (int tile = 0; tile < OPENSHC_MAP_TILES_COUNT; ++tile) {
             int const areaID = (short)DAT_TileMapState.PathConnectionLayer[tile];
             if (areaID > 0) {
                 ++areaSizes[areaID];

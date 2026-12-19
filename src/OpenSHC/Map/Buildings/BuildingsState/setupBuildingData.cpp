@@ -73,10 +73,10 @@ namespace Map {
             if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
                 playerID_dup = 0;
             }
-            if (x > 399 || y > 399) {
+            if (x > OPENSHC_MAP_SIZE - 1 || y > OPENSHC_MAP_SIZE - 1) {
                 return 0;
             }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * OPENSHC_MAP_SIZE + x] == 0) {
                 return 0;
             }
 

@@ -73,7 +73,8 @@ namespace Map {
             for (int x = centerX - 8; x < xEnd; ++x) {
                 for (int y = yStart; y < yEnd; ++y) {
                     // Faithful to the original, which tests the map cell at (x, x) rather than (x, y)
-                    if ((uint)x <= 399 && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[x * 400 + x] != 0) {
+                    if ((uint)x <= OPENSHC_MAP_SIZE - 1
+                        && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[x * OPENSHC_MAP_SIZE + x] != 0) {
                         int unitID
                             = DAT_TileMapState.UnitLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x];
                         while (unitID != 0) {
@@ -144,8 +145,8 @@ namespace Map {
                                 + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y + SEC_RNG.currentNumber2 % 14
                                 - 7;
                             SEC_RNG.nextRandomNumber2();
-                            if ((uint)x > 399 || (uint)y > 399
-                                || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+                            if ((uint)x > OPENSHC_MAP_SIZE - 1 || (uint)y > OPENSHC_MAP_SIZE - 1
+                                || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * OPENSHC_MAP_SIZE + x] == 0) {
                                 continue;
                             }
                             int const unitArea

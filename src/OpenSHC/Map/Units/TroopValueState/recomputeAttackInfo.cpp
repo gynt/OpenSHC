@@ -125,7 +125,7 @@ namespace Map {
             DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.arch2ValuesArray), '\0',
                 (void*)((int)(DAT_TroopValueState.attackInfo.arch2ValuesArray)));
             int const _startCon = DAT_TroopValueState.attackInfo.startCon;
-            for (_tile = 0; _tile < 80400; _tile++) {
+            for (_tile = 0; _tile < OPENSHC_MAP_TILES_COUNT; _tile++) {
                 ushort const _unitID = DAT_TileMapState.UnitLayer[_tile];
                 _logic = DAT_TileMapState.LogicLayer[_tile];
                 if (_unitID

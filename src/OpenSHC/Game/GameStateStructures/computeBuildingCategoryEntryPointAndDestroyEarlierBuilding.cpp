@@ -119,16 +119,16 @@ namespace Game {
         if (entryX < 0) {
             return;
         }
-        if (entryX >= 400) {
+        if (entryX >= OPENSHC_MAP_SIZE) {
             return;
         }
         if (entryY < 0) {
             return;
         }
-        if (entryY >= 400) {
+        if (entryY >= OPENSHC_MAP_SIZE) {
             return;
         }
-        if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[entryY * 400 + entryX] != 0) {
+        if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[entryY * OPENSHC_MAP_SIZE + entryX] != 0) {
             int const tile = DAT_ViewportRenderState.translationMatrix[entryY].addXgetTile + entryX;
             this->playerDataArray[playerID].buildingEntryInfos[category].id = buildingID;
             this->playerDataArray[playerID].buildingEntryInfos[category].yEntry = entryY;

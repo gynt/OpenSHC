@@ -85,7 +85,7 @@ namespace Map {
                             = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].short_.yOffset + y;
                         this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = neighbour;
                         this->searchQueue.writeIndex++;
-                        if (this->searchQueue.writeIndex >= 80400) {
+                        if (this->searchQueue.writeIndex >= OPENSHC_MAP_TILES_COUNT) {
                             full = TRUE;
                             break;
                         }
@@ -94,7 +94,7 @@ namespace Map {
                         break;
                     }
                     this->searchQueue.readIndex++;
-                    if (this->searchQueue.readIndex >= 80400) {
+                    if (this->searchQueue.readIndex >= OPENSHC_MAP_TILES_COUNT) {
                         this->searchQueue.readIndex = 0;
                     }
                     if ((canReachKeep != 0 && this->searchQueue.writeIndex >= 2000)
@@ -142,7 +142,7 @@ namespace Map {
                         }
                     }
                     this->searchQueue.readIndex++;
-                    if (this->searchQueue.readIndex >= 80400) {
+                    if (this->searchQueue.readIndex >= OPENSHC_MAP_TILES_COUNT) {
                         this->searchQueue.readIndex = 0;
                     }
                 }

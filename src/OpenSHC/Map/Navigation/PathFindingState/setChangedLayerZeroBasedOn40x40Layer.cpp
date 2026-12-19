@@ -16,11 +16,11 @@ namespace Map {
             if (this->field_0x28 != 0 || flag_and_offset != 0) {
                 this->field_0x28 = 0;
                 this->mappingYRelated = 0;
-                this->yLimit = 399;
+                this->yLimit = OPENSHC_MAP_SIZE - 1;
                 DAT_TileMapState.someIndex = 0;
-                DAT_TileMapState.someLimit = 39;
+                DAT_TileMapState.someLimit = OPENSHC_MAP_SECTORS_PER_SIDE - 1;
                 DAT_TileMapState.someYLike = 0;
-                DAT_TileMapState.someYLikeLimit = 39;
+                DAT_TileMapState.someYLikeLimit = OPENSHC_MAP_SECTORS_PER_SIDE - 1;
                 return;
             }
             for (int sectionY = DAT_TileMapState.someIndex; sectionY <= DAT_TileMapState.someLimit; ++sectionY) {
@@ -30,12 +30,12 @@ namespace Map {
                         continue;
                     }
                     DAT_TileMapState.mapping40x40[sectionY][sectionX] = 0;
-                    for (int dy = 0; dy < 10; ++dy) {
-                        int const y = sectionY * 10 + dy;
-                        for (int dx = 0; dx < 10; ++dx) {
-                            int const x = sectionX * 10 + dx;
-                            if (x >= 0 && x < 400 && y >= 0 && y < 400
-                                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * 400 + x] != 0) {
+                    for (int dy = 0; dy < OPENSHC_MAP_SECTOR_SIZE; ++dy) {
+                        int const y = sectionY * OPENSHC_MAP_SECTOR_SIZE + dy;
+                        for (int dx = 0; dx < OPENSHC_MAP_SECTOR_SIZE; ++dx) {
+                            int const x = sectionX * OPENSHC_MAP_SECTOR_SIZE + dx;
+                            if (x >= 0 && x < OPENSHC_MAP_SIZE && y >= 0 && y < OPENSHC_MAP_SIZE
+                                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * OPENSHC_MAP_SIZE + x] != 0) {
                                 DAT_TileMapState
                                     .ChangedLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x] = 0;
                             }

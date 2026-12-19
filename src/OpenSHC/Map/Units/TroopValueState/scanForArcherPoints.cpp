@@ -33,7 +33,7 @@ namespace Map {
             } else {
                 _searchRadius = 10;
             }
-            for (int tile = 0; tile < 80400; ++tile) {
+            for (int tile = 0; tile < OPENSHC_MAP_TILES_COUNT; ++tile) {
                 if (DAT_TileMapState.AIInfoLayer[tile] == '') {
                     uint const y = (uint)DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
                     for (int _direction = 0; _direction < 4; ++_direction) {

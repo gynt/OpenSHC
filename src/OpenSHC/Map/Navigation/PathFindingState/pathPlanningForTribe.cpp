@@ -39,7 +39,8 @@ namespace Map {
             this->searchGeneration++;
             if (this->searchGeneration > 32000) {
                 this->searchGeneration = 1;
-                DAT_LowLevelMemory.fillMemory_ByteValue(160800, 0, (void*)((int)(DAT_TileMapState.WalkLayer)));
+                DAT_LowLevelMemory.fillMemory_ByteValue(
+                    sizeof(DAT_TileMapState.WalkLayer), 0, (void*)((int)(DAT_TileMapState.WalkLayer)));
             }
             unitCount *= 2;
             if (unitCount > 500) {

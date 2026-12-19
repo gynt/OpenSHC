@@ -39,7 +39,8 @@ namespace Map {
             this->searchGeneration++;
             if (32000 < this->searchGeneration) {
                 this->searchGeneration = 1;
-                DAT_LowLevelMemory.fillMemory_ByteValue(160800, '\0', (void*)((int)(DAT_TileMapState.WalkLayer)));
+                DAT_LowLevelMemory.fillMemory_ByteValue(
+                    sizeof(DAT_TileMapState.WalkLayer), '\0', (void*)((int)(DAT_TileMapState.WalkLayer)));
             }
             this->resultTile = 0;
             this->resultY = 0;
@@ -54,7 +55,7 @@ namespace Map {
                 }
                 while (_tracker_3 != _index_3) {
                     _tile_2 = _tileArray[_tracker_3];
-                    if (_tile_2 < 0 || _tile_2 >= 80400) {
+                    if (_tile_2 < 0 || _tile_2 >= OPENSHC_MAP_TILES_COUNT) {
                         break;
                     }
                     _y = _yArray[_tracker_3];
@@ -78,14 +79,14 @@ namespace Map {
                                     + _y;
                                 _tileArray[_index_3] = _currentTile;
                                 _index_3++;
-                                if (_index_3 >= 80400) {
+                                if (_index_3 >= OPENSHC_MAP_TILES_COUNT) {
                                     _index_3 = 0;
                                 }
                             }
                         }
                     }
                     _tracker_3++;
-                    if (_tracker_3 >= 80400) {
+                    if (_tracker_3 >= OPENSHC_MAP_TILES_COUNT) {
                         _tracker_3 = 0;
                     }
                 }

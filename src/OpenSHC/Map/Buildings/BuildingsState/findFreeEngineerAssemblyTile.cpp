@@ -66,8 +66,8 @@ namespace Map {
                     x = DAT_GameState.playerDataArray[playerID].engineersParadegroundLocations[i].x;
                     y = DAT_GameState.playerDataArray[playerID].engineersParadegroundLocations[i].y;
                 }
-                if ((uint)x > 399 || (uint)y > 399
-                    || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+                if ((uint)x > OPENSHC_MAP_SIZE - 1 || (uint)y > OPENSHC_MAP_SIZE - 1
+                    || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * OPENSHC_MAP_SIZE + x] == 0) {
                     continue;
                 }
                 int const occupantID

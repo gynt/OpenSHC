@@ -18,8 +18,8 @@ namespace Map {
         {
             uint const entryX = this->buildings[buildingID].buildingEntryX;
             uint const entryY = this->buildings[buildingID].buildingEntryY;
-            bool const onMap = entryX <= 399 && entryY <= 399
-                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[entryY * 400 + entryX] != 0;
+            bool const onMap = entryX <= OPENSHC_MAP_SIZE - 1 && entryY <= OPENSHC_MAP_SIZE - 1
+                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[entryY * OPENSHC_MAP_SIZE + entryX] != 0;
             if (!onMap) {
                 return FALSE;
             }
