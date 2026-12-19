@@ -201,6 +201,12 @@ if(OPENSHC_COMPATIBILITY)
     add_compile_definitions(OPENSHC_COMPATIBILITY)
 endif()
 
+# The width and height of the map grid; the original's is 400. src/precomp/CompileMacros.h derives every
+# size-dependent constant from it (docs/wiki/map-size.md). A build with another value no longer reads the original's
+# maps and saves, and reccmp only compares a build with 400.
+set(OPENSHC_MAP_SIZE 400 CACHE STRING "Width and height of the map grid (even, a multiple of 10, at least 400)")
+add_compile_definitions(OPENSHC_MAP_SIZE=${OPENSHC_MAP_SIZE})
+
 
 
 # Create the OpenSHC.exe target, should not require the game
