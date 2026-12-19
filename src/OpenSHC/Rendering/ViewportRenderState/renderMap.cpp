@@ -255,11 +255,11 @@ namespace Rendering {
         orientationZeroOffset:
             _visualTileOffset = 8;
         } else if (DAT_TileMapState.mapOrientation == 6) {
-            _visualTileOffset = 80408;
+            _visualTileOffset = OPENSHC_SCREEN_POINT_TABLE_START + OPENSHC_SCREEN_POINT_TABLE_SIZE;
         } else if (DAT_TileMapState.mapOrientation == 4) {
-            _visualTileOffset = 160808;
+            _visualTileOffset = OPENSHC_SCREEN_POINT_TABLE_START + 2 * OPENSHC_SCREEN_POINT_TABLE_SIZE;
         } else {
-            _visualTileOffset = 241208;
+            _visualTileOffset = OPENSHC_SCREEN_POINT_TABLE_START + 3 * OPENSHC_SCREEN_POINT_TABLE_SIZE;
             if (DAT_TileMapState.mapOrientation != 2)
                 goto orientationZeroOffset;
         }
@@ -283,9 +283,9 @@ namespace Rendering {
            ***
          */
 
-        rowStartTileUnk = layerTileIndex - 2 + _yOffset_01 * 401;
+        rowStartTileUnk = layerTileIndex - 2 + _yOffset_01 * OPENSHC_SCREEN_POINT_ROW_PAIR;
         this->resetBatchedRender();
-        _tile = this->screenPointToTileNumber[_yOffset_01 * 401 + layerTileIndex];
+        _tile = this->screenPointToTileNumber[_yOffset_01 * OPENSHC_SCREEN_POINT_ROW_PAIR + layerTileIndex];
         tileIndex = this->tileTranslationMatrix_YComponent[_tile];
         _tile -= this->translationMatrix[tileIndex].addXgetTile;
         offsetX = this->viewportState.someXOffset;

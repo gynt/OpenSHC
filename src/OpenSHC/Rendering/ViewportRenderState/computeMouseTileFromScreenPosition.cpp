@@ -59,11 +59,11 @@ namespace Rendering {
         if (DAT_TileMapState.mapOrientation == 0) {
             orientationBase = 8;
         } else if (DAT_TileMapState.mapOrientation == 6) {
-            orientationBase = 80408;
+            orientationBase = OPENSHC_SCREEN_POINT_TABLE_START + OPENSHC_SCREEN_POINT_TABLE_SIZE;
         } else if (DAT_TileMapState.mapOrientation == 4) {
-            orientationBase = 160808;
+            orientationBase = OPENSHC_SCREEN_POINT_TABLE_START + 2 * OPENSHC_SCREEN_POINT_TABLE_SIZE;
         } else if (DAT_TileMapState.mapOrientation == 2) {
-            orientationBase = 241208;
+            orientationBase = OPENSHC_SCREEN_POINT_TABLE_START + 3 * OPENSHC_SCREEN_POINT_TABLE_SIZE;
         }
         int probeOffset = probeScreenY - screenY;
         int probeDoubledY = probeScreenY * 2 + 8;
@@ -81,12 +81,12 @@ namespace Rendering {
                 int unclampedY = (this->viewportState.viewportY - this->windowY) + 8 + probeScreenY;
                 tileRowY = ((this->viewportState.viewportY % 16 - this->windowY) + probeScreenY - 8) & 0xf;
                 int unclampedX = (screenX - this->windowX) + this->viewportState.viewportX;
-                lookupIndex = (unclampedX / 32) + (unclampedY / 16) * 401 + orientationBase;
+                lookupIndex = (unclampedX / 32) + (unclampedY / 16) * OPENSHC_SCREEN_POINT_ROW_PAIR + orientationBase;
             } else {
                 int unclampedX = ((screenX * 2 + 160) - this->windowX) + this->viewportState.viewportX;
                 tileRowY = ((this->viewportState.viewportY % 16 - this->windowY) + probeDoubledY) & 0xf;
                 int unclampedY = (probeDoubledY - this->windowY) + this->viewportState.viewportY;
-                lookupIndex = (unclampedY / 16) * 401 + (unclampedX / 32) + orientationBase;
+                lookupIndex = (unclampedY / 16) * OPENSHC_SCREEN_POINT_ROW_PAIR + (unclampedX / 32) + orientationBase;
             }
 
             int quadrant = DAT_MapRenderDefinedData.field_0xc24[tileRowY][quadrantX];
@@ -95,7 +95,7 @@ namespace Rendering {
             } else if (quadrant == 2) {
                 lookupIndex += 201;
             } else if (quadrant == 3) {
-                lookupIndex += 401;
+                lookupIndex += OPENSHC_SCREEN_POINT_ROW_PAIR;
             }
 
             int tile = this->screenPointToTileNumber[lookupIndex];

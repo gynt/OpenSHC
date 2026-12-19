@@ -64,22 +64,22 @@ namespace UI {
         int maxX;
         int quarterMargin;
         int halfMargin;
-        // MC_MAP_SIZE_400 - mapSize written out each time (a local for it changes the stack slots), and the two
+        // OPENSHC_MAP_SIZE - mapSize written out each time (a local for it changes the stack slots), and the two
         // margins computed in both arms, as the original does (hoisted above the test, the frame grows by a slot)
         if (width < 200) {
-            quarterMargin = (Map::MC_MAP_SIZE_400 - mapSize) / 4;
+            quarterMargin = (OPENSHC_MAP_SIZE - mapSize) / 4;
             minX = quarterMargin + 1;
-            halfMargin = (Map::MC_MAP_SIZE_400 - mapSize) / 2;
+            halfMargin = (OPENSHC_MAP_SIZE - mapSize) / 2;
             minY = halfMargin + 2;
-            maxX = (Map::MC_MAP_SIZE_400 - halfMargin) / 2 - 2;
-            maxY = Map::MC_MAP_SIZE_400 - halfMargin;
+            maxX = (OPENSHC_MAP_SIZE - halfMargin) / 2 - 2;
+            maxY = OPENSHC_MAP_SIZE - halfMargin;
         } else {
-            quarterMargin = (Map::MC_MAP_SIZE_400 - mapSize) / 4;
-            halfMargin = (Map::MC_MAP_SIZE_400 - mapSize) / 2;
+            quarterMargin = (OPENSHC_MAP_SIZE - mapSize) / 4;
+            halfMargin = (OPENSHC_MAP_SIZE - mapSize) / 2;
             minX = quarterMargin;
             minY = halfMargin;
-            maxX = (Map::MC_MAP_SIZE_400 - halfMargin) / 2;
-            maxY = Map::MC_MAP_SIZE_400 - halfMargin;
+            maxX = (OPENSHC_MAP_SIZE - halfMargin) / 2;
+            maxY = OPENSHC_MAP_SIZE - halfMargin;
         }
         if (DAT_MiniMapDefinedData.cachedMapOrientation != DAT_TileMapState.mapOrientation) {
             this->setTileColorsDependingOnMapSize(0, 100);
@@ -110,10 +110,10 @@ namespace UI {
         if (flags & MDF_HALF_SIZE) {
             scale = 2;
         }
-        // a small map sits in the middle of the 400 by 400 picture
+        // a small map sits in the middle of the picture of the grid
         if (DAT_TileMapState.mapSize <= Map::MC_MAP_SIZE_200) {
-            sourceColumnBase = (Map::MC_MAP_SIZE_400 - Map::MC_MAP_SIZE_200) / 2;
-            sourceRowBase = (Map::MC_MAP_SIZE_400 - Map::MC_MAP_SIZE_200) / 2;
+            sourceColumnBase = (OPENSHC_MAP_SIZE - Map::MC_MAP_SIZE_200) / 2;
+            sourceRowBase = (OPENSHC_MAP_SIZE - Map::MC_MAP_SIZE_200) / 2;
         }
         this->width = width;
         this->height = height;

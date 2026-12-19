@@ -11,8 +11,8 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004B7600
     void MinimapViewState::renderMiniMapForSaving(int xPos, int yPos, int width, int height)
     {
-        int mapOffset = 400 - DAT_TileMapState.mapSize;
-        if (mapOffset == 400) {
+        int mapOffset = OPENSHC_MAP_SIZE - DAT_TileMapState.mapSize;
+        if (mapOffset == OPENSHC_MAP_SIZE) {
             mapOffset = 0;
         }
         // the viewport position in pixels (32 per tile across, 8 down), divided back into tiles as

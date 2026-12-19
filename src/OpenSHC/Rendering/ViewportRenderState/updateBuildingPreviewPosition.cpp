@@ -136,22 +136,22 @@ namespace Rendering {
         if (DAT_TileMapState.mapOrientation == 0) {
             orientationBase = 8;
         } else if (DAT_TileMapState.mapOrientation == 6) {
-            orientationBase = 80408;
+            orientationBase = OPENSHC_SCREEN_POINT_TABLE_START + OPENSHC_SCREEN_POINT_TABLE_SIZE;
         } else if (DAT_TileMapState.mapOrientation == 4) {
-            orientationBase = 160808;
+            orientationBase = OPENSHC_SCREEN_POINT_TABLE_START + 2 * OPENSHC_SCREEN_POINT_TABLE_SIZE;
         } else if (DAT_TileMapState.mapOrientation == 2) {
-            orientationBase = 241208;
+            orientationBase = OPENSHC_SCREEN_POINT_TABLE_START + 3 * OPENSHC_SCREEN_POINT_TABLE_SIZE;
         }
 
         int lookupIndex;
         if (this->viewportState.isZoomedOutUnk == 0) {
             int const unclampedY = (this->viewportState.viewportY - this->windowY) + mouseYScreenSpace + 8;
             int const unclampedX = (this->viewportState.viewportX - this->windowX) + mouseXScreenSpace;
-            lookupIndex = unclampedX / 32 + orientationBase + unclampedY / 16 * 401;
+            lookupIndex = unclampedX / 32 + orientationBase + unclampedY / 16 * OPENSHC_SCREEN_POINT_ROW_PAIR;
         } else {
             int const unclampedY = ((mouseYScreenSpace * 2 + 8) - this->windowY) + this->viewportState.viewportY;
             int const unclampedX = ((mouseXScreenSpace * 2 + 160) - this->windowX) + this->viewportState.viewportX;
-            lookupIndex = unclampedX / 32 + orientationBase + unclampedY / 16 * 401;
+            lookupIndex = unclampedX / 32 + orientationBase + unclampedY / 16 * OPENSHC_SCREEN_POINT_ROW_PAIR;
         }
         int quadrant = DAT_MapRenderDefinedData.field_0xc24[quadrantY][quadrantX];
         if (quadrant == 1) {
@@ -159,7 +159,7 @@ namespace Rendering {
         } else if (quadrant == 2) {
             lookupIndex += 201;
         } else if (quadrant == 3) {
-            lookupIndex += 401;
+            lookupIndex += OPENSHC_SCREEN_POINT_ROW_PAIR;
         }
 
         this->viewportState.mouseFlatTile = this->screenPointToTileNumber[lookupIndex];
@@ -207,11 +207,11 @@ namespace Rendering {
         if (DAT_TileMapState.mapOrientation == 0) {
             orientationBase = 8;
         } else if (DAT_TileMapState.mapOrientation == 6) {
-            orientationBase = 80408;
+            orientationBase = OPENSHC_SCREEN_POINT_TABLE_START + OPENSHC_SCREEN_POINT_TABLE_SIZE;
         } else if (DAT_TileMapState.mapOrientation == 4) {
-            orientationBase = 160808;
+            orientationBase = OPENSHC_SCREEN_POINT_TABLE_START + 2 * OPENSHC_SCREEN_POINT_TABLE_SIZE;
         } else if (DAT_TileMapState.mapOrientation == 2) {
-            orientationBase = 241208;
+            orientationBase = OPENSHC_SCREEN_POINT_TABLE_START + 3 * OPENSHC_SCREEN_POINT_TABLE_SIZE;
         }
 
         int zoomDivisor = 1;
@@ -233,13 +233,13 @@ namespace Rendering {
                 int probeY = (this->viewportState.viewportY - this->windowY) + 16 + probeScreenY;
                 int probeX = (this->viewportState.viewportX - this->windowX) + mouseXScreenSpace;
                 probeRowY = ((this->viewportState.viewportY % 16 - this->windowY) + probeScreenY) & 0xf;
-                probeIndex = (probeX / 32) + (probeY / 16) * 401 + orientationBase;
+                probeIndex = (probeX / 32) + (probeY / 16) * OPENSHC_SCREEN_POINT_ROW_PAIR + orientationBase;
             } else {
                 int probeX = ((mouseXScreenSpace * 2 + 160) - this->windowX) + this->viewportState.viewportX;
                 int const windowTop = this->windowY;
                 probeRowY = ((this->viewportState.viewportY % 16 - windowTop) + probeDoubledY) & 0xf;
                 int probeY = (this->viewportState.viewportY - windowTop) + probeDoubledY;
-                probeIndex = (probeY / 16) * 401 + (probeX / 32) + orientationBase;
+                probeIndex = (probeY / 16) * OPENSHC_SCREEN_POINT_ROW_PAIR + (probeX / 32) + orientationBase;
             }
 
             int probeQuadrant = DAT_MapRenderDefinedData.field_0xc24[probeRowY][quadrantX];
@@ -248,7 +248,7 @@ namespace Rendering {
             } else if (probeQuadrant == 2) {
                 probeIndex += 201;
             } else if (probeQuadrant == 3) {
-                probeIndex += 401;
+                probeIndex += OPENSHC_SCREEN_POINT_ROW_PAIR;
             }
 
             int probeTile = this->screenPointToTileNumber[probeIndex];

@@ -8,21 +8,21 @@ namespace OpenSHC {
 // FUNCTION: STRONGHOLDCRUSADER 0x004B2A60
 int Global::ViewportBasedTileNumber()
 {
-    // The four orientations' tables are 80400 entries apart; the original adds 8 here and takes it off again
-    // in the index below, so both stay.
+    // The four orientations' tables are OPENSHC_SCREEN_POINT_TABLE_SIZE entries apart; the original adds 8 here and
+    // takes it off again in the index below, so both stay.
     int orientationOffset = 8;
     if (DAT_TileMapState.mapOrientation != 0) {
         if (DAT_TileMapState.mapOrientation == 6) {
-            orientationOffset = 80408;
+            orientationOffset = OPENSHC_SCREEN_POINT_TABLE_START + OPENSHC_SCREEN_POINT_TABLE_SIZE;
         } else if (DAT_TileMapState.mapOrientation == 4) {
-            orientationOffset = 160808;
+            orientationOffset = OPENSHC_SCREEN_POINT_TABLE_START + 2 * OPENSHC_SCREEN_POINT_TABLE_SIZE;
         } else if (DAT_TileMapState.mapOrientation == 2) {
-            orientationOffset = 241208;
+            orientationOffset = OPENSHC_SCREEN_POINT_TABLE_START + 3 * OPENSHC_SCREEN_POINT_TABLE_SIZE;
         }
     }
     return DAT_ViewportRenderState.screenPointToTileNumber[DAT_ViewportRenderState.viewportState.viewportX / 32
         + (DAT_ViewportRenderState.viewportState.viewportY / 16 + DAT_ViewportRenderState.viewportState.mbr_0xb0 / 2)
-            * 401
+            * OPENSHC_SCREEN_POINT_ROW_PAIR
         + DAT_ViewportRenderState.viewportState.mbr_0xac + orientationOffset];
 }
 

@@ -1584,11 +1584,11 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 _screenOffset = 8;
                 if (DAT_TileMapState.mapOrientation) {
                     if (DAT_TileMapState.mapOrientation == 6) {
-                        _screenOffset = 80408;
+                        _screenOffset = OPENSHC_SCREEN_POINT_TABLE_START + OPENSHC_SCREEN_POINT_TABLE_SIZE;
                     } else if (DAT_TileMapState.mapOrientation == 4) {
-                        _screenOffset = 160808;
+                        _screenOffset = OPENSHC_SCREEN_POINT_TABLE_START + 2 * OPENSHC_SCREEN_POINT_TABLE_SIZE;
                     } else if (DAT_TileMapState.mapOrientation == 2) {
-                        _screenOffset = 241208;
+                        _screenOffset = OPENSHC_SCREEN_POINT_TABLE_START + 3 * OPENSHC_SCREEN_POINT_TABLE_SIZE;
                     }
                 }
                 DAT_GameState.playerDataArray[8].specialBuildingAssemblyPoints[wParam - 6]
@@ -1596,7 +1596,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                         + (DAT_ViewportRenderState.viewportState.viewportX / 32)
                         + (DAT_ViewportRenderState.viewportState.viewportY / 16
                               + DAT_ViewportRenderState.viewportState.mbr_0xb0 / 2)
-                            * 401
+                            * OPENSHC_SCREEN_POINT_ROW_PAIR
                         + DAT_ViewportRenderState.viewportState.mbr_0xac + _screenOffset);
             } else {
                 _tile = DAT_GameState.playerDataArray[8].specialBuildingAssemblyPoints[wParam - 6];

@@ -22,19 +22,21 @@ namespace UI {
             int const screenY = ((this->oneOrTwo * mouseY) / this->heightFactor + this->tileOffsetY) * 8;
             // The out parameters hold the screen point until the tile is known.
             *tileY = screenY;
-            // Four tables, 80400 entries apart (computed from the orientation: quick_diff 1.0000 -> 0.5507)
+            // Four tables, OPENSHC_SCREEN_POINT_TABLE_SIZE entries apart (computed from the orientation:
+            // quick_diff 1.0000
+            // -> 0.5507)
             if (DAT_TileMapState.mapOrientation == 0) {
                 // Set again, as in renderPreviewAtMouseLocation (without this arm: quick_diff 1.0000 -> 0.8714)
                 orientationOffset = 0;
             } else if (DAT_TileMapState.mapOrientation == 6) {
-                orientationOffset = 80400;
+                orientationOffset = OPENSHC_SCREEN_POINT_TABLE_SIZE;
             } else if (DAT_TileMapState.mapOrientation == 4) {
-                orientationOffset = 160800;
+                orientationOffset = 2 * OPENSHC_SCREEN_POINT_TABLE_SIZE;
             } else if (DAT_TileMapState.mapOrientation == 2) {
-                orientationOffset = 241200;
+                orientationOffset = 3 * OPENSHC_SCREEN_POINT_TABLE_SIZE;
             }
-            int const tile = DAT_ViewportRenderState
-                                 .screenPointToTileNumber[*tileX / 32 + screenY / 16 * 401 + orientationOffset + 2];
+            int const tile = DAT_ViewportRenderState.screenPointToTileNumber[*tileX / 32
+                + screenY / 16 * OPENSHC_SCREEN_POINT_ROW_PAIR + orientationOffset + 2];
             int const row = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
             *tileY = row;
             *tileX = tile - DAT_ViewportRenderState.translationMatrix[row].addXgetTile;

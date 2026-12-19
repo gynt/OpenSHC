@@ -16,15 +16,15 @@ namespace Rendering {
     // FUNCTION: STRONGHOLDCRUSADER 0x004E5C00
     void ViewportRenderState::setViewportBasedOnMapSize()
     {
-        int mapBorder = Map::MC_MAP_SIZE_400 - DAT_TileMapState.mapSize;
-        if (mapBorder == Map::MC_MAP_SIZE_400) {
+        int mapBorder = OPENSHC_MAP_SIZE - DAT_TileMapState.mapSize;
+        if (mapBorder == OPENSHC_MAP_SIZE) {
             mapBorder = 0;
         }
         mapBorder /= 2;
 
-        int maxViewportX = (((Map::MC_MAP_SIZE_400 - mapBorder) / 2 - this->viewportState.viewportHeight) + 4)
+        int maxViewportX = (((OPENSHC_MAP_SIZE - mapBorder) / 2 - this->viewportState.viewportHeight) + 4)
             * Enums::VC_TILE_PIXEL_WIDTH;
-        int maxViewportY = ((Map::MC_MAP_SIZE_400 + 1 - this->viewportState.viewportWidth) - mapBorder)
+        int maxViewportY = ((OPENSHC_MAP_SIZE + 1 - this->viewportState.viewportWidth) - mapBorder)
             * Enums::VC_TILE_ROW_PIXEL_HEIGHT;
         int minViewportX = (mapBorder / 2 + 1) * Enums::VC_TILE_PIXEL_WIDTH;
         int minViewportY = mapBorder * Enums::VC_TILE_ROW_PIXEL_HEIGHT + Enums::VC_TILE_PIXEL_HEIGHT;
