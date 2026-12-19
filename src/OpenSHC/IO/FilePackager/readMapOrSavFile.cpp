@@ -25,11 +25,309 @@
 #include "OpenSHC/Globals/TIME_ReceivedMessage_2.hpp"
 #if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
 #include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/Random/RNG.func.hpp"
+#include "OpenSHC/Globals/DAT_BuildingsState.hpp"
+#include "OpenSHC/Globals/DAT_EntityState.hpp"
+#include "OpenSHC/Globals/DAT_LandscapeState.hpp"
+#include "OpenSHC/Globals/DAT_PathFindingState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
+#include "OpenSHC/Globals/DAT_UnitsState.hpp"
+#include "OpenSHC/Globals/SEC_RNG.hpp"
 #endif
 
 namespace OpenSHC {
 namespace IO {
+
+#if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
+    // A map of the original's 400 tile grid is centred in the larger grid, as the original centres a 160 or 200 tile
+    // map in its own: the tile at (x, y) moves to (x + gridShift, y + gridShift). Crusader DE converts its maps the same
+    // way (its map version 0xD2).
+    namespace {
+        int const originalHalf = OPENSHC_MAP_SIZE_ORIGINAL / 2;
+        int const originalTilesCount = 2 * originalHalf * (originalHalf + 1);
+        int const gridShift = (OPENSHC_MAP_SIZE - OPENSHC_MAP_SIZE_ORIGINAL) / 2;
+        // micro positions have eight steps per tile
+        int const microShift = gridShift * 8;
+
+        // The tiles are numbered row by row through the diamond: the rows grow by two tiles down to the middle, then
+        // shrink again.
+        int firstTileOfRow(int row, int size)
+        {
+            int const half = size / 2;
+            if (row <= half) {
+                return row * (row + 1);
+            }
+            return half * (half + 1) + (row - half) * (2 * size - half - row + 1);
+        }
+
+        int firstColumnOfRow(int row, int size)
+        {
+            int const half = size / 2;
+            return row < half ? half - 1 - row : row - half;
+        }
+
+        int convertOriginalTile(int tile)
+        {
+            if (tile < 0 || tile >= originalTilesCount) {
+                return tile;
+            }
+            int row = 0;
+            int lastRow = OPENSHC_MAP_SIZE_ORIGINAL - 1;
+            while (row < lastRow) {
+                int const middle = (row + lastRow + 1) / 2;
+                if (firstTileOfRow(middle, OPENSHC_MAP_SIZE_ORIGINAL) <= tile) {
+                    row = middle;
+                } else {
+                    lastRow = middle - 1;
+                }
+            }
+            int const x = firstColumnOfRow(row, OPENSHC_MAP_SIZE_ORIGINAL) + tile
+                - firstTileOfRow(row, OPENSHC_MAP_SIZE_ORIGINAL) + gridShift;
+            int const y = row + gridShift;
+            return firstTileOfRow(y, OPENSHC_MAP_SIZE) + x - firstColumnOfRow(y, OPENSHC_MAP_SIZE);
+        }
+
+        int convertOptionalTile(int tile)
+        {
+            return tile != 0 ? convertOriginalTile(tile) : 0;
+        }
+
+        void shiftPosition(short& x, short& y)
+        {
+            x += gridShift;
+            y += gridShift;
+        }
+
+        void shiftMicroPosition(short& x, short& y)
+        {
+            x += microShift;
+            y += microShift;
+        }
+
+        // A tile layer of the original grid holds originalTilesCount elements per plane, row by row; each row moves
+        // as a whole to its place in the larger grid.
+        void scatterOriginalLayer(char* source, char* destination, int elementSize)
+        {
+            for (int row = 0; row < OPENSHC_MAP_SIZE_ORIGINAL; ++row) {
+                int const first = firstTileOfRow(row, OPENSHC_MAP_SIZE_ORIGINAL);
+                int const width = firstTileOfRow(row + 1, OPENSHC_MAP_SIZE_ORIGINAL) - first;
+                int const target = firstTileOfRow(row + gridShift, OPENSHC_MAP_SIZE)
+                    + firstColumnOfRow(row, OPENSHC_MAP_SIZE_ORIGINAL) + gridShift
+                    - firstColumnOfRow(row + gridShift, OPENSHC_MAP_SIZE);
+                DAT_LowLevelMemory.copyData(
+                    width * elementSize, source + first * elementSize, destination + target * elementSize);
+            }
+        }
+
+        // Reads a section of an original grid's file whose size depends on the grid. Tile layers are converted; the
+        // wildlife grid (1034) and the AI heat maps (1114) are left out, prepareMap rebuilds the wildlife grid and a map
+        // has no heat yet. Returns false for any other section, which is read as it is.
+        bool readOriginalGridSection(int sectionId, void* memory, int memorySize, void* data, int dataSize,
+            bool isCompressed, char* layerBuffer)
+        {
+            if (sectionId == 1034 || sectionId == 1114) {
+                return true;
+            }
+            int const elementsPerTile = memorySize / OPENSHC_MAP_TILES_COUNT;
+            if (memorySize % OPENSHC_MAP_TILES_COUNT != 0 || dataSize != elementsPerTile * originalTilesCount) {
+                return false;
+            }
+            char* source = (char*)data;
+            if (isCompressed) {
+                DAT_DecoderState.decodeData(data, layerBuffer);
+                source = layerBuffer;
+            }
+
+            if (memory == DAT_TileMapState.RandomLayer) {
+                // the tiles outside the old map get random numbers as in setupTileMapSections
+                for (int tile = 0; tile < countof(DAT_TileMapState.RandomLayer); tile++) {
+                    SEC_RNG.nextRandomNumber2();
+                    DAT_TileMapState.RandomLayer[tile] = SEC_RNG.currentNumber2;
+                }
+            } else {
+                DAT_LowLevelMemory.fillMemory_ByteValue(memorySize, 0, memory);
+            }
+
+            // the pathfinding costs (1105) are nine planes of bytes, every other layer a single plane
+            int const planes = elementsPerTile == 9 ? 9 : 1;
+            int const elementSize = elementsPerTile / planes;
+            for (int plane = 0; plane < planes; ++plane) {
+                scatterOriginalLayer(source + plane * originalTilesCount * elementSize,
+                    (char*)memory + plane * OPENSHC_MAP_TILES_COUNT * elementSize, elementSize);
+            }
+            return true;
+        }
+
+        // Moves what stands on the map: the fields Crusader DE converts for its maps of version 0xD2 and older, for the
+        // structures a map holds before its game starts. A saved game also holds tribes, AI and attack state, so it is
+        // not converted.
+        void convertOriginalGridObjects()
+        {
+            for (int id = 1; id < countof(DAT_BuildingsState.buildings); ++id) {
+                Map::Buildings::Building& building = DAT_BuildingsState.buildings[id];
+                if (building.logicalState == 0) {
+                    continue;
+                }
+                shiftPosition(building.x, building.y);
+                building.currentTilePositionAdjusted = convertOriginalTile(building.currentTilePositionAdjusted);
+                if (building.buildingEntryX != 0 || building.buildingEntryY != 0) {
+                    shiftPosition(building.buildingEntryX, building.buildingEntryY);
+                }
+                building.microX += microShift;
+                building.microY += microShift;
+                for (int i = 0; i < countof(building.tileRefs); ++i) {
+                    building.tileRefs[i] = convertOptionalTile(building.tileRefs[i]);
+                }
+            }
+
+            for (int id = 1; id < countof(DAT_LandscapeState.trees); ++id) {
+                Map::Trees::Tree& tree = DAT_LandscapeState.trees[id];
+                if (tree.state == 0) {
+                    continue;
+                }
+                shiftPosition(tree.xPosition, tree.yPosition);
+                tree.tile = convertOriginalTile(tree.tile);
+                shiftMicroPosition(tree.microX, tree.microY);
+            }
+
+            for (int id = 1; id < countof(DAT_LandscapeState.rocks); ++id) {
+                Map::Rocks::Rock& rock = DAT_LandscapeState.rocks[id];
+                if (rock.one == 0) {
+                    continue;
+                }
+                shiftPosition(rock.x, rock.y);
+                rock.tile = convertOriginalTile(rock.tile);
+            }
+
+            for (int id = 1; id < countof(DAT_UnitsState.units); ++id) {
+                Map::Units::Unit& unit = DAT_UnitsState.units[id];
+                if (unit.logicalState != Map::Units::ULS_NORMAL) {
+                    continue;
+                }
+                shiftMicroPosition(unit.microXPosition, unit.microYPosition);
+                if (unit.shootTargetMicroX != 0) {
+                    shiftMicroPosition(unit.shootTargetMicroX, unit.shootTargetMicroY);
+                }
+                shiftPosition(unit.x, unit.y);
+                if (unit.destinationXPosition != 0) {
+                    shiftPosition(unit.destinationXPosition, unit.destinationYPosition);
+                }
+                if (unit.ladderExitXPosition != 0) {
+                    shiftPosition(unit.ladderExitXPosition, unit.ladderExitYPosition);
+                }
+                if (unit.mimicCurrentXPosition != 0) {
+                    shiftPosition(unit.mimicCurrentXPosition, unit.mimicCurrentYPosition);
+                }
+                if (unit.destinationX_2Unk != 0) {
+                    shiftPosition(unit.destinationX_2Unk, unit.destinationY_2Unk);
+                }
+                if (unit._someX_2 != 0) {
+                    shiftPosition(unit._someX_2, unit._someY_2);
+                }
+                if (unit.targetX != 0) {
+                    shiftPosition(unit.targetX, unit.targetY);
+                }
+                if (unit.targetX_2 != 0) {
+                    shiftPosition(unit.targetX_2, unit.targetY_2);
+                }
+                if (unit.attackAtTileX != 0) {
+                    shiftPosition(unit.attackAtTileX, unit.attackAtTileY);
+                }
+                if (unit.plannedDestinationX != 0) {
+                    shiftPosition(unit.plannedDestinationX, unit.plannedDestinationY);
+                }
+                unit.tile = convertOriginalTile(unit.tile);
+                unit.destinationTilePosition = convertOptionalTile(unit.destinationTilePosition);
+                unit.previousTilePosition = convertOptionalTile(unit.previousTilePosition);
+                unit.nextTileUnk = convertOptionalTile(unit.nextTileUnk);
+                unit.currentTilePosition_2Unk = convertOptionalTile(unit.currentTilePosition_2Unk);
+                unit.field_0x60 = convertOptionalTile(unit.field_0x60);
+                unit.targetedBuildingTile = convertOptionalTile(unit.targetedBuildingTile);
+                // the siege engines and the lord's household use the dig tile fields for counts
+                int const type = unit.unitType;
+                if (unit.isSelectable_OR_matchTime != 0
+                    && unit.digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 != 0
+                    && type != Map::Units::UT_S_CATAPULT && type != Map::Units::UT_S_TREBUCHET
+                    && type != Map::Units::UT_S_MANGONEL && type != Map::Units::UT_GHOST
+                    && type != Map::Units::UT_LORD && type != Map::Units::UT_LADY
+                    && type != Map::Units::UT_JESTER && type != Map::Units::UT_S_FBALLISTA) {
+                    shiftPosition(unit.digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300,
+                        unit.digTileY__OR__countLifeCycleEngineersSentToManSiegeEngine);
+                }
+            }
+
+            for (int id = 1; id < countof(DAT_EntityState.entityArray); ++id) {
+                Map::Entities::Entity& entity = DAT_EntityState.entityArray[id];
+                if (entity.logicalState == 0) {
+                    continue;
+                }
+                shiftMicroPosition(entity.microX, entity.microY);
+                if (entity.targetX != 0 || entity.targetY != 0) {
+                    shiftMicroPosition(entity.targetX, entity.targetY);
+                }
+                shiftMicroPosition(entity.x_2, entity.y_2);
+                if (entity.pathTargetX != 0 || entity.pathTargetY != 0) {
+                    shiftMicroPosition(entity.pathTargetX, entity.pathTargetY);
+                }
+                shiftPosition(entity.xPosition, entity.yPosition);
+                entity.tile = convertOriginalTile(entity.tile);
+            }
+
+            for (int id = 0; id < countof(DAT_EntityState.seagullArray); ++id) {
+                Map::Entities::ExtraEntityInfo& seagull = DAT_EntityState.seagullArray[id];
+                if (seagull.field_0x8 == 0) {
+                    continue;
+                }
+                shiftMicroPosition(seagull.x, seagull.y);
+                shiftMicroPosition(seagull.x_2, seagull.y_2);
+                shiftMicroPosition(seagull.x_3, seagull.y_3);
+            }
+
+            for (int id = 1; id < countof(DAT_TileMapState.moats); ++id) {
+                Map::Moat& moat = DAT_TileMapState.moats[id];
+                if (moat.owner == 0) {
+                    continue;
+                }
+                shiftPosition(moat.x, moat.y);
+                moat.tile = convertOriginalTile(moat.tile);
+            }
+
+            for (int id = 0; id < countof(DAT_TileMapState.pitchDitches); ++id) {
+                Map::PitchDitch& ditch = DAT_TileMapState.pitchDitches[id];
+                if (ditch.owner == 0) {
+                    continue;
+                }
+                shiftPosition(ditch.x, ditch.y);
+                ditch.tile = convertOriginalTile(ditch.tile);
+            }
+
+            for (int id = 1; id < countof(DAT_PathFindingState.climbData); ++id) {
+                Map::ClimbData& climb = DAT_PathFindingState.climbData[id];
+                if (climb.canBeUsed != TRUE) {
+                    continue;
+                }
+                climb.bottomXPosition += gridShift;
+                climb.bottomYPosition += gridShift;
+                climb.bottomTilePosition = convertOriginalTile(climb.bottomTilePosition);
+                climb.topXPosition += gridShift;
+                climb.topYPosition += gridShift;
+                climb.topTilePositionUnk = convertOriginalTile(climb.topTilePositionUnk);
+            }
+        }
+
+        bool isSaveFileName(char const* name)
+        {
+            char const* extension = NULL;
+            for (; *name != '\0'; ++name) {
+                if (*name == '.') {
+                    extension = name;
+                }
+            }
+            return extension != NULL && (extension[1] | 0x20) == 's' && (extension[2] | 0x20) == 'a'
+                && (extension[3] | 0x20) == 'v' && extension[4] == '\0';
+        }
+    }
+#endif
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00474A20
     void FilePackager::readMapOrSavFile(MapSectionAddress* mapSectionAddrArray)
@@ -196,11 +494,25 @@ namespace IO {
         }
 
 #if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
-        // A file of another grid, such as the original's, has tile layers of another size, and its buildings, units and
-        // trees stand on that grid's tiles. It is not read: an empty map of the whole grid takes its place.
+        // A file of another grid has tile layers of another size, and its buildings, units and trees stand on that
+        // grid's tiles. A map of the original's grid is converted; any other such file, a saved game among them, is not
+        // read: an empty map of the whole grid takes its place.
+        bool fromOriginalGrid = false;
+        char* layerBuffer = NULL;
         for (int section = 0; section < this->directory.sectionCount; ++section) {
             if (this->directory.id[section] == 1003 // the logic layer
                 && this->directory.uncompressedSize[section] != sizeof(DAT_TileMapState.LogicLayer)) {
+                if (this->directory.uncompressedSize[section]
+                        == originalTilesCount * (int)sizeof(DAT_TileMapState.LogicLayer[0])
+                    && !isSaveFileName(_mapName)) {
+                    // the largest layer of the original grid: the nine planes of pathfinding costs
+                    layerBuffer = (char*)OS::_malloc(sizeof(DAT_TileMapState.SEC_PathfindingCostTileMap1105)
+                        / OPENSHC_MAP_TILES_COUNT * originalTilesCount);
+                    if (layerBuffer) {
+                        fromOriginalGrid = true;
+                        break;
+                    }
+                }
                 OS::_ucrt_close(_fileDescriptor);
                 OS::_free_base(_previewOrDescriptionUnk);
                 OS::_free_base(this->tempMem);
@@ -256,7 +568,20 @@ namespace IO {
                 ++mapSectionAddrArray;
             }
 
+#if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
+            bool const isConverted = fromOriginalGrid && this->currentlyReadFileSectionMemory > NULL
+                && !mapSectionAddrArray->unknown
+                && readOriginalGridSection(mapSectionAddrArray->sectionId, this->currentlyReadFileSectionMemory,
+                    this->currentlyReadFileSectionSize,
+                    (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
+                    this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
+                    this->directory.isCompressed[this->currentlyReadFileSectionIndex]
+                        && !this->CRASHES_saveUncompressedUnk,
+                    layerBuffer);
+            if (!isConverted && this->currentlyReadFileSectionMemory > NULL && !mapSectionAddrArray->unknown) {
+#else
             if (this->currentlyReadFileSectionMemory > NULL && !mapSectionAddrArray->unknown) {
+#endif
                 if (!this->directory.isCompressed[this->currentlyReadFileSectionIndex]
                     || this->CRASHES_saveUncompressedUnk) {
 
@@ -290,6 +615,12 @@ namespace IO {
 
         OS::_free_base(this->tempMem);
         OS::_free_base(_previewOrDescriptionUnk);
+#if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
+        if (fromOriginalGrid) {
+            OS::_free_base(layerBuffer);
+            convertOriginalGridObjects();
+        }
+#endif
 
         this->tempMem = NULL;
         DAT_SoundEffectsHelperData1.DAT_NegativeCountdownMin1ToMin4Becomes0 = 0;
