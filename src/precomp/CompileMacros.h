@@ -63,6 +63,12 @@
 #define OPENSHC_SCREEN_POINT_TABLE_SIZE OPENSHC_MAP_TILES_COUNT
 #define OPENSHC_SCREEN_POINT_TABLES_SIZE (OPENSHC_SCREEN_POINT_TABLE_START + 4 * OPENSHC_SCREEN_POINT_TABLE_SIZE + 2)
 
+// The desync hash and the resync cover every tile layer in a fixed number of chunks, as many as the hash arrays of
+// GameSynchronyState have entries: 32 for a layer of bytes, 64 for one of shorts and 128 for the logic layer of ints.
+// A chunk is this many bytes, 2512 on the original's grid; the last tiles of a layer (16 there) are in none. A resync
+// command carries one chunk and two parameters of 4 bytes.
+#define OPENSHC_MAP_HASH_CHUNK_BYTES (OPENSHC_MAP_TILES_COUNT / 128 * 4)
+
 // The diamond needs an even grid and the sectors and heat-map cells a whole number of them per side. The map sizes a
 // game can be started with go up to 400 (MC_MAP_SIZE_400), and they have to fit.
 #if OPENSHC_MAP_SIZE % 10 != 0
@@ -70,6 +76,10 @@
 #endif
 #if OPENSHC_MAP_SIZE < 400
 #error "OPENSHC_MAP_SIZE has to be at least 400"
+#endif
+// a resync command has to fit GameSynchronyState::DAT_GameCommandFixedParameterLocation (61000 bytes)
+#if OPENSHC_MAP_HASH_CHUNK_BYTES + 8 > 61000
+#error "OPENSHC_MAP_SIZE is too large for a resync command to carry a chunk of a tile layer"
 #endif
 
 #endif // COMPILE_MACROS
