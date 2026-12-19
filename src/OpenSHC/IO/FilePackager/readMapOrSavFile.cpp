@@ -204,9 +204,9 @@ namespace IO {
                 for (int i = 0; i < countof(building.tileRefs); ++i) {
                     building.tileRefs[i] = convertOptionalTile(building.tileRefs[i]);
                 }
-                // not converted by Crusader DE: the towers' corner and the tiles setMiscDisplayLayer marks
-                if (building.someX != 0) {
-                    shiftPosition(building.someX, building.someY);
+                // not converted by Crusader DE: the towers' defence point and the tiles setMiscDisplayLayer marks
+                if (building.defensePointX != 0) {
+                    shiftPosition(building.defensePointX, building.defensePointY);
                 }
                 building.gmOverlayTile = convertOptionalTile(building.gmOverlayTile);
                 building.miscDisplayLayerTile = convertOptionalTile(building.miscDisplayLayerTile);
@@ -224,7 +224,7 @@ namespace IO {
 
             for (int id = 1; id < countof(DAT_LandscapeState.rocks); ++id) {
                 Map::Rocks::Rock& rock = DAT_LandscapeState.rocks[id];
-                if (rock.one == 0) {
+                if (rock.isInUse == 0) {
                     continue;
                 }
                 shiftPosition(rock.x, rock.y);
@@ -307,7 +307,7 @@ namespace IO {
 
             for (int id = 0; id < countof(DAT_EntityState.seagullArray); ++id) {
                 Map::Entities::ExtraEntityInfo& seagull = DAT_EntityState.seagullArray[id];
-                if (seagull.field_0x8 == 0) {
+                if (seagull.slotState == 0) {
                     continue;
                 }
                 shiftMicroPosition(seagull.x, seagull.y);

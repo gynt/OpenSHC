@@ -196,12 +196,12 @@ On a grid larger than the original's (`OPENSHC_MAP_SIZE` above 400), the game ha
 
   Crusader DE did the same for its larger maps: it converts files older than its version 0xD2 with the same offset
   (`FUN_180046030` and `FUN_180046150` in CrusaderDE.dll). The conversion follows its list of fields, named by
-  OpenSHC's structures, and adds a few it leaves out: a tower's `someX`/`someY`, a building's `gmOverlayTile` and
-  `miscDisplayLayerTile`, the mercenary assembly points, the people lists of each player's attack information, a
-  tribe's `attackTargetDestinationTile` and an AIV's keep position. DE's `MapAndTimeState` holds four more bytes before the signposts,
-  so its offsets from there on are four higher than OpenSHC's; DE's section 1096 has no counterpart here. DE also gave
-  the converted sections new IDs (1001 becomes 3003) to tell the formats apart; OpenSHC tells them apart by the logic
-  layer's size and keeps the IDs.
+  OpenSHC's structures, and adds a few it leaves out: a tower's `defensePointX`/`defensePointY`, a building's
+  `gmOverlayTile` and `miscDisplayLayerTile`, the mercenary assembly points, the people lists of each player's attack
+  information, a tribe's `attackTargetDestinationTile` and an AIV's keep position. DE's `MapAndTimeState` holds four
+  more bytes before the signposts, so its offsets from there on are four higher than OpenSHC's; DE's section 1096 has
+  no counterpart here. DE also gave the converted sections new IDs (1001 becomes 3003) to tell the formats apart;
+  OpenSHC tells them apart by the logic layer's size and keeps the IDs.
 
 At 800 this was tried in the game: a new map of the whole grid, edited in its far corners, saved and loaded again;
 two keeps placed in the editor, so the map shows in the skirmish list as a two-player map with its keeps on the
