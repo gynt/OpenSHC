@@ -21,16 +21,19 @@ namespace Map {
 
 #pragma pack(push, 1)
 
-    // SIZE: 0x00040110
+    // SIZE: 0x00040110 with the original's grid (OPENSHC_MAP_SIZE_ORIGINAL); the offsets below are that grid's too
     class WildlifeState {
     public:
-        WildlifeGridElement grid[40][40]; // 0x00000000 length: 256000
+        WildlifeGridElement grid[OPENSHC_MAP_SECTORS_PER_SIDE]
+                                [OPENSHC_MAP_SECTORS_PER_SIDE]; // 0x00000000 length: 256000
         DebugDataMapDataDisplayTypeInt DAT_DebugDataMapDataDisplayType; // 0x0003E800 length: 4
         int casDisRelated; // 0x0003E804 length: 4
         int candidateIndex; // 0x0003E808 length: 4
         int candidateIndex2; // 0x0003E80C length: 4
-        short DAT_Y10_Array_Section1034[1600]; // 0x0003E810 length: 3200
-        short DAT_X10_Array_Section1034[1600]; // 0x0003F490 length: 3200
+        short DAT_Y10_Array_Section1034[OPENSHC_MAP_SECTORS_PER_SIDE
+            * OPENSHC_MAP_SECTORS_PER_SIDE]; // 0x0003E810 length: 3200
+        short DAT_X10_Array_Section1034[OPENSHC_MAP_SECTORS_PER_SIDE
+            * OPENSHC_MAP_SECTORS_PER_SIDE]; // 0x0003F490 length: 3200
 
     private:
         WildlifeState(WildlifeState const&);
@@ -72,7 +75,8 @@ namespace Map {
         void updateNofFpoints();
     };
 
-    static_assert_cpp98_obj(sizeof(WildlifeState) == 262416, WildlifeState);
+    static_assert_cpp98_obj(
+        OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL || sizeof(WildlifeState) == 262416, WildlifeState);
 
 #pragma pack(pop)
 

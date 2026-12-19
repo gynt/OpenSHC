@@ -63,54 +63,54 @@ namespace Map {
 
 #pragma pack(push, 1)
 
-    // SIZE: 0x00554A88
+    // SIZE: 0x00554A88 with the original's grid (OPENSHC_MAP_SIZE_ORIGINAL); the offsets below are that grid's too
     class TileMapState {
     public:
-        int directionTranslationMatrix[400][8]; // 0x00000000 length: 12800
-        int yArray1[400]; // 0x00003200 length: 1600
+        int directionTranslationMatrix[OPENSHC_MAP_SIZE][8]; // 0x00000000 length: 12800
+        int yArray1[OPENSHC_MAP_SIZE]; // 0x00003200 length: 1600
         int heightBasedScreenYOffset[256]; // 0x00003840 length: 1024
-        int unusedTileMap[80400]; // 0x00003C40 length: 321600
-        ushort GfxLayer[80400]; // 0x00052480 length: 160800
-        ushort AlphaGFXLayer[80400]; // 0x000798A0 length: 160800
-        ushort ConstructionGFXLayer[80400]; // 0x000A0CC0 length: 160800
-        ushort PillarGFXLayer[80400]; // 0x000C80E0 length: 160800
-        ushort WallGFXLayer[80400]; // 0x000EF500 length: 160800
-        ushort FloatingLayer[80400]; // 0x00116920 length: 160800
-        short RandomLayer[80400]; // 0x0013DD40 length: 160800
-        int LogicLayer[80400]; // 0x00165160 length: 321600
+        int unusedTileMap[OPENSHC_MAP_TILES_COUNT]; // 0x00003C40 length: 321600
+        ushort GfxLayer[OPENSHC_MAP_TILES_COUNT]; // 0x00052480 length: 160800
+        ushort AlphaGFXLayer[OPENSHC_MAP_TILES_COUNT]; // 0x000798A0 length: 160800
+        ushort ConstructionGFXLayer[OPENSHC_MAP_TILES_COUNT]; // 0x000A0CC0 length: 160800
+        ushort PillarGFXLayer[OPENSHC_MAP_TILES_COUNT]; // 0x000C80E0 length: 160800
+        ushort WallGFXLayer[OPENSHC_MAP_TILES_COUNT]; // 0x000EF500 length: 160800
+        ushort FloatingLayer[OPENSHC_MAP_TILES_COUNT]; // 0x00116920 length: 160800
+        short RandomLayer[OPENSHC_MAP_TILES_COUNT]; // 0x0013DD40 length: 160800
+        int LogicLayer[OPENSHC_MAP_TILES_COUNT]; // 0x00165160 length: 321600
         byte unknownData1[1600]; // 0x001B39A0 length: 1600
-        char Logic2Layer[80400]; // 0x001B3FE0 length: 80400
+        char Logic2Layer[OPENSHC_MAP_TILES_COUNT]; // 0x001B3FE0 length: 80400
         byte unknownData2[400]; // 0x001C79F0 length: 400
-        char ChangedLayer[80400]; // 0x001C7B80 length: 80400
-        short OrganismLayer[80400]; // 0x001DB590 length: 160800
-        short BuildingLayer[80400]; // 0x002029B0 length: 160800
-        uchar BuildingWasLayer[80400]; // 0x00229DD0 length: 80400
-        short UnitLayer[80400]; // 0x0023D7E0 length: 160800
-        short EntityLayer[80400]; // 0x00264C00 length: 160800
-        char EntityLayerLT25[80400]; // 0x0028C020 length: 80400
-        byte HeightLayer[80400]; // 0x0029FA30 length: 80400
-        byte DefaultHeightLayer[80400]; // 0x002B3440 length: 80400
-        byte WallOwnerLayer[80400]; // 0x002C6E50 length: 80400
-        uchar LuminesenceLayer[80400]; // 0x002DA860 length: 80400
-        uchar ShowHiLayer[80400]; // 0x002EE270 length: 80400
-        short MiscDisplayLayer[80400]; // 0x00301C80 length: 160800
-        char DamageLayer[80400]; // 0x003290A0 length: 80400
-        short MacroLayer[80400]; // 0x0033CAB0 length: 160800
-        short PathConnectionLayer[80400]; // 0x00363ED0 length: 160800
-        uchar PathLinkageLayer[80400]; // 0x0038B2F0 length: 80400
-        uchar OccupancyLayer[80400]; // 0x0039ED00 length: 80400
-        short CertainPathLayer[80400]; // 0x003B2710 length: 160800
-        short WalkLayer[80400]; // 0x003D9B30 length: 160800
-        char AIZoneLayer[80400]; // 0x00400F50 length: 80400
-        uchar AIInfoLayer[80400]; // 0x00414960 length: 80400
-        uchar unitDeathHeatMap[80400]; // 0x00428370 length: 80400
-        uchar SEC_TileMap1104[80400]; // 0x0043BD80 length: 80400
-        uchar SEC_PathfindingCostTileMap1105[9][80400]; // 0x0044F790 length: 723600
+        char ChangedLayer[OPENSHC_MAP_TILES_COUNT]; // 0x001C7B80 length: 80400
+        short OrganismLayer[OPENSHC_MAP_TILES_COUNT]; // 0x001DB590 length: 160800
+        short BuildingLayer[OPENSHC_MAP_TILES_COUNT]; // 0x002029B0 length: 160800
+        uchar BuildingWasLayer[OPENSHC_MAP_TILES_COUNT]; // 0x00229DD0 length: 80400
+        short UnitLayer[OPENSHC_MAP_TILES_COUNT]; // 0x0023D7E0 length: 160800
+        short EntityLayer[OPENSHC_MAP_TILES_COUNT]; // 0x00264C00 length: 160800
+        char EntityLayerLT25[OPENSHC_MAP_TILES_COUNT]; // 0x0028C020 length: 80400
+        byte HeightLayer[OPENSHC_MAP_TILES_COUNT]; // 0x0029FA30 length: 80400
+        byte DefaultHeightLayer[OPENSHC_MAP_TILES_COUNT]; // 0x002B3440 length: 80400
+        byte WallOwnerLayer[OPENSHC_MAP_TILES_COUNT]; // 0x002C6E50 length: 80400
+        uchar LuminesenceLayer[OPENSHC_MAP_TILES_COUNT]; // 0x002DA860 length: 80400
+        uchar ShowHiLayer[OPENSHC_MAP_TILES_COUNT]; // 0x002EE270 length: 80400
+        short MiscDisplayLayer[OPENSHC_MAP_TILES_COUNT]; // 0x00301C80 length: 160800
+        char DamageLayer[OPENSHC_MAP_TILES_COUNT]; // 0x003290A0 length: 80400
+        short MacroLayer[OPENSHC_MAP_TILES_COUNT]; // 0x0033CAB0 length: 160800
+        short PathConnectionLayer[OPENSHC_MAP_TILES_COUNT]; // 0x00363ED0 length: 160800
+        uchar PathLinkageLayer[OPENSHC_MAP_TILES_COUNT]; // 0x0038B2F0 length: 80400
+        uchar OccupancyLayer[OPENSHC_MAP_TILES_COUNT]; // 0x0039ED00 length: 80400
+        short CertainPathLayer[OPENSHC_MAP_TILES_COUNT]; // 0x003B2710 length: 160800
+        short WalkLayer[OPENSHC_MAP_TILES_COUNT]; // 0x003D9B30 length: 160800
+        char AIZoneLayer[OPENSHC_MAP_TILES_COUNT]; // 0x00400F50 length: 80400
+        uchar AIInfoLayer[OPENSHC_MAP_TILES_COUNT]; // 0x00414960 length: 80400
+        uchar unitDeathHeatMap[OPENSHC_MAP_TILES_COUNT]; // 0x00428370 length: 80400
+        uchar SEC_TileMap1104[OPENSHC_MAP_TILES_COUNT]; // 0x0043BD80 length: 80400
+        uchar SEC_PathfindingCostTileMap1105[9][OPENSHC_MAP_TILES_COUNT]; // 0x0044F790 length: 723600
         int someIndex; // 0x00500220 length: 4
         int someLimit; // 0x00500224 length: 4
         int someYLike; // 0x00500228 length: 4
         int someYLikeLimit; // 0x0050022C length: 4
-        char mapping40x40[40][40]; // 0x00500230 length: 1600
+        char mapping40x40[OPENSHC_MAP_SECTORS_PER_SIDE][OPENSHC_MAP_SECTORS_PER_SIDE]; // 0x00500230 length: 1600
         Moat moats[16000]; // 0x00500870 length: 256000
         int currentMoatCount; // 0x0053F070 length: 4
         int moatTileCount; // 0x0053F074 length: 4
@@ -671,7 +671,8 @@ namespace Map {
             int tile, uint x, int y, int damage, int playerID, undefined4 unused, int unitID);
     };
 
-    static_assert_cpp98_obj(sizeof(TileMapState) == 5589640, TileMapState);
+    static_assert_cpp98_obj(
+        OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL || sizeof(TileMapState) == 5589640, TileMapState);
 
 #pragma pack(pop)
 

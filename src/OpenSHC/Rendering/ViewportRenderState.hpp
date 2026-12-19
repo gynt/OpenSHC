@@ -27,22 +27,22 @@ namespace Rendering {
 
 #pragma pack(push, 1)
 
-    // SIZE: 0x0019F008
+    // SIZE: 0x0019F008 with the original's grid (OPENSHC_MAP_SIZE_ORIGINAL); the offsets below are that grid's too
     class ViewportRenderState {
     public:
         ViewportState viewportState; // 0x00000000 length: 180
         undefined4 DAT_skipped_isos; // 0x000000B4 length: 4
         undefined1 padding_0xb8[4]; // 0x000000B8 length: 4
         undefined4 DAT_MapEditorDisplayLayer; // 0x000000BC length: 4
-        uchar DAT_BinaryTileMap400x400[160000]; // 0x000000C0 length: 160000
-        short tileTranslationMatrix_YComponent[80400]; // 0x000271C0 length: 160800
-        int screenPointToTileNumber[321610]; // 0x0004E5E0 length: 1286440
+        uchar DAT_BinaryTileMap400x400[OPENSHC_MAP_GRID_SIZE]; // 0x000000C0 length: 160000
+        short tileTranslationMatrix_YComponent[OPENSHC_MAP_TILES_COUNT]; // 0x000271C0 length: 160800
+        int screenPointToTileNumber[OPENSHC_SCREEN_POINT_TABLES_SIZE]; // 0x0004E5E0 length: 1286440
         undefined1 padding_0x188708[8]; // 0x00188708 length: 8
         int DAT_TileTranslationMatrix_X_offset_min_24; // 0x00188710 length: 4
         int field_0x188714; // 0x00188714 length: 4
         int field_0x188718; // 0x00188718 length: 4
         int DAT_TileTranslationMatrix_X_offset_min_12; // 0x0018871C length: 4
-        TranslationMatrixTriplet translationMatrix[401]; // 0x00188720 length: 4812
+        TranslationMatrixTriplet translationMatrix[OPENSHC_MAP_SIZE + 1]; // 0x00188720 length: 4812
         Floater floatersArray[250]; // 0x001899EC length: 7000
         int availableFloaterIndex; // 0x0018B544 length: 4
         int landscapeAnimationRandomTileArray[45]; // 0x0018B548 length: 180
@@ -152,7 +152,8 @@ namespace Rendering {
         void renderMap();
     };
 
-    static_assert_cpp98_obj(sizeof(ViewportRenderState) == 1699848, ViewportRenderState);
+    static_assert_cpp98_obj(
+        OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL || sizeof(ViewportRenderState) == 1699848, ViewportRenderState);
 
 #pragma pack(pop)
 

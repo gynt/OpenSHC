@@ -31,7 +31,7 @@ namespace AI {
 
 #pragma pack(push, 1)
 
-    // SIZE: 0x000B6C70
+    // SIZE: 0x000B6C70 with the original's grid (OPENSHC_MAP_SIZE_ORIGINAL); the offsets below are that grid's too
     class AIVState {
     public:
         int totalSteps; // 0x00000000 length: 4
@@ -59,12 +59,12 @@ namespace AI {
         undefined4 buildingCounter; // 0x0005CA0C length: 4
         undefined4 invalidTileCounter; // 0x0005CA10 length: 4
         AIMapExtraInfo mapExtraInfo; // 0x0005CA14 length: 816
-        HeatMap heatMaps[80][80]; // 0x0005CD44 length: 307200
+        HeatMap heatMaps[OPENSHC_MAP_AI_CELLS_PER_SIDE][OPENSHC_MAP_AI_CELLS_PER_SIDE]; // 0x0005CD44 length: 307200
         int visitCount; // 0x000A7D44 length: 4
         int algAIndex; // 0x000A7D48 length: 4
         int algBIndex; // 0x000A7D4C length: 4
-        int heatMapXArray[6400]; // 0x000A7D50 length: 25600
-        int heatMapYArray[6400]; // 0x000AE150 length: 25600
+        int heatMapXArray[OPENSHC_MAP_AI_CELLS_PER_SIDE * OPENSHC_MAP_AI_CELLS_PER_SIDE]; // 0x000A7D50 length: 25600
+        int heatMapYArray[OPENSHC_MAP_AI_CELLS_PER_SIDE * OPENSHC_MAP_AI_CELLS_PER_SIDE]; // 0x000AE150 length: 25600
         int buildingApproriateGridXPosition; // 0x000B4550 length: 4
         int buildingAppropriateGridYPosition; // 0x000B4554 length: 4
         byte isHandled[10000]; // 0x000B4558 length: 10000
@@ -156,7 +156,7 @@ namespace AI {
         void updateBuildingsStateAndUpdateAIBuildingDecisions();
     };
 
-    static_assert_cpp98_obj(sizeof(AIVState) == 748656, AIVState);
+    static_assert_cpp98_obj(OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL || sizeof(AIVState) == 748656, AIVState);
 
 #pragma pack(pop)
 

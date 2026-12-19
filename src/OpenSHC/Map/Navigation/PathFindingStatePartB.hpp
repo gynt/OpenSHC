@@ -19,7 +19,7 @@ namespace Map {
         using OpenSHC::Map::Navigation::PathHelper12;
 
 #pragma pack(push, 1)
-        // SIZE: 0x000B22CC
+        // SIZE: 0x000B22CC with the original's grid (OPENSHC_MAP_SIZE_ORIGINAL); the offsets below are that grid's too
         typedef struct PathFindingStatePartB {
 
             PathHelper12 destinationsArray[500]; // 0x00000000 length: 6000
@@ -32,17 +32,19 @@ namespace Map {
             int depth; // 0x00001790 length: 4
             byte* ptrPathPlan; // 0x00001794 length: 4
             int pathPlanIndex; // 0x00001798 length: 4
-            int tilesQueue[80400]; // 0x0000179C length: 321600
-            short yQueue[80400]; // 0x0004FFDC length: 160800
-            short xQueue[80400]; // 0x000773FC length: 160800
-            byte unknownAlgLayer[80400]; // 0x0009E81C length: 80400
+            int tilesQueue[OPENSHC_MAP_TILES_COUNT]; // 0x0000179C length: 321600
+            short yQueue[OPENSHC_MAP_TILES_COUNT]; // 0x0004FFDC length: 160800
+            short xQueue[OPENSHC_MAP_TILES_COUNT]; // 0x000773FC length: 160800
+            byte unknownAlgLayer[OPENSHC_MAP_TILES_COUNT]; // 0x0009E81C length: 80400
             AreaPairInt acceptAreaPairArray1[10]; // 0x000B222C length: 80
             AreaPairInt rejectionAreaPairArray[10]; // 0x000B227C length: 80
 
         } PathFindingStatePartB;
 #pragma pack(pop)
 
-        static_assert_cpp98_obj(sizeof(PathFindingStatePartB) == 729804, PathFindingStatePartB);
+        static_assert_cpp98_obj(
+            OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL || sizeof(PathFindingStatePartB) == 729804,
+            PathFindingStatePartB);
     } // namespace Navigation
 } // namespace Map
 } // namespace OpenSHC

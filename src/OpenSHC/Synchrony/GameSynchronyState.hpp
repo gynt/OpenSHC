@@ -55,7 +55,7 @@ namespace Synchrony {
 
 #pragma pack(push, 1)
 
-    // SIZE: 0x0010A218
+    // SIZE: 0x0010A218 with the original's grid (OPENSHC_MAP_SIZE_ORIGINAL); the offsets below are that grid's too
     class GameSynchronyState {
     public:
         int scrollBarItemCount; // 0x00000000 length: 4
@@ -223,7 +223,7 @@ namespace Synchrony {
         int HASH_PitchDitches[9][40]; // 0x001002C8 length: 1440
         int HASH_Unknown2[9][40]; // 0x00100868 length: 1440
         int HASH_AIVS[9][9]; // 0x00100E08 length: 324
-        int HASH_HeatMaps[9][80]; // 0x00100F4C length: 2880
+        int HASH_HeatMaps[9][OPENSHC_MAP_AI_CELLS_PER_SIDE]; // 0x00100F4C length: 2880
         int receivedSyncStatusByPlayerUnk[9]; // 0x00101A8C length: 36
         int syncStatus10Related[9]; // 0x00101AB0 length: 36
         int relativeTickTime; // 0x00101AD4 length: 4
@@ -511,7 +511,8 @@ namespace Synchrony {
         void handleCommandLineArguments(char* arguments);
     };
 
-    static_assert_cpp98_obj(sizeof(GameSynchronyState) == 1090072, GameSynchronyState);
+    static_assert_cpp98_obj(
+        OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL || sizeof(GameSynchronyState) == 1090072, GameSynchronyState);
 
 #pragma pack(pop)
 
