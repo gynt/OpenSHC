@@ -158,28 +158,46 @@ build with the original.
 To repeat the scan after a change, build the 400 build and two at other sizes, and look for functions with a value
 of the 400 grid's family in all three.
 
-## What a larger map still needs
+## A map of the whole grid
 
-A build at another size compiles, links and uses the larger arrays, but these parts still assume the original's grid.
-They are the next level of the work:
+On a grid larger than the original's (`OPENSHC_MAP_SIZE` above 400), the game handles a map of the whole grid:
 
-- **File formats.** Maps and saves store the layers with the original's sizes. `DAT_MapDefinedData` now writes and
-  reads each layer by its `sizeof`, so a build at another size neither reads the original's files nor writes files
-  the original reads. Loading an original map into a larger grid needs a conversion that places the 400 diamond in
-  the middle of the larger one.
-- **The map-size options.** The menus, the `MapSizes` table and `MC_MAP_SIZE_*` offer 100 to 400. A larger map needs
-  an option, menu entries and the settings that depend on the map size, such as
-  `getCastleBuildRangeForMapSize`.
-- **The minimap and the map surface.** The minimap is a picture of 200 by 200 pixels
-  (`MinimapViewState::loadedMiniMap`), a size of the interface rather than of the grid. Its
-  drawing, its click conversion and its scale factors (`drawMinimap`, `renderMiniMapForSaving`,
-  `renderMinimapTileColors`) fit the original's grid into it; a larger grid needs another scale. The pre-rendered
-  map surface has the fixed height `VC_MAP_SURFACE_HEIGHT` (2076).
+- **The map-size option.** The new-map size screen has a fifth button, for a map of `OPENSHC_MAP_SIZE` tiles.
+- **The minimap.** The two minimap pictures (`MinimapViewState`) hold a pixel for each screen column of the grid,
+  `MMC_BUFFER_ROW_BYTES` a row: 200 rows of 200 pixels on the original's grid, more on a larger one. The in-game
+  minimap shows the original's scale and scrolls over a larger map. A preview (the load and skirmish lists) shows a
+  map larger than 400 tiles by stepping through the picture, and converts the keep positions saved with it to its
+  pixels.
+- **The wildlife sectors.** The editor's map-type screen updated 40 rows of sectors, and the game one row a tick for
+  40 ticks. Both now cover `OPENSHC_MAP_SECTORS_PER_SIDE` rows; on another grid the 40 ticks share them out.
+- **The terrain renderer.** `renderMap` steps from one screen row of the screen-point table to the next by the row's
+  length, which was written as 200 and 201. It is now `OPENSHC_MAP_HALF` and one more.
+- **The file buffer.** Reading and writing a map's or a save's sections goes through a buffer of 6000000 bytes,
+  enough for the original's grid. `OPENSHC_MAP_FILE_BUFFER_SIZE` adds room for the larger grid's tiles.
 - **The stack.** `setTileSystemMemoryLookupArrays` builds the tile lookup in a local array of `SIZE * SIZE` ints:
-  640 KB on the original's grid, 2.5 MB at 800, more than the original's stack of 1 MB. For now CMakeLists.txt links
-  a build of another size with a stack that leaves the original's room beside that array (`/STACK`, 2.8 MB at 800).
+  640 KB on the original's grid, 2.5 MB at 800, more than the original's stack of 1 MB. CMakeLists.txt links a
+  build of another size with a stack that leaves the original's room beside that array (`/STACK`, 2.8 MB at 800).
   `UpgradeMapLogicToVersion_102` copies the logic layer to the stack too (640 KB at 800); it runs before the lookup
   is built, not inside it. Moving both arrays off the stack would remove the need.
+- **Files of another grid.** Maps and saves store each layer by its `sizeof`, so the original's files have layers of
+  another size. A build of another size does not read them: `readMapOrSavFile` compares the logic layer's size with
+  its own, and in its place sets up an empty map of the whole grid. The original's maps are still listed, and
+  loading one gives that empty map.
+
+At 800 this was tried in the game: a new map of the whole grid, edited in its far corners, saved and loaded again;
+two keeps placed in the editor, so the map shows in the skirmish list as a two-player map with its keeps on the
+preview; and a skirmish on it against an AI lord, who built a walled castle and recruited troops while the player
+built a granary. An original map chosen in the skirmish list starts on the empty map.
+
+`VC_MAP_SURFACE_HEIGHT` (2076) is not the grid's: its uses clamp a screen y in two building renderers.
+
+## What a larger map still needs
+
+- **The original's maps.** Reading one into a larger grid needs a conversion that places the 400 diamond in the
+  middle of the larger one: the tile layers by row, and the buildings, units, trees and other objects moved by the
+  offset. Until then the lists could leave them out.
+- **The map-size settings.** `MapSizes`, `MC_MAP_SIZE_*`, the editor's quick map-type change and the settings that
+  depend on the map size, such as `getCastleBuildRangeForMapSize`, know only 100 to 400.
 - **Narrow tile numbers and coordinates.** Some structures, commands and network packets keep a tile number or a
   coordinate in 16 bits or fewer. A tile number above 65535 or a coordinate above 32767 does not fit.
 - **Network packets.** The resync commands grow with the grid: a chunk of a tile layer is 10024 bytes at 800, and a
