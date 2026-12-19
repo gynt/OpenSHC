@@ -54,6 +54,7 @@ The renderer looks tiles up by screen position in `screenPointToTileNumber`: eig
 | `OPENSHC_SCREEN_POINT_TABLE_SIZE` | 80400 | one orientation's table |
 | `OPENSHC_SCREEN_POINT_TABLES_SIZE` | 321610 | the whole of `screenPointToTileNumber` |
 | `OPENSHC_SCREEN_POINT_ROW_PAIR` | 401 | the tiles in two screen rows |
+| `OPENSHC_MAP_HASH_CHUNK_BYTES` | 2512 | one chunk of a tile layer in the desync hash and a resync command |
 
 The enumerators that code already used take their values from these: `MC_MAP_XY_LIMIT`, `MC_MAP_XY_LIMIT_MIN_1`,
 `MC_MAP_XY_LIMIT_INCLUSIVE`, `MC_MAP_TILES_COUNT`, `MC_MAP_TILES_COUNT_MIN_1` and `MC_MAP_SECTOR_SIZE` in
@@ -74,12 +75,33 @@ Not every 400 in the code is the grid:
 
 - **The map sizes a game can be started with**, `MC_MAP_SIZE_100` to `MC_MAP_SIZE_400` and the `MapSizes` table of
   `DAT_TerrainDefinedData`, are game options. A smaller map is a smaller diamond in the middle of the same grid, with a
-  border of `SIZE - mapSize` cells around it. The largest option stays 400; the code that means the grid, such as
-  that border, uses `OPENSHC_MAP_SIZE`.
+  border of `SIZE - mapSize` cells around it. The largest option stays 400, and the game starts on it, as it reads
+  a map saved without a size as one; the code that means the grid, such as that border, uses `OPENSHC_MAP_SIZE`.
 - **Screen and menu coordinates, timers, distances, counters and graphics numbers** that happen to be 400, 200, 80 or
   40. `Unit::pathPlanStart[400]`, `AttackInfo[201]`, `aiTribeIDs[200]` and the AIV's `steps[100][100]` are not the
   grid either.
 - **The data tables** of the `DAT_*DefinedData` globals hold the original's values.
+- **Counts of things rather than tiles**: the moats, pitch ditches and climb data the desync hash covers in blocks,
+  `HASH_Unknown2[9][40]`, the 32, 64 and 128 chunks per tile layer (the sizes of the hash arrays), and the 200 tiles
+  `TroopValueState::decrementTileMap1104` handles a tick.
+
+### The desync hash
+
+The desync hash and the resync cover each tile layer in a fixed number of chunks, as many as the hash arrays in
+`GameSynchronyState` have entries: 32 for a layer of bytes, 64 for one of shorts and 128 for the logic layer of ints.
+What scales is the chunk: `OPENSHC_MAP_HASH_CHUNK_BYTES`, `TILES / 128 * 4` bytes, 2512 on the original's grid and
+10024 at 800. A short layer's chunk holds half as many tiles and the logic layer's a quarter. The last tiles of a
+layer fall in no chunk, 16 on the original's grid and 32 at 800, as in the original. A resync command
+(`SendResyncCharLayer`, `ResyncShortLayer`, `SendResyncIntLayer`) carries one chunk and two parameters of 4 bytes,
+and has to fit the 61000 bytes of `DAT_GameCommandFixedParameterLocation`; `CompileMacros.h` stops a build whose
+chunk does not (a grid of about 1970 or more).
+
+### Work spread over ticks
+
+`TroopValueState::decrementTileMap1104` handles the tile layer in blocks of 200 tiles, one a tick, and starts over at
+tile 0 after the last. The tile count is a multiple of 200 on grids of 400, 600, 800 and 1000, but not at 500
+(125500 tiles): there the last block stops at the end of the layer. The check is compiled in only for such a grid, so
+the 400 build is unchanged.
 
 ## Building at another size
 
@@ -111,14 +133,30 @@ build with the original.
 
 - The 400 build is byte-identical to the build before the change, in `.text`, `.data` and `.rdata`.
 - Builds at 500 and 800 compile and link.
-- Their disassembly was compared function by function with the 400 build's, for constants of the 400 grid that
-  stayed: 400, 399, 401, the tile and grid counts and their multiples, the sector and heat-map counts and their
-  squares. The ones left are not the grid: screen coordinates, timers and counters, struct field offsets, the moat
-  and signpost blocks, `MC_MAP_SIZE_400` as the largest map option, and the two items below that belong to the
-  next level (the minimap's 200-pixel rows and the 2512-byte chunks of the desync hash).
+- Their disassembly was compared function by function with the 400 build's. A constant that derives from the size
+  differs between the 500 and the 800 build, so a leftover is a value of the 400 grid's family (200, 201, 398 to 402,
+  the tile and grid counts and their multiples, 40, 80 and their squares, 2512, 3840) that a function holds in all
+  three builds. Global addresses move with the larger arrays, so only immediates below the image base count.
+- Every such leftover was looked up in the source. They are not the grid:
+  - screen and menu coordinates, widths and font sizes of the interface (most of them);
+  - timers, countdowns, distances and thresholds: `closestEnemyMicroDistance > 400` in the unit updates, the
+    `countdown = 400` of `WallAndPitchState`, the seagulls' timers, `searchGeneration > 32000`
+    (`PFC_SEARCH_GENERATION_LIMIT`), `highestPopularity = 8000`, a search distance of 400 in
+    `pathFindingWithBuildingsIncluded`, the 400 steps of a unit's path plan;
+  - unit, building and graphics numbers (`UT_*` compares, `gfxNumber = 400`, `animationFrame + 400`) and heights;
+  - structure field offsets and the sizes of structures that are not per tile (`signpostsMapEdge`, 6400 bytes;
+    `GameSynchronyState`'s per-player hash container, 3840 ints; a unit selection command of 402 bytes);
+  - the counts of the previous section;
+  - the map-size options (`MC_MAP_SIZE_200` and `MC_MAP_SIZE_400` compares and the startup map size);
+  - the minimap's 200-pixel picture (`drawMinimap`, `renderMinimapTileColors` and their neighbours), which is the
+    next level's.
+- The functions a first scan of the 800 build listed, such as `buildRallyPointPathForTribe` (1600, 2500 and 6400
+  sectors), `updateNofFpoints` and `setupMovementDirectionTranslationMatrix` (strides of 12800, 16000 and 25600
+  bytes), `setTileSystemMemoryLookupArrays` (160000, 250000 and 640000 cells) and `focusOnTile`, change with the
+  size in all their constants.
 
-To repeat the scan after a change, build the 400 build and one at another size, and look for functions whose
-constants include a value of the 400 grid in both.
+To repeat the scan after a change, build the 400 build and two at other sizes, and look for functions with a value
+of the 400 grid's family in all three.
 
 ## What a larger map still needs
 
@@ -141,12 +179,6 @@ They are the next level of the work:
   640 KB on the original's grid, 2.5 MB at 800, more than the default stack of 1 MB.
 - **Narrow tile numbers and coordinates.** Some structures, commands and network packets keep a tile number or a
   coordinate in 16 bits or fewer. A tile number above 65535 or a coordinate above 32767 does not fit.
-- **Network packets and the desync hashes.** The desync hash and the resync cover each tile layer in a fixed number
-  of chunks of 2512 bytes: 32 for a layer of bytes, 64 for one of shorts, 128 for one of ints (80384 of the 80400
-  tiles; `recomputeHashesAndSendResync`, `sendPendingResyncCommandsInBudget`, `SendResyncCharLayer` and its
-  neighbours). A resync command carries one chunk. A larger grid needs more chunks, which means larger hash arrays in
-  `GameSynchronyState`, or larger ones, which means larger commands. A resync also sends a heat-map column of
-  `OPENSHC_MAP_AI_CELLS_PER_SIDE` cells in one command, and commands have a fixed maximum size.
-- **Work spread over ticks.** `TroopValueState::decrementTileMap1104` handles 200 tiles a tick and starts over at
-  tile 0 after the last block. It assumes the tile count is a multiple of 200: that holds for grids of 400, 600, 800
-  and 1000, but at 500 (125500 tiles) the last block reads and writes 100 tiles past the end of the layer.
+- **Network packets.** The resync commands grow with the grid: a chunk of a tile layer is 10024 bytes at 800, and a
+  heat-map column has `OPENSHC_MAP_AI_CELLS_PER_SIDE` cells. They fit the command buffer, but whether the network
+  layer sends packets that large has not been checked, and a game between builds of different sizes cannot work.
