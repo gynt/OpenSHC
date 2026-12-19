@@ -16,7 +16,8 @@ namespace AI {
         this->heatMapYArray[0] = gridY;
         this->buildingApproriateGridXPosition = -1;
         this->buildingAppropriateGridYPosition = -1;
-        if (gridX > 79 || gridY > 79 || this->heatMaps[gridX][gridY].isNotNearEdgeUnk) {
+        if (gridX > (OPENSHC_MAP_AI_CELLS_PER_SIDE - 1) || gridY > (OPENSHC_MAP_AI_CELLS_PER_SIDE - 1)
+            || this->heatMaps[gridX][gridY].isNotNearEdgeUnk) {
             return;
         }
         ++this->mapExtraInfo.algorithmIterationNumber;
@@ -36,7 +37,9 @@ namespace AI {
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + x;
                 uint const candidateY
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + y;
-                if (this->heatMaps[x][y].isNotNearEdgeUnk && (candidateX > 79 || candidateY > 79)) {
+                if (this->heatMaps[x][y].isNotNearEdgeUnk
+                    && (candidateX > (OPENSHC_MAP_AI_CELLS_PER_SIDE - 1)
+                        || candidateY > (OPENSHC_MAP_AI_CELLS_PER_SIDE - 1))) {
                     continue;
                 }
                 int const notInLargestArea
@@ -62,7 +65,7 @@ namespace AI {
                 this->heatMapXArray[this->algBIndex] = candidateX;
                 this->heatMapYArray[this->algBIndex] = candidateY;
                 ++this->algBIndex;
-                if ((int)this->algBIndex >= 6400) {
+                if ((int)this->algBIndex >= OPENSHC_MAP_AI_CELLS_PER_SIDE * OPENSHC_MAP_AI_CELLS_PER_SIDE) {
                     this->algBIndex = 0;
                 }
             }
@@ -75,7 +78,7 @@ namespace AI {
                 return;
             }
             ++this->algAIndex;
-            if ((int)this->algAIndex >= 6400) {
+            if ((int)this->algAIndex >= OPENSHC_MAP_AI_CELLS_PER_SIDE * OPENSHC_MAP_AI_CELLS_PER_SIDE) {
                 this->algAIndex = 0;
             }
         }

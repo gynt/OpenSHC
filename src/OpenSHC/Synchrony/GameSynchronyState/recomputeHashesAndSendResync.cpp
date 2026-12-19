@@ -323,10 +323,11 @@ namespace Synchrony {
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[12] = subTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID] += subTotal;
         subTotal = 0;
-        for (int column = 0; column < 80; column = column + 1) {
+        for (int column = 0; column < OPENSHC_MAP_AI_CELLS_PER_SIDE; column = column + 1) {
             // fixme: it is wasteful to network latency to send the heatmap because it is a derivative of the map
             // state, as long as the map and tree state is correct, this is unnecessary
-            hash = DAT_DirectionAlgorithmState.computeHash(3840, (int*)DAT_AIVState.heatMaps[column]);
+            hash = DAT_DirectionAlgorithmState.computeHash(
+                sizeof(DAT_AIVState.heatMaps[column]), (int*)DAT_AIVState.heatMaps[column]);
             subTotal += hash;
             this->HASH_HeatMaps[this->currentPlayerSlotID][column] = hash;
         }

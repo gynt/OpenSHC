@@ -201,7 +201,7 @@ namespace Synchrony {
             }
         }
         if (this->sharedDesyncFlags[13]) {
-            for (int index = 0; index < 80; ++index) {
+            for (int index = 0; index < OPENSHC_MAP_AI_CELLS_PER_SIDE; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
                         && this->HASH_HeatMaps[DAT_GameSynchronyState.currentPlayerSlotID][index]

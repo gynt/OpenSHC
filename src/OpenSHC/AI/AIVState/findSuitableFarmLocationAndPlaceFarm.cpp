@@ -68,7 +68,8 @@ namespace AI {
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + x;
                 uint const gridY
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + y;
-                if (this->heatMaps[x][y].isNotNearEdgeUnk && (gridX > 79 || gridY > 79)) {
+                if (this->heatMaps[x][y].isNotNearEdgeUnk
+                    && (gridX > (OPENSHC_MAP_AI_CELLS_PER_SIDE - 1) || gridY > (OPENSHC_MAP_AI_CELLS_PER_SIDE - 1))) {
                     continue;
                 }
                 if (this->heatMaps[gridX][gridY].algorithmIterationNumber
@@ -84,7 +85,7 @@ namespace AI {
                 this->heatMapXArray[this->algBIndex] = gridX;
                 this->heatMapYArray[this->algBIndex] = gridY;
                 ++this->algBIndex;
-                if (this->algBIndex >= 6400) {
+                if (this->algBIndex >= OPENSHC_MAP_AI_CELLS_PER_SIDE * OPENSHC_MAP_AI_CELLS_PER_SIDE) {
                     this->algBIndex = 0;
                 }
                 if (this->heatMaps[gridX][gridY].tilesNotPartOfLargestAreaCount
@@ -110,7 +111,7 @@ namespace AI {
                 }
             }
             ++this->algAIndex;
-            if (this->algAIndex >= 6400) {
+            if (this->algAIndex >= OPENSHC_MAP_AI_CELLS_PER_SIDE * OPENSHC_MAP_AI_CELLS_PER_SIDE) {
                 this->algAIndex = 0;
             }
         }
