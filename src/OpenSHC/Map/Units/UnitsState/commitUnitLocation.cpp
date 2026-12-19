@@ -8,11 +8,11 @@ namespace Map {
         void UnitsState::commitUnitLocation(int unitID)
         {
             this->units[unitID].currentIndexInPathPlan = 0;
-            this->units[unitID].tunnelerFinishedDigging = 0;
-            this->units[unitID].field_0xe8 = FALSE;
+            this->units[unitID].movementStatus = 0;
+            this->units[unitID].enteredNextTile = FALSE;
             this->units[unitID].movementCooldown = 0;
-            this->units[unitID].movementRelated = 8;
-            this->units[unitID].unknownTestAgainst0_2 = 1;
+            this->units[unitID].stepProgress = 8;
+            this->units[unitID].isHidden = 1;
             this->setupUnitSharingCurrentTilePosition(unitID);
         }
 

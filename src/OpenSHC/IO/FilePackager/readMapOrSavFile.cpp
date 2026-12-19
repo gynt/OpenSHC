@@ -208,7 +208,7 @@ namespace IO {
                 if (building.someX != 0) {
                     shiftPosition(building.someX, building.someY);
                 }
-                building.secondTileUnk = convertOptionalTile(building.secondTileUnk);
+                building.gmOverlayTile = convertOptionalTile(building.gmOverlayTile);
                 building.miscDisplayLayerTile = convertOptionalTile(building.miscDisplayLayerTile);
             }
 
@@ -250,11 +250,11 @@ namespace IO {
                 if (unit.mimicCurrentXPosition != 0) {
                     shiftPosition(unit.mimicCurrentXPosition, unit.mimicCurrentYPosition);
                 }
-                if (unit.destinationX_2Unk != 0) {
-                    shiftPosition(unit.destinationX_2Unk, unit.destinationY_2Unk);
+                if (unit.requestedDestinationX != 0) {
+                    shiftPosition(unit.requestedDestinationX, unit.requestedDestinationY);
                 }
-                if (unit._someX_2 != 0) {
-                    shiftPosition(unit._someX_2, unit._someY_2);
+                if (unit.savedDestinationX != 0) {
+                    shiftPosition(unit.savedDestinationX, unit.savedDestinationY);
                 }
                 if (unit.targetX != 0) {
                     shiftPosition(unit.targetX, unit.targetY);
@@ -271,8 +271,8 @@ namespace IO {
                 unit.tile = convertOriginalTile(unit.tile);
                 unit.destinationTilePosition = convertOptionalTile(unit.destinationTilePosition);
                 unit.previousTilePosition = convertOptionalTile(unit.previousTilePosition);
-                unit.nextTileUnk = convertOptionalTile(unit.nextTileUnk);
-                unit.currentTilePosition_2Unk = convertOptionalTile(unit.currentTilePosition_2Unk);
+                unit.nextTile = convertOptionalTile(unit.nextTile);
+                unit.stepStartTile = convertOptionalTile(unit.stepStartTile);
                 unit.field_0x60 = convertOptionalTile(unit.field_0x60);
                 unit.targetedBuildingTile = convertOptionalTile(unit.targetedBuildingTile);
                 // the siege engines and the lord's household use the dig tile fields for counts
@@ -343,7 +343,7 @@ namespace IO {
                 climb.bottomTilePosition = convertOriginalTile(climb.bottomTilePosition);
                 climb.topXPosition += gridShift;
                 climb.topYPosition += gridShift;
-                climb.topTilePositionUnk = convertOriginalTile(climb.topTilePositionUnk);
+                climb.topTilePosition = convertOriginalTile(climb.topTilePosition);
             }
         }
 
@@ -395,15 +395,15 @@ namespace IO {
             for (int i = 0; i < countof(attack.spottedEnemyTiles); ++i) {
                 attack.spottedEnemyTiles[i].tile = convertOptionalTile(attack.spottedEnemyTiles[i].tile);
             }
-            for (int i = 0; i < attack.unitIDIndex_0x2c520 && i < countof(attack.tileArray_0x2bd50); ++i) {
-                attack.tileArray_0x2bd50[i] = convertOptionalTile(attack.tileArray_0x2bd50[i]);
+            for (int i = 0; i < attack.archerPostCount && i < countof(attack.archerPostTiles); ++i) {
+                attack.archerPostTiles[i] = convertOptionalTile(attack.archerPostTiles[i]);
             }
             for (int player = 0; player < countof(attack.playerInfo); ++player) {
                 Map::AttackInfoSubElement& info = attack.playerInfo[player];
                 convertAttackTiles(info.hackValuesArray, info.hack2, countof(info.hackValuesArray));
                 convertAttackTiles(info.scaleValuesArray, info.scale2, countof(info.scaleValuesArray));
                 convertAttackTiles(info.townValuesArray, info.town2, countof(info.townValuesArray));
-                convertAttackTiles(info.gateValuesArray, info.some1000ArrayIndex_2, countof(info.gateValuesArray));
+                convertAttackTiles(info.gateValuesArray, info.gateValuesCount, countof(info.gateValuesArray));
                 convertAttackTiles(info.moatValuesArray, info.moat2, countof(info.moatValuesArray));
                 convertAttackTiles(info.wideValuesArray, info.wide2, countof(info.wideValuesArray));
                 // not converted by Crusader DE
@@ -470,9 +470,9 @@ namespace IO {
                     shiftPosition(mapAndTime.playerKeepTile[i], mapAndTime.field_0x80[i]);
                 }
             }
-            for (int i = 0; i < countof(mapAndTime.somePairArray); ++i) {
-                if (mapAndTime.somePairArray[i].x > 0) {
-                    shiftPosition(mapAndTime.somePairArray[i].x, mapAndTime.somePairArray[i].y);
+            for (int i = 0; i < countof(mapAndTime.spacedSearchLocations); ++i) {
+                if (mapAndTime.spacedSearchLocations[i].x > 0) {
+                    shiftPosition(mapAndTime.spacedSearchLocations[i].x, mapAndTime.spacedSearchLocations[i].y);
                 }
             }
             for (int i = 0; i < countof(mapAndTime.deerSpawnLocationsXY); ++i) {
@@ -532,9 +532,9 @@ namespace IO {
                 for (int i = 0; i < tribe.rallyPointCount && i < countof(tribe.rallyPointArray); ++i) {
                     shiftPosition(tribe.rallyPointArray[i][0], tribe.rallyPointArray[i][1]);
                 }
-                tribe.someTile = convertOptionalTile(tribe.someTile);
+                tribe.attackTargetTile = convertOptionalTile(tribe.attackTargetTile);
                 // not converted by Crusader DE
-                tribe.someTile2 = convertOptionalTile(tribe.someTile2);
+                tribe.attackTargetDestinationTile = convertOptionalTile(tribe.attackTargetDestinationTile);
             }
 
             // Walls, crenels, moats and pitch ditches keep an index into locationsArray instead of a tile.
@@ -590,10 +590,10 @@ namespace IO {
 
         if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState == 5) {
             DAT_SoundEffectsHelperData1.SEC_Section1079.musicState = 1;
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
         }
 
-        DAT_SoundSystemState.mapLoadingAndLaunchGameRelated1();
+        DAT_SoundSystemState.resetBattleMusicState();
 
         DAT_LowLevelMemory.fillMemory_IntegerValue(sizeof(DAT_GameState.mapAndTime), 0, &DAT_GameState.mapAndTime);
 
@@ -610,7 +610,7 @@ namespace IO {
         DAT_GameCore.mapU4Int3_balanced = 0;
         DAT_GameState.mapAndTime.skirmishExtremeMode = 0;
         DAT_GameState.mapAndTime.skirmishExtremeMode2 = 0;
-        DAT_GameCore.isVictoryOrDefeatUnk = 0;
+        DAT_GameCore.isVictoryPending = 0;
         DAT_GameCore.altRToggleMinimapHideWildlife = 0;
 
         for (int i = 0; i < 8; ++i) {
@@ -767,14 +767,14 @@ namespace IO {
         {
             int _hardcodedMapTextAddressUnk;
             Global::GetStringBasedOnHardcodedMaps(
-                DAT_ResourceManager.getCurrentResourceCoreNameUnk(), &_hardcodedMapTextAddressUnk);
+                DAT_ResourceManager.getCurrentResourceBaseName(), &_hardcodedMapTextAddressUnk);
             if (_hardcodedMapTextAddressUnk) {
                 DAT_GameCore.descriptionUseStringTable = 1;
                 DAT_GameCore.descriptionStringTableIndex = _hardcodedMapTextAddressUnk;
             }
         }
 
-        this->versionNumOfCurrentFileTypeUnk = this->directory.magicNumOfFileType;
+        this->loadedFileVersion = this->directory.magicNumOfFileType;
         if (_loadAndSaveBarFunc) {
             (*_loadAndSaveBarFunc)(50);
         }
@@ -803,20 +803,20 @@ namespace IO {
 
 #if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
             bool const isConverted = fromOriginalGrid && this->currentlyReadFileSectionMemory > NULL
-                && !mapSectionAddrArray->unknown
+                && !mapSectionAddrArray->isSkipped
                 && readOriginalGridSection(mapSectionAddrArray->sectionId, this->currentlyReadFileSectionMemory,
                     this->currentlyReadFileSectionSize,
                     (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
                     this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
                     this->directory.isCompressed[this->currentlyReadFileSectionIndex]
-                        && !this->CRASHES_saveUncompressedUnk,
+                        && !this->isCompressionDisabled,
                     layerBuffer);
-            if (!isConverted && this->currentlyReadFileSectionMemory > NULL && !mapSectionAddrArray->unknown) {
+            if (!isConverted && this->currentlyReadFileSectionMemory > NULL && !mapSectionAddrArray->isSkipped) {
 #else
-            if (this->currentlyReadFileSectionMemory > NULL && !mapSectionAddrArray->unknown) {
+            if (this->currentlyReadFileSectionMemory > NULL && !mapSectionAddrArray->isSkipped) {
 #endif
                 if (!this->directory.isCompressed[this->currentlyReadFileSectionIndex]
-                    || this->CRASHES_saveUncompressedUnk) {
+                    || this->isCompressionDisabled) {
 
                     if (mapSectionAddrArray->sectionId == 1124
                         && this->directory.uncompressedSize[this->currentlyReadFileSectionIndex]
@@ -857,10 +857,10 @@ namespace IO {
 #endif
 
         this->tempMem = NULL;
-        DAT_SoundEffectsHelperData1.DAT_NegativeCountdownMin1ToMin4Becomes0 = 0;
-        DAT_SoundEffectsHelperData1.field_0x50 = 0;
-        DAT_SoundSystemState.currentSoundID_0x3278 = -1;
-        DAT_GameCore.field_0xa0 = DAT_GameCore.mapTimeInTicks;
+        DAT_SoundEffectsHelperData1.oudTracksRemaining = 0;
+        DAT_SoundEffectsHelperData1.fluteTracksRemaining = 0;
+        DAT_SoundSystemState.pendingMusicID = -1;
+        DAT_GameCore.mapTimeInTicksAtLoad = DAT_GameCore.mapTimeInTicks;
         if (DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
             DAT_GameCore.historicCampaignNumber = 4;
 

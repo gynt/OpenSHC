@@ -59,12 +59,12 @@ namespace AI {
         ++this->mapExtraInfo.algorithmIterationNumber;
         this->heatMapYArray[0] = campY;
         this->heatMaps[campX][campY].algorithmIterationNumber = this->mapExtraInfo.algorithmIterationNumber;
-        this->heatMaps[campX][campY].algorithmVisitCountUnk = this->visitCount;
+        this->heatMaps[campX][campY].searchDistance = this->visitCount;
 
         while (this->algAIndex != this->algBIndex) {
             int const x = this->heatMapXArray[this->algAIndex];
             int const y = this->heatMapYArray[this->algAIndex];
-            this->visitCount = this->heatMaps[x][y].algorithmVisitCountUnk;
+            this->visitCount = this->heatMaps[x][y].searchDistance;
             if (this->visitCount > 40) {
                 break;
             }
@@ -74,7 +74,7 @@ namespace AI {
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + x;
                 uint const gridY
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + y;
-                if (this->heatMaps[x][y].isNotNearEdgeUnk
+                if (this->heatMaps[x][y].isOutsideMap
                     && (gridX > (OPENSHC_MAP_AI_CELLS_PER_SIDE - 1) || gridY > (OPENSHC_MAP_AI_CELLS_PER_SIDE - 1))) {
                     continue;
                 }
@@ -124,7 +124,7 @@ namespace AI {
                         }
                     }
                 }
-                this->heatMaps[gridX][gridY].algorithmVisitCountUnk = this->visitCount + 1;
+                this->heatMaps[gridX][gridY].searchDistance = this->visitCount + 1;
                 this->heatMapXArray[this->algBIndex] = gridX;
                 this->heatMapYArray[this->algBIndex] = gridY;
                 ++this->algBIndex;

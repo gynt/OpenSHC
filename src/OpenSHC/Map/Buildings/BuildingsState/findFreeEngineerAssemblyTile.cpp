@@ -20,8 +20,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0040E120
         int BuildingsState::findFreeEngineerAssemblyTile(int playerID, int unitID)
         {
-            int const laddermenCount = (short)DAT_GameState.playerDataArray[playerID].someCount28;
-            int index = (int)DAT_GameState.playerDataArray[playerID].someCount27 - laddermenCount;
+            int const laddermenCount = (short)DAT_GameState.playerDataArray[playerID].laddermenRallyCount;
+            int index = (int)DAT_GameState.playerDataArray[playerID].engineersGuildRallyCount - laddermenCount;
             BOOLEnum isLadderman = FALSE;
             int assemblyIndex = 0;
             if (DAT_UnitsState.units[unitID].unitType == Units::UT_E_LADDER) {
@@ -35,11 +35,11 @@ namespace Map {
                 int const assemblyY
                     = DAT_GameState.playerDataArray[playerID].specialBuildingAssemblyPoints[assemblyIndex].y;
                 for (int i = index; i < 49; ++i) {
-                    int const x = DAT_BuildingDefinedData.SearchRelatedXYOffsets_1[i].x + assemblyX;
-                    int const y = DAT_BuildingDefinedData.SearchRelatedXYOffsets_1[i].y + assemblyY;
+                    int const x = DAT_BuildingDefinedData.NearbyTileSearchOffsets[i].x + assemblyX;
+                    int const y = DAT_BuildingDefinedData.NearbyTileSearchOffsets[i].y + assemblyY;
                     int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
                     int const occupantID = DAT_TileMapState.UnitLayer[tile];
-                    if (occupantID != 0 && occupantID != unitID && DAT_UnitsState.units[unitID].movementRelated == 8) {
+                    if (occupantID != 0 && occupantID != unitID && DAT_UnitsState.units[unitID].stepProgress == 8) {
                         continue;
                     }
                     if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(playerID,
@@ -67,12 +67,12 @@ namespace Map {
                     y = DAT_GameState.playerDataArray[playerID].engineersParadegroundLocations[i].y;
                 }
                 if ((uint)x > OPENSHC_MAP_SIZE - 1 || (uint)y > OPENSHC_MAP_SIZE - 1
-                    || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * OPENSHC_MAP_SIZE + x] == 0) {
+                    || DAT_ViewportRenderState.validTiles[y * OPENSHC_MAP_SIZE + x] == 0) {
                     continue;
                 }
                 int const occupantID
                     = DAT_TileMapState.UnitLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x];
-                if (occupantID != 0 && occupantID != unitID && DAT_UnitsState.units[unitID].movementRelated == 8) {
+                if (occupantID != 0 && occupantID != unitID && DAT_UnitsState.units[unitID].stepProgress == 8) {
                     continue;
                 }
                 this->DAT_TempXOffset = x;

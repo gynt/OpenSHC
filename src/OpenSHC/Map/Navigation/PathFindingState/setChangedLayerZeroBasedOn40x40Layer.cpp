@@ -15,17 +15,18 @@ namespace Map {
         {
             if (this->field_0x28 != 0 || flag_and_offset != 0) {
                 this->field_0x28 = 0;
-                this->mappingYRelated = 0;
+                this->dirtyMinY = 0;
                 this->yLimit = OPENSHC_MAP_SIZE - 1;
-                DAT_TileMapState.someIndex = 0;
-                DAT_TileMapState.someLimit = OPENSHC_MAP_SECTORS_PER_SIDE - 1;
-                DAT_TileMapState.someYLike = 0;
-                DAT_TileMapState.someYLikeLimit = OPENSHC_MAP_SECTORS_PER_SIDE - 1;
+                DAT_TileMapState.dirtySectionMinRow = 0;
+                DAT_TileMapState.dirtySectionMaxRow = OPENSHC_MAP_SECTORS_PER_SIDE - 1;
+                DAT_TileMapState.dirtySectionMinColumn = 0;
+                DAT_TileMapState.dirtySectionMaxColumn = OPENSHC_MAP_SECTORS_PER_SIDE - 1;
                 return;
             }
-            for (int sectionY = DAT_TileMapState.someIndex; sectionY <= DAT_TileMapState.someLimit; ++sectionY) {
-                for (int sectionX = DAT_TileMapState.someYLike; sectionX <= DAT_TileMapState.someYLikeLimit;
-                    ++sectionX) {
+            for (int sectionY = DAT_TileMapState.dirtySectionMinRow; sectionY <= DAT_TileMapState.dirtySectionMaxRow;
+                ++sectionY) {
+                for (int sectionX = DAT_TileMapState.dirtySectionMinColumn;
+                    sectionX <= DAT_TileMapState.dirtySectionMaxColumn; ++sectionX) {
                     if (DAT_TileMapState.mapping40x40[sectionY][sectionX] == 0) {
                         continue;
                     }
@@ -35,7 +36,7 @@ namespace Map {
                         for (int dx = 0; dx < OPENSHC_MAP_SECTOR_SIZE; ++dx) {
                             int const x = sectionX * OPENSHC_MAP_SECTOR_SIZE + dx;
                             if (x >= 0 && x < OPENSHC_MAP_SIZE && y >= 0 && y < OPENSHC_MAP_SIZE
-                                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * OPENSHC_MAP_SIZE + x] != 0) {
+                                && DAT_ViewportRenderState.validTiles[y * OPENSHC_MAP_SIZE + x] != 0) {
                                 DAT_TileMapState
                                     .ChangedLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x] = 0;
                             }
@@ -43,12 +44,12 @@ namespace Map {
                     }
                 }
             }
-            this->mappingYRelated = 1000;
+            this->dirtyMinY = 1000;
             this->yLimit = 0;
-            DAT_TileMapState.someIndex = 1000;
-            DAT_TileMapState.someLimit = 0;
-            DAT_TileMapState.someYLike = 1000;
-            DAT_TileMapState.someYLikeLimit = 0;
+            DAT_TileMapState.dirtySectionMinRow = 1000;
+            DAT_TileMapState.dirtySectionMaxRow = 0;
+            DAT_TileMapState.dirtySectionMinColumn = 1000;
+            DAT_TileMapState.dirtySectionMaxColumn = 0;
         }
 
     }

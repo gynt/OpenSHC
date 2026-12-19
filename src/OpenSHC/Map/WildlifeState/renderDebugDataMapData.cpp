@@ -110,7 +110,7 @@ namespace Map {
                     if (!this->grid[column][row].separateAreaID) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_BLUE.shortValue);
-                    } else if (this->grid[column][row].chimps) {
+                    } else if (this->grid[column][row].campgroundAreaTiles) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_RED.shortValue);
                     } else {
@@ -127,10 +127,10 @@ namespace Map {
                     } else if (this->grid[column][row].rabbitCount) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_RED.shortValue);
-                    } else if (this->grid[column][row].field_0x3c) {
+                    } else if (this->grid[column][row].isOnRallyPath) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_WHITE.shortValue);
-                    } else if (this->grid[column][row].field_0x50) {
+                    } else if (this->grid[column][row].farmFieldProximity) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_DARK_CYAN_GREY.shortValue);
                     } else {
@@ -158,7 +158,7 @@ namespace Map {
                     } else if (this->grid[column][row].buildingTiles) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_RED.shortValue);
-                    } else if (this->grid[column][row].field_0x34) {
+                    } else if (this->grid[column][row].dangerProximity) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_BRIGHT_YELLOW.shortValue);
                     } else {
@@ -184,7 +184,7 @@ namespace Map {
                     } else if (this->grid[column][row].deerCount) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_MODERATE_GREEN.shortValue);
-                    } else if (this->grid[column][row].field_0x34) {
+                    } else if (this->grid[column][row].dangerProximity) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_BRIGHT_YELLOW.shortValue);
                     } else {
@@ -201,13 +201,13 @@ namespace Map {
                     } else if (this->grid[column][row].lionCount) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_VIVID_BLUE.shortValue);
-                    } else if (this->grid[column][row].field_0x3c) {
+                    } else if (this->grid[column][row].isOnRallyPath) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_WHITE.shortValue);
-                    } else if (this->grid[column][row].casDisRelated2) {
+                    } else if (this->grid[column][row].floodLevel) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_BRIGHT_YELLOW.shortValue);
-                    } else if (this->grid[column][row].field_0x34) {
+                    } else if (this->grid[column][row].dangerProximity) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_BLACK.shortValue);
                     } else {
@@ -224,7 +224,7 @@ namespace Map {
                     } else if (this->grid[column][row].deerCount) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_RED.shortValue);
-                    } else if (this->grid[column][row].field_0x34) {
+                    } else if (this->grid[column][row].dangerProximity) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_BLACK.shortValue);
                     } else {
@@ -232,10 +232,10 @@ namespace Map {
                             y + row * 10 + 9, COL_LIME.shortValue);
                     }
                 } else if (this->DAT_DebugDataMapDataDisplayType == 8) {
-                    if (this->grid[column][row].field_0x60) {
+                    if (this->grid[column][row].castleCoreLevel) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_WHITE.shortValue);
-                    } else if (this->grid[column][row].field_0x64) {
+                    } else if (this->grid[column][row].castleExtent) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_BLACK.shortValue);
                     } else if (this->grid[column][row].castlebuildings) {
@@ -244,10 +244,10 @@ namespace Map {
                     } else if (!this->grid[column][row].separateAreaID) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_BLUE.shortValue);
-                    } else if (this->grid[column][row].unknownNonZero01) {
+                    } else if (this->grid[column][row].castleProximity) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_VIVID_BLUE.shortValue);
-                    } else if (this->grid[column][row].field_0x6c) {
+                    } else if (this->grid[column][row].isAttackStagingCandidate) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_RED.shortValue);
                     } else {
@@ -255,10 +255,10 @@ namespace Map {
                             y + row * 10 + 9, COL_LIME.shortValue);
                     }
                 } else if (this->DAT_DebugDataMapDataDisplayType == 9) {
-                    if (this->grid[column][row].field_0x74) {
+                    if (this->grid[column][row].isReachedFromSignpost) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_RED.shortValue);
-                    } else if (this->grid[column][row].unknownNonZero01) {
+                    } else if (this->grid[column][row].castleProximity) {
                         DAT_PencilRenderCore.drawColorBox(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
                             y + row * 10 + 9, COL_VIVID_BLUE.shortValue);
                     } else if (!this->grid[column][row].separateAreaID) {

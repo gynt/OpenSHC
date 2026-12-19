@@ -83,7 +83,7 @@ Not every 400 in the code is the grid:
 - **The data tables** of the `DAT_*DefinedData` globals hold the original's values.
 - **Counts of things rather than tiles**: the moats, pitch ditches and climb data the desync hash covers in blocks,
   `HASH_Unknown2[9][40]`, the 32, 64 and 128 chunks per tile layer (the sizes of the hash arrays), and the 200 tiles
-  `TroopValueState::decrementTileMap1104` handles a tick.
+  `TroopValueState::decayTileMap1104Slice` handles a tick.
 
 ### The desync hash
 
@@ -98,7 +98,7 @@ chunk does not (a grid of about 1970 or more).
 
 ### Work spread over ticks
 
-`TroopValueState::decrementTileMap1104` handles the tile layer in blocks of 200 tiles, one a tick, and starts over at
+`TroopValueState::decayTileMap1104Slice` handles the tile layer in blocks of 200 tiles, one a tick, and starts over at
 tile 0 after the last. The tile count is a multiple of 200 on grids of 400, 600, 800 and 1000, but not at 500
 (125500 tiles): there the last block stops at the end of the layer. The check is compiled in only for such a grid, so
 the 400 build is unchanged.
@@ -196,9 +196,9 @@ On a grid larger than the original's (`OPENSHC_MAP_SIZE` above 400), the game ha
 
   Crusader DE did the same for its larger maps: it converts files older than its version 0xD2 with the same offset
   (`FUN_180046030` and `FUN_180046150` in CrusaderDE.dll). The conversion follows its list of fields, named by
-  OpenSHC's structures, and adds a few it leaves out: a tower's `someX`/`someY`, a building's `secondTileUnk` and
+  OpenSHC's structures, and adds a few it leaves out: a tower's `someX`/`someY`, a building's `gmOverlayTile` and
   `miscDisplayLayerTile`, the mercenary assembly points, the people lists of each player's attack information, a
-  tribe's `someTile2` and an AIV's keep position. DE's `MapAndTimeState` holds four more bytes before the signposts,
+  tribe's `attackTargetDestinationTile` and an AIV's keep position. DE's `MapAndTimeState` holds four more bytes before the signposts,
   so its offsets from there on are four higher than OpenSHC's; DE's section 1096 has no counterpart here. DE also gave
   the converted sections new IDs (1001 becomes 3003) to tell the formats apart; OpenSHC tells them apart by the logic
   layer's size and keeps the IDs.

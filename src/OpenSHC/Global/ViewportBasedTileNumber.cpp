@@ -21,9 +21,9 @@ int Global::ViewportBasedTileNumber()
         }
     }
     return DAT_ViewportRenderState.screenPointToTileNumber[DAT_ViewportRenderState.viewportState.viewportX / 32
-        + (DAT_ViewportRenderState.viewportState.viewportY / 16 + DAT_ViewportRenderState.viewportState.mbr_0xb0 / 2)
+        + (DAT_ViewportRenderState.viewportState.viewportY / 16 + DAT_ViewportRenderState.viewportState.screenCenterRowOffset / 2)
             * OPENSHC_SCREEN_POINT_ROW_PAIR
-        + DAT_ViewportRenderState.viewportState.mbr_0xac + orientationOffset];
+        + DAT_ViewportRenderState.viewportState.screenCenterColumnOffset + orientationOffset];
 }
 
 }

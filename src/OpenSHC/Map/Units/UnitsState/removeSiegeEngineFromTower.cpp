@@ -1,0 +1,47 @@
+#include "../UnitsState.func.hpp"
+
+#include "OpenSHC/Map/Buildings/Enums/DefensiveTowerEngineType.hpp"
+#include "OpenSHC/Map/Units/States/UnitState.hpp"
+#include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/Units/UnitType.hpp"
+
+#include "OpenSHC/Globals/DAT_BuildingsState.hpp"
+#include "OpenSHC/Globals/DAT_TileMapState.hpp"
+
+namespace OpenSHC {
+namespace Map {
+    namespace Units {
+
+        // FUNCTION: STRONGHOLDCRUSADER 0x00537E00
+        void UnitsState::removeSiegeEngineFromTower(int buildingID)
+        {
+            /* the original writes the search out once per siege engine type */
+            switch (DAT_BuildingsState.buildings[buildingID].defensiveTowerEngineType) {
+            case Buildings::Enums::DTET_MANGONEL:
+                for (int unitID = 0; unitID < this->maxUnitCount; ++unitID) {
+                    if (this->units[unitID].logicalState == OpenSHC::Map::Units::ULS_NORMAL
+                        && !this->units[unitID].dying
+                        && this->units[unitID].unitType == OpenSHC::Map::Units::UT_S_MANGONEL
+                        && DAT_TileMapState.BuildingLayer[this->units[unitID].tile] == buildingID) {
+                        this->units[unitID].state.mangonel = OpenSHC::Map::Units::States::USMG_REMOVING_WITH_CREW;
+                        return;
+                    }
+                }
+                break;
+            case Buildings::Enums::DTET_BALLISTA:
+                for (int unitID = 0; unitID < this->maxUnitCount; ++unitID) {
+                    if (this->units[unitID].logicalState == OpenSHC::Map::Units::ULS_NORMAL
+                        && !this->units[unitID].dying
+                        && this->units[unitID].unitType == OpenSHC::Map::Units::UT_S_BALLISTA
+                        && DAT_TileMapState.BuildingLayer[this->units[unitID].tile] == buildingID) {
+                        this->units[unitID].state.ballista = OpenSHC::Map::Units::States::USBA_REMOVING_WITH_CREW;
+                        return;
+                    }
+                }
+                break;
+            }
+        }
+
+    }
+}
+}

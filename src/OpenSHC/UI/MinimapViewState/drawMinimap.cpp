@@ -72,7 +72,7 @@ namespace UI {
         int scale = 1;
         int blitWidth = width;
         int const blitHeight = height;
-        ushort* const buffer = this->field_0x44;
+        ushort* const buffer = this->pixelBuffer;
         int sourceColumnBase = 0;
         int sourceRowBase = 0;
         BOOLEnum showBox = TRUE;
@@ -108,23 +108,23 @@ namespace UI {
             this->setMapPropertyDependingOnMapSize(0, 100);
             DAT_MiniMapDefinedData.cachedMapOrientation = DAT_TileMapState.mapOrientation;
         }
-        if (this->field_0x38 != 0) {
-            if (this->field_0x34 == 0) {
-                this->setTileColorsDependingOnMapSize(this->field_0x34, 2);
-                this->setMapPropertyDependingOnMapSize(this->field_0x34, 2);
+        if (this->pendingRefreshPasses != 0) {
+            if (this->refreshProgressPercent == 0) {
+                this->setTileColorsDependingOnMapSize(this->refreshProgressPercent, 2);
+                this->setMapPropertyDependingOnMapSize(this->refreshProgressPercent, 2);
                 DAT_TileMapState.collectCliffEdgeTilesForClimbData();
-                this->field_0x34 += 2;
+                this->refreshProgressPercent += 2;
             } else {
-                this->setTileColorsDependingOnMapSize(this->field_0x34, 2);
-                this->setMapPropertyDependingOnMapSize(this->field_0x34, 2);
-                this->field_0x34 += 2;
+                this->setTileColorsDependingOnMapSize(this->refreshProgressPercent, 2);
+                this->setMapPropertyDependingOnMapSize(this->refreshProgressPercent, 2);
+                this->refreshProgressPercent += 2;
                 // (int): the original compares signed (the header has undefined4)
-                if ((int)this->field_0x34 >= 100) {
-                    --this->field_0x38;
-                    if ((int)this->field_0x38 > 0) {
-                        this->field_0x34 = 0;
+                if ((int)this->refreshProgressPercent >= 100) {
+                    --this->pendingRefreshPasses;
+                    if ((int)this->pendingRefreshPasses > 0) {
+                        this->refreshProgressPercent = 0;
                     } else {
-                        this->field_0x38 = 0;
+                        this->pendingRefreshPasses = 0;
                     }
                 }
             }
@@ -137,7 +137,7 @@ namespace UI {
             if (intoPreview > 0) {
                 DAT_PencilRenderCore.surfacePtr = (ushort*)this->loadedMiniMap;
                 DAT_PencilRenderCore.horizontalByteSize = sizeof(this->loadedMiniMap[0]);
-                this->someMiniMapCounterTill4 = 0;
+                this->blinkFrame = 0;
             } else {
                 DAT_PencilRenderCore.setupPencilSurface();
             }
@@ -236,7 +236,7 @@ namespace UI {
         if (intoPreview > 0) {
             DAT_PencilRenderCore.surfacePtr = (ushort*)this->loadedMiniMap;
             DAT_PencilRenderCore.horizontalByteSize = sizeof(this->loadedMiniMap[0]);
-            this->someMiniMapCounterTill4 = 0;
+            this->blinkFrame = 0;
         } else {
             DAT_PencilRenderCore.setupPencilSurface();
         }
@@ -367,7 +367,7 @@ namespace UI {
                                 if (DAT_GameState.mapAndTime.playerTeams[owner]
                                         != DAT_GameState.mapAndTime
                                             .playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
-                                    && DAT_UnitsState.units[unit].assassinsMicroDistanceToEnemyUnk > 160
+                                    && DAT_UnitsState.units[unit].assassinNearestEnemyMicroDistance > 160
                                     && DAT_UnitsState.units[unit].state.generic != Map::Units::States::US_MELEE_ATTACK
                                     && DAT_UnitsState.units[unit].state.generic
                                         != Map::Units::States::US_MELEE_ATTACK_WALL
@@ -390,7 +390,7 @@ namespace UI {
                             case Map::Units::UT_S_BALLISTA:
                             case Map::Units::UT_S_FBALLISTA:
                                 color = DAT_MiniMapDefinedData.PlayerColorColors[DAT_BlendingDefinedData
-                                        .PlayerSlotUnitColor[colorPlayer]][this->someMiniMapCounterTill4][isRGB565];
+                                        .PlayerSlotUnitColor[colorPlayer]][this->blinkFrame][isRGB565];
                                 break;
                             default:
                                 color = DAT_MiniMapDefinedData.PlayerColorColors[DAT_BlendingDefinedData
@@ -502,7 +502,7 @@ namespace UI {
                         case Map::Units::UT_A_ASSASSIN:
                             if (DAT_GameState.mapAndTime.playerTeams[owner]
                                     != DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
-                                && DAT_UnitsState.units[unit].assassinsMicroDistanceToEnemyUnk > 160
+                                && DAT_UnitsState.units[unit].assassinNearestEnemyMicroDistance > 160
                                 && DAT_UnitsState.units[unit].state.generic != Map::Units::States::US_MELEE_ATTACK
                                 && DAT_UnitsState.units[unit].state.generic != Map::Units::States::US_MELEE_ATTACK_WALL
                                 && (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY

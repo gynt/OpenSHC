@@ -30,7 +30,7 @@ namespace Map {
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
             }
             this->subtractResourcesStoredInBuilding(buildingID);
-            DAT_UnitsState.setTowerSiegeEngineToIdle(buildingID);
+            DAT_UnitsState.removeSiegeEngineFromTower(buildingID);
             if ((this->buildings[buildingID].buildingType == BT_OUTPOST_EUROPEAN
                     || this->buildings[buildingID].buildingType == BT_OUTPOST_ARABIAN)
                 && this->buildings[buildingID].tribeID > 0
@@ -43,9 +43,9 @@ namespace Map {
                 DAT_UnitsState.removeUnitFromItsTribe(this->buildings[buildingID].oxTetherRelatedUnitID,
                     this->buildings[buildingID].oxTetherRelatedUnitUID);
             } else if (this->buildings[buildingID].buildingType == BT_CATHEDRAL) {
-                DAT_GameState.mapAndTime.cathedralRelated1 = 1;
+                DAT_GameState.mapAndTime.wasCathedralDestroyed = 1;
             }
-            this->spawnCrowForBuilding(buildingID);
+            this->spawnDemolitionSmokeForBuilding(buildingID);
             DAT_TileMapState.clearBuildingFromTerrain(buildingID);
             DAT_GameState.updatePrimaryBuildingPlayerDataReferences(buildingID);
             DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(Building), 0, &this->buildings[buildingID]);

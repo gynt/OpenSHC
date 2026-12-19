@@ -23,16 +23,16 @@ namespace Map {
         {
             // The original reads the wave's player here, before any of the calls below.
             int const playerID = (char)DAT_TroopValueState.attackInfo.attackWavePlayerIDArray[attackID];
-            BOOLEnum isAttackMostlyAlive = this->isLessThanPercentageOfTribesInAttackDying(attackID, (int)(50));
-            if (isAttackMostlyAlive && !DAT_TroopValueState.attackInfo.attackAlarmPlayed) {
+            BOOLEnum hasWaveGathered = this->haveAttackTribesArrived(attackID, (int)(50));
+            if (hasWaveGathered && !DAT_TroopValueState.attackInfo.attackAlarmPlayed) {
                 this->playAttackAlarmSound();
             }
             if (!DAT_TroopValueState.attackInfo.attackAlarmPlayed) {
                 return;
             }
             if (DAT_TroopValueState.attackInfo.attackWaveTicker[attackID] == 0) {
-                DAT_TroopValueState.attackInfo.someCounter1++;
-                this->aiRecomputeAttacks2(TRUE, attackID);
+                DAT_TroopValueState.attackInfo.attackStageCounter++;
+                this->aiRecomputeAttacksAndScanAttackPoints(TRUE, attackID);
                 if (0 < DAT_TroopValueState.attackInfo.tentPoints) {
                     this->placeSiegeTentsAndAssignEngineers(attackID, TRUE);
                     this->placeTunnelForEveryTunneler(attackID);
@@ -55,7 +55,7 @@ namespace Map {
                 >= DAT_AttackInfoDefinedData.AttackWaveDurationPerAttacker[DAT_TroopValueState.attackInfo.attacker]) {
                 BOOLEnum isMission39 = DAT_GameCore.missionNumber1to20 == 39;
                 DAT_TroopValueState.attackInfo.attackWaveTicker[attackID] = 10000;
-                DAT_TroopValueState.attackInfo.value3Array01[attackID] = Map::Enums::AWS_ASSIGNING_TARGETS;
+                DAT_TroopValueState.attackInfo.attackWaveStates[attackID] = Map::Enums::AWS_ASSIGNING_TARGETS;
                 DAT_TroopValueState.attackInfo.value10 = 0;
                 if ((isMission39) && (DAT_TroopValueState.attackInfo.attacker == 4)) {
                     /*
