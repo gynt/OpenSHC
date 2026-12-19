@@ -63,7 +63,15 @@ namespace Game {
             } else if (this->gameTicksLoadBalancer >= 100 && this->gameTicksLoadBalancer < 109) {
                 DAT_UnitsState.recomputeTroopValuesForPlayer(this->gameTicksLoadBalancer - 100);
             } else if (this->gameTicksLoadBalancer >= 110 && this->gameTicksLoadBalancer < 150) {
+#if OPENSHC_MAP_SECTORS_PER_SIDE == 40
                 DAT_WildlifeState.updateWildlifeGrid(this->gameTicksLoadBalancer - 110);
+#else
+                // one row of sectors a tick on the original's grid; another grid shares its rows out over the 40 ticks
+                for (int row = (this->gameTicksLoadBalancer - 110) * OPENSHC_MAP_SECTORS_PER_SIDE / 40;
+                     row < (this->gameTicksLoadBalancer - 109) * OPENSHC_MAP_SECTORS_PER_SIDE / 40; ++row) {
+                    DAT_WildlifeState.updateWildlifeGrid(row);
+                }
+#endif
             } else if (this->gameTicksLoadBalancer == 150) {
                 DAT_WildlifeState.updateWildlife();
             } else if (this->gameTicksLoadBalancer == 151) {

@@ -76,7 +76,7 @@ namespace UI {
                 DAT_TileMapState.field_0x55487c = 200;
                 DAT_TileMapState.forceFullTileMapRedraw();
                 DAT_GameState.processGameTick();
-                for (int row = 0; row < 40; ++row) {
+                for (int row = 0; row < OPENSHC_MAP_SECTORS_PER_SIDE; ++row) {
                     DAT_WildlifeState.updateWildlifeGrid(row);
                 }
                 DAT_WildlifeState.updateWildlife();
