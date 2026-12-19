@@ -180,34 +180,41 @@ On a grid larger than the original's (`OPENSHC_MAP_SIZE` above 400), the game ha
   `UpgradeMapLogicToVersion_102` copies the logic layer to the stack too (640 KB at 800); it runs before the lookup
   is built, not inside it. Moving both arrays off the stack would remove the need.
 - **Files of another grid.** Maps and saves store each layer by its `sizeof`, so the original's files have layers of
-  another size. `readMapOrSavFile` compares the logic layer's size with its own. A map of the original's grid is
-  converted: it is centred in the larger grid, as the original centres a 160 or 200 tile map in its own, so the tile
-  at (x, y) moves to (x + 200, y + 200) at 800. Each tile layer is read into a buffer and copied row by row to its
-  place (the pathfinding costs of section 1105 are nine planes); the tiles around it are zero, and the random layer
-  gets random numbers there. Then the buildings, trees, rocks, units, entities, seagulls, moats, pitch ditches and
-  climb data move: tile coordinates by 200, micro positions (eight per tile) by 1600, and tile numbers to their new
-  tile. The wildlife grid (1034) and the AI heat maps (1114) are left out, `prepareMap` rebuilds the one and a map
-  has no heat yet. The map keeps its size from section 1050, so a 400 map plays as a 400 map in the middle of the
-  grid. A saved game of the original's grid is not converted, since its tribes, AI and attack state hold positions
-  too, nor is a file of any other grid: those still give an empty map of the whole grid.
+  another size. `readMapOrSavFile` compares the logic layer's size with its own. A map or saved game of the original's
+  grid is converted: it is centred in the larger grid, as the original centres a 160 or 200 tile map in its own, so
+  the tile at (x, y) moves to (x + 200, y + 200) at 800. Each tile layer is read into a buffer and copied row by row
+  to its place (the pathfinding costs of section 1105 are nine planes); the tiles around it are zero, and the random
+  layer gets random numbers there. The AI heat maps (1114), one cell per five by five tiles, move by 40 cells; the
+  wildlife grid (1034) is left out, `prepareMap` rebuilds it. Then everything that holds a position moves: tile
+  coordinates by 200, micro positions (eight per tile) by 1600, and tile numbers to their new tile.
+  `convertOriginalGridObjects` moves the buildings, trees, rocks, units, entities, seagulls, moats, pitch ditches and
+  climb data; `convertOriginalGridState` the attack information (1091), the players' entries, parade grounds,
+  assembly points and AIV unit slots (1022), the keeps, animal spawns, signposts, move destinations and attack
+  vectors of section 1023, the tribes' targets and rally points (1016) and the AIV build steps and wall locations
+  (1107). A file of the original's grid, map or save, therefore keeps its size from section 1050 and plays as a 400
+  map in the middle of the grid. A file of any other grid is not read: it still gives an empty map of the whole grid.
 
-  Crusader DE did the same for its larger maps: it converts maps older than its version 0xD2 with the same offset and
-  the same fields for these structures (`FUN_180046030` and `FUN_180046150` in CrusaderDE.dll), and goes on to the
-  tribes, AI and attack state. It also gave the converted sections new IDs (1001 becomes 3003) to tell the formats
-  apart; OpenSHC tells them apart by the logic layer's size and keeps the IDs.
+  Crusader DE did the same for its larger maps: it converts files older than its version 0xD2 with the same offset
+  (`FUN_180046030` and `FUN_180046150` in CrusaderDE.dll). The conversion follows its list of fields, named by
+  OpenSHC's structures, and adds a few it leaves out: a tower's `someX`/`someY`, a building's `secondTileUnk` and
+  `miscDisplayLayerTile`, the mercenary assembly points, the people lists of each player's attack information, a
+  tribe's `someTile2` and an AIV's keep position. DE's `MapAndTimeState` holds four more bytes before the signposts,
+  so its offsets from there on are four higher than OpenSHC's; DE's section 1096 has no counterpart here. DE also gave
+  the converted sections new IDs (1001 becomes 3003) to tell the formats apart; OpenSHC tells them apart by the logic
+  layer's size and keeps the IDs.
 
 At 800 this was tried in the game: a new map of the whole grid, edited in its far corners, saved and loaded again;
 two keeps placed in the editor, so the map shows in the skirmish list as a two-player map with its keeps on the
 preview; and a skirmish on it against an AI lord, who built a walled castle and recruited troops while the player
 built a granary. An original map, Close Encounters, played as a skirmish against an AI lord: the keeps, stockpiles,
-trees, rocks and animals stood in their places, and the lord built a walled castle, a quarry and orchards.
+trees, rocks and animals stood in their places, and the lord built a walled castle, a quarry and orchards. A saved
+game of the original's, Door01 (a game well under way with several AI castles), loaded with its castles, troops,
+siege engines and workshops in place, and went on playing: fires burnt, units moved and a siege went on.
 
 `VC_MAP_SURFACE_HEIGHT` (2076) is not the grid's: its uses clamp a screen y in two building renderers.
 
 ## What a larger map still needs
 
-- **The original's saved games.** Converting one also needs the tribes, the AI state and the attack information
-  moved, as Crusader DE does; their layouts differ from DE's, so its offsets do not carry over.
 - **The map-size settings.** `MapSizes`, `MC_MAP_SIZE_*`, the editor's quick map-type change and the settings that
   depend on the map size, such as `getCastleBuildRangeForMapSize`, know only 100 to 400.
 - **Narrow tile numbers and coordinates.** Some structures, commands and network packets keep a tile number or a

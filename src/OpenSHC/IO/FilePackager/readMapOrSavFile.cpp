@@ -26,11 +26,14 @@
 #if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
+#include "OpenSHC/Globals/DAT_AIVState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
 #include "OpenSHC/Globals/DAT_LandscapeState.hpp"
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
+#include "OpenSHC/Globals/DAT_TribesState.hpp"
+#include "OpenSHC/Globals/DAT_TroopValueState.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 #include "OpenSHC/Globals/SEC_RNG.hpp"
 #endif
@@ -119,13 +122,38 @@ namespace IO {
             }
         }
 
-        // Reads a section of an original grid's file whose size depends on the grid. Tile layers are converted; the
-        // wildlife grid (1034) and the AI heat maps (1114) are left out, prepareMap rebuilds the wildlife grid and a map
-        // has no heat yet. Returns false for any other section, which is read as it is.
+        // The AI heat maps hold one cell per five by five tiles, indexed [x][y]; each column of cells moves as a whole.
+        void readOriginalHeatMaps(void* data, int dataSize, bool isCompressed, char* layerBuffer)
+        {
+            int const originalCellsPerSide = OPENSHC_MAP_SIZE_ORIGINAL / OPENSHC_MAP_AI_CELL_SIZE;
+            int const cellShift = gridShift / OPENSHC_MAP_AI_CELL_SIZE;
+            int const columnSize = originalCellsPerSide * (int)sizeof(DAT_AIVState.heatMaps[0][0]);
+            if (gridShift % OPENSHC_MAP_AI_CELL_SIZE != 0 || dataSize != originalCellsPerSide * columnSize) {
+                return;
+            }
+            char* source = (char*)data;
+            if (isCompressed) {
+                DAT_DecoderState.decodeData(data, layerBuffer);
+                source = layerBuffer;
+            }
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_AIVState.heatMaps), 0, DAT_AIVState.heatMaps);
+            for (int x = 0; x < originalCellsPerSide; ++x) {
+                DAT_LowLevelMemory.copyData(
+                    columnSize, source + x * columnSize, &DAT_AIVState.heatMaps[x + cellShift][cellShift]);
+            }
+        }
+
+        // Reads a section of an original grid's file whose size depends on the grid. Tile layers and the AI heat maps
+        // (1114) are converted; the wildlife grid (1034) is left out, prepareMap rebuilds it. Returns false for any
+        // other section, which is read as it is.
         bool readOriginalGridSection(int sectionId, void* memory, int memorySize, void* data, int dataSize,
             bool isCompressed, char* layerBuffer)
         {
-            if (sectionId == 1034 || sectionId == 1114) {
+            if (sectionId == 1034) {
+                return true;
+            }
+            if (sectionId == 1114) {
+                readOriginalHeatMaps(data, dataSize, isCompressed, layerBuffer);
                 return true;
             }
             int const elementsPerTile = memorySize / OPENSHC_MAP_TILES_COUNT;
@@ -158,9 +186,7 @@ namespace IO {
             return true;
         }
 
-        // Moves what stands on the map: the fields Crusader DE converts for its maps of version 0xD2 and older, for the
-        // structures a map holds before its game starts. A saved game also holds tribes, AI and attack state, so it is
-        // not converted.
+        // Moves what stands on the map: the fields Crusader DE converts for its files of version 0xD2 and older.
         void convertOriginalGridObjects()
         {
             for (int id = 1; id < countof(DAT_BuildingsState.buildings); ++id) {
@@ -178,6 +204,12 @@ namespace IO {
                 for (int i = 0; i < countof(building.tileRefs); ++i) {
                     building.tileRefs[i] = convertOptionalTile(building.tileRefs[i]);
                 }
+                // not converted by Crusader DE: the towers' corner and the tiles setMiscDisplayLayer marks
+                if (building.someX != 0) {
+                    shiftPosition(building.someX, building.someY);
+                }
+                building.secondTileUnk = convertOptionalTile(building.secondTileUnk);
+                building.miscDisplayLayerTile = convertOptionalTile(building.miscDisplayLayerTile);
             }
 
             for (int id = 1; id < countof(DAT_LandscapeState.trees); ++id) {
@@ -315,16 +347,224 @@ namespace IO {
             }
         }
 
-        bool isSaveFileName(char const* name)
+        void shiftPosition(int& x, int& y)
         {
-            char const* extension = NULL;
-            for (; *name != '\0'; ++name) {
-                if (*name == '.') {
-                    extension = name;
+            x += gridShift;
+            y += gridShift;
+        }
+
+        // The attack lists hold tile pairs; count is the number of entries in use.
+        template <typename Element> void convertAttackTiles(Element* values, int count, int capacity)
+        {
+            for (int i = 0; i < count && i < capacity; ++i) {
+                values[i].tile = convertOptionalTile(values[i].tile);
+                values[i].tile2 = convertOptionalTile(values[i].tile2);
+            }
+        }
+
+        template <typename Element> void convertAttackPoints(Element* points, int count, int capacity)
+        {
+            for (int i = 0; i < count && i < capacity; ++i) {
+                if (points[i].x != 0) {
+                    shiftPosition(points[i].x, points[i].y);
+                    points[i].tile = convertOptionalTile(points[i].tile);
                 }
             }
-            return extension != NULL && (extension[1] | 0x20) == 's' && (extension[2] | 0x20) == 'a'
-                && (extension[3] | 0x20) == 'v' && extension[4] == '\0';
+        }
+
+        // Moves what the players, their AI and their tribes remember of the map, which a saved game holds once the game
+        // has started: the fields Crusader DE converts for its files of version 0xD2 and older, named by our structures.
+        // DE's MapAndTimeState holds four more bytes before the signposts, so its offsets differ from there on.
+        void convertOriginalGridState()
+        {
+            Map::AttackInfo& attack = DAT_TroopValueState.attackInfo;
+            convertAttackTiles(attack.high2ValuesArray, attack.high2, countof(attack.high2ValuesArray));
+            convertAttackTiles(attack.arch2ValuesArray, attack.arch2, countof(attack.arch2ValuesArray));
+            convertAttackTiles(attack.lordValuesArray, attack.lord3, countof(attack.lordValuesArray));
+            convertAttackTiles(attack.peopleValuesArray, attack.people2, countof(attack.peopleValuesArray));
+            convertAttackPoints(attack.archerPointArray, attack.archerPoints, countof(attack.archerPointArray));
+            convertAttackPoints(attack.supportPointsArray, attack.supportPoints, countof(attack.supportPointsArray));
+            convertAttackPoints(attack.tentPointsValues, attack.tentPoints, countof(attack.tentPointsValues));
+            for (int i = 0;
+                i < attack.targetedBuildingTilesArraySize && i < countof(attack.targetedBuildingTilesArray); ++i) {
+                attack.targetedBuildingTilesArray[i] = convertOptionalTile(attack.targetedBuildingTilesArray[i]);
+            }
+            for (int i = 0; i < attack.nof_fpoints && i < countof(attack.nof_fpointsArray); ++i) {
+                shiftPosition(attack.nof_fpointsArray[i][0], attack.nof_fpointsArray[i][1]);
+            }
+            for (int i = 0; i < countof(attack.spottedEnemyTiles); ++i) {
+                attack.spottedEnemyTiles[i].tile = convertOptionalTile(attack.spottedEnemyTiles[i].tile);
+            }
+            for (int i = 0; i < attack.unitIDIndex_0x2c520 && i < countof(attack.tileArray_0x2bd50); ++i) {
+                attack.tileArray_0x2bd50[i] = convertOptionalTile(attack.tileArray_0x2bd50[i]);
+            }
+            // an x and y at 0x46A00, in the padding: naming them in AttackInfo.hpp changes the code the original's
+            // grid builds
+            int* const pairInPadding = (int*)&attack.padding_0x469f8[0x46A00 - 0x469F8];
+            if (pairInPadding[0] != 0) {
+                shiftPosition(pairInPadding[0], pairInPadding[1]);
+            }
+            for (int player = 0; player < countof(attack.playerInfo); ++player) {
+                Map::AttackInfoSubElement& info = attack.playerInfo[player];
+                convertAttackTiles(info.hackValuesArray, info.hack2, countof(info.hackValuesArray));
+                convertAttackTiles(info.scaleValuesArray, info.scale2, countof(info.scaleValuesArray));
+                convertAttackTiles(info.townValuesArray, info.town2, countof(info.townValuesArray));
+                convertAttackTiles(info.gateValuesArray, info.some1000ArrayIndex_2, countof(info.gateValuesArray));
+                convertAttackTiles(info.moatValuesArray, info.moat2, countof(info.moatValuesArray));
+                convertAttackTiles(info.wideValuesArray, info.wide2, countof(info.wideValuesArray));
+                // not converted by Crusader DE
+                convertAttackTiles(info.peopleValuesArray, info.people2, countof(info.peopleValuesArray));
+            }
+
+            for (int playerID = 1; playerID < countof(DAT_GameState.playerDataArray); ++playerID) {
+                Game::Player::PlayerData& player = DAT_GameState.playerDataArray[playerID];
+                for (int i = 0; i < countof(player.buildingEntryInfos); ++i) {
+                    Game::Player::BuildingEntryInfo& entry = player.buildingEntryInfos[i];
+                    if (entry.id > 0 && entry.id < countof(DAT_BuildingsState.buildings)) {
+                        shiftPosition(entry.xEntry, entry.yEntry);
+                        entry.tileEntry = convertOptionalTile(entry.tileEntry);
+                    }
+                }
+                for (int i = 0; i < countof(player.barracksParadegroundLocations); ++i) {
+                    for (int j = 0; j < countof(player.barracksParadegroundLocations[i]); ++j) {
+                        if (player.barracksParadegroundLocations[i][j].x != 0) {
+                            shiftPosition(player.barracksParadegroundLocations[i][j].x,
+                                player.barracksParadegroundLocations[i][j].y);
+                        }
+                    }
+                }
+                for (int i = 0; i < countof(player.engineersParadegroundLocations); ++i) {
+                    if (player.engineersParadegroundLocations[i].x != 0) {
+                        shiftPosition(
+                            player.engineersParadegroundLocations[i].x, player.engineersParadegroundLocations[i].y);
+                    }
+                }
+                for (int i = 0; i < countof(player.tunnelersGuildParadegroundLocations); ++i) {
+                    if (player.tunnelersGuildParadegroundLocations[i].x != 0) {
+                        shiftPosition(player.tunnelersGuildParadegroundLocations[i].x,
+                            player.tunnelersGuildParadegroundLocations[i].y);
+                    }
+                }
+                for (int i = 0; i < countof(player.barracksAssemblyPoints); ++i) {
+                    if (player.barracksAssemblyPoints[i].x > 0) {
+                        shiftPosition(player.barracksAssemblyPoints[i].x, player.barracksAssemblyPoints[i].y);
+                    }
+                }
+                for (int i = 0; i < countof(player.specialBuildingAssemblyPoints); ++i) {
+                    if (player.specialBuildingAssemblyPoints[i].x > 0) {
+                        shiftPosition(
+                            player.specialBuildingAssemblyPoints[i].x, player.specialBuildingAssemblyPoints[i].y);
+                    }
+                }
+                // not converted by Crusader DE
+                for (int i = 0; i < countof(player.mercenaryAssemblyPoints); ++i) {
+                    if (player.mercenaryAssemblyPoints[i][0] > 0) {
+                        shiftPosition(player.mercenaryAssemblyPoints[i][0], player.mercenaryAssemblyPoints[i][1]);
+                    }
+                }
+                for (int i = 0; i < countof(player.aivUnitLocationSlots); ++i) {
+                    for (int j = 0; j < countof(player.aivUnitLocationSlots[i]); ++j) {
+                        player.aivUnitLocationSlots[i][j] = convertOptionalTile(player.aivUnitLocationSlots[i][j]);
+                    }
+                }
+            }
+
+            Game::State::MapAndTimeState& mapAndTime = DAT_GameState.mapAndTime;
+            for (int i = 0; i < countof(mapAndTime.playerKeepTile); ++i) {
+                if (mapAndTime.playerKeepTile[i] > 0) {
+                    // an x and y despite the name
+                    shiftPosition(mapAndTime.playerKeepTile[i], mapAndTime.field_0x80[i]);
+                }
+            }
+            for (int i = 0; i < countof(mapAndTime.somePairArray); ++i) {
+                if (mapAndTime.somePairArray[i].x > 0) {
+                    shiftPosition(mapAndTime.somePairArray[i].x, mapAndTime.somePairArray[i].y);
+                }
+            }
+            for (int i = 0; i < countof(mapAndTime.deerSpawnLocationsXY); ++i) {
+                if (mapAndTime.deerSpawnLocationsXY[i].x > 0) {
+                    shiftPosition(mapAndTime.deerSpawnLocationsXY[i].x, mapAndTime.deerSpawnLocationsXY[i].y);
+                }
+                if (mapAndTime.lionLocationsXY[i].x > 0) {
+                    shiftPosition(mapAndTime.lionLocationsXY[i].x, mapAndTime.lionLocationsXY[i].y);
+                }
+                if (mapAndTime.rabbitSpawnXY[i][0] > 0) {
+                    shiftPosition(mapAndTime.rabbitSpawnXY[i][0], mapAndTime.rabbitSpawnXY[i][1]);
+                }
+                if (mapAndTime.camelSpawnXY[i].x > 0) {
+                    shiftPosition(mapAndTime.camelSpawnXY[i].x, mapAndTime.camelSpawnXY[i].y);
+                }
+            }
+            for (int i = 0; i < countof(mapAndTime.signpostEntryData); ++i) {
+                Game::Signpost::SignpostLocation& signpost = mapAndTime.signpostEntryData[i];
+                if (signpost.x > 0) {
+                    shiftPosition(signpost.x, signpost.y);
+                    signpost.tile = convertOptionalTile(signpost.tile);
+                }
+            }
+            for (int i = 0; i < countof(mapAndTime.signpostsMapEdge); ++i) {
+                for (int j = 0; j < countof(mapAndTime.signpostsMapEdge[i]); ++j) {
+                    Map::Navigation::Algorithms::XYTileObject& signpost = mapAndTime.signpostsMapEdge[i][j];
+                    if (signpost.x > 0) {
+                        shiftPosition(signpost.x, signpost.y);
+                        signpost.tile = convertOptionalTile(signpost.tile);
+                    }
+                }
+            }
+            for (int i = 0; i < countof(mapAndTime.unitMoveDestinationXYPairs); ++i) {
+                for (int j = 0; j < countof(mapAndTime.unitMoveDestinationXYPairs[i]); ++j) {
+                    if (mapAndTime.unitMoveDestinationXYPairs[i][j].x > 0) {
+                        shiftPosition(mapAndTime.unitMoveDestinationXYPairs[i][j].x,
+                            mapAndTime.unitMoveDestinationXYPairs[i][j].y);
+                    }
+                }
+            }
+            for (int i = 0; i < countof(mapAndTime.attackVectors); ++i) {
+                for (int j = 0; j < countof(mapAndTime.attackVectors[i]); ++j) {
+                    if (mapAndTime.attackVectors[i][j].x > 0) {
+                        shiftPosition(mapAndTime.attackVectors[i][j].x, mapAndTime.attackVectors[i][j].y);
+                    }
+                }
+            }
+
+            for (int id = 1; id < countof(DAT_TribesState.tribes); ++id) {
+                Map::Units::Tribe& tribe = DAT_TribesState.tribes[id];
+                if (tribe.tribeState == 0) {
+                    continue;
+                }
+                if (tribe.targetX != 0 || tribe.targetY != 0) {
+                    shiftPosition(tribe.targetX, tribe.targetY);
+                }
+                for (int i = 0; i < tribe.rallyPointCount && i < countof(tribe.rallyPointArray); ++i) {
+                    shiftPosition(tribe.rallyPointArray[i][0], tribe.rallyPointArray[i][1]);
+                }
+                tribe.someTile = convertOptionalTile(tribe.someTile);
+                // not converted by Crusader DE
+                tribe.someTile2 = convertOptionalTile(tribe.someTile2);
+            }
+
+            // Walls, crenels, moats and pitch ditches keep an index into locationsArray instead of a tile.
+            for (int id = 1; id < countof(DAT_AIVState.aivs); ++id) {
+                AI::AIV::AIVSpec& aiv = DAT_AIVState.aivs[id];
+                for (int i = 0; i < aiv.totalSteps && i < countof(aiv.aivBuildingSteps); ++i) {
+                    AI::AIVBuildingStep& step = aiv.aivBuildingSteps[i];
+                    int const type = step.buildingType;
+                    if (step.buildStatus != AI::AIVBSS_disabled && type != Map::M_MAPPER_WALL
+                        && type != Map::M_MAPPER_CRENAL && type != Map::M_MAPPER_CRENAL2
+                        && type != Map::M_MAPPER_WOODWALL && type != Map::M_MAPPER_PITCH_DITCH
+                        && type != Map::M_MAPPER_MOAT) {
+                        step.location.tile.tile = convertOptionalTile(step.location.tile.tile);
+                    }
+                }
+                for (int i = 0; i < aiv.wallLocationsArrayIndex && i < countof(aiv.locationsArray); ++i) {
+                    aiv.locationsArray[i] = convertOptionalTile(aiv.locationsArray[i]);
+                }
+                // not converted by Crusader DE
+                if (aiv.keepX != 0) {
+                    shiftPosition(aiv.keepX, aiv.keepY);
+                    shiftPosition(aiv.keepXOffset, aiv.keepYOffset);
+                }
+            }
         }
     }
 #endif
@@ -494,17 +734,16 @@ namespace IO {
         }
 
 #if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
-        // A file of another grid has tile layers of another size, and its buildings, units and trees stand on that
-        // grid's tiles. A map of the original's grid is converted; any other such file, a saved game among them, is not
-        // read: an empty map of the whole grid takes its place.
+        // A file of another grid has tile layers of another size, and everything in it stands on that grid's tiles. A
+        // map or saved game of the original's grid is converted; a file of any other grid is not read: an empty map of
+        // the whole grid takes its place.
         bool fromOriginalGrid = false;
         char* layerBuffer = NULL;
         for (int section = 0; section < this->directory.sectionCount; ++section) {
             if (this->directory.id[section] == 1003 // the logic layer
                 && this->directory.uncompressedSize[section] != sizeof(DAT_TileMapState.LogicLayer)) {
                 if (this->directory.uncompressedSize[section]
-                        == originalTilesCount * (int)sizeof(DAT_TileMapState.LogicLayer[0])
-                    && !isSaveFileName(_mapName)) {
+                    == originalTilesCount * (int)sizeof(DAT_TileMapState.LogicLayer[0])) {
                     // the largest layer of the original grid: the nine planes of pathfinding costs
                     layerBuffer = (char*)OS::_malloc(sizeof(DAT_TileMapState.SEC_PathfindingCostTileMap1105)
                         / OPENSHC_MAP_TILES_COUNT * originalTilesCount);
@@ -619,6 +858,7 @@ namespace IO {
         if (fromOriginalGrid) {
             OS::_free_base(layerBuffer);
             convertOriginalGridObjects();
+            convertOriginalGridState();
         }
 #endif
 
