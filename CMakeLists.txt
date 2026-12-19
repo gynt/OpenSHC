@@ -222,6 +222,14 @@ target_precompile_headers(OpenSHC.exe PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${PCH_FI
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(EXE_MAP "${CMAKE_BINARY_DIR}/EXE/OpenSHC.map")
 target_link_options(OpenSHC.exe PRIVATE "/MAP:${EXE_MAP}")
+
+# The original reserves the default stack of 1 MB, and ViewportRenderState::setTileSystemMemoryLookupArrays keeps
+# OPENSHC_MAP_SIZE * OPENSHC_MAP_SIZE ints of it for its tile lookup: 640 KB on the original's grid, 2.5 MB at 800.
+# Another grid gets a stack that leaves the same room beside that lookup.
+if(NOT OPENSHC_MAP_SIZE EQUAL 400)
+    math(EXPR OPENSHC_STACK_RESERVE "1048576 + (${OPENSHC_MAP_SIZE} * ${OPENSHC_MAP_SIZE} - 400 * 400) * 4")
+    target_link_options(OpenSHC.exe PRIVATE "/STACK:${OPENSHC_STACK_RESERVE}")
+endif()
 add_custom_command(TARGET OpenSHC.exe POST_BUILD
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/check-init-order.py"
         "${CMAKE_SOURCE_DIR}" "${EXE_MAP}" "$<TARGET_FILE:OpenSHC.exe>"

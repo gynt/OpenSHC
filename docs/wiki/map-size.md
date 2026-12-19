@@ -176,7 +176,10 @@ They are the next level of the work:
   `renderMinimapTileColors`) fit the original's grid into it; a larger grid needs another scale. The pre-rendered
   map surface has the fixed height `VC_MAP_SURFACE_HEIGHT` (2076).
 - **The stack.** `setTileSystemMemoryLookupArrays` builds the tile lookup in a local array of `SIZE * SIZE` ints:
-  640 KB on the original's grid, 2.5 MB at 800, more than the default stack of 1 MB.
+  640 KB on the original's grid, 2.5 MB at 800, more than the original's stack of 1 MB. For now CMakeLists.txt links
+  a build of another size with a stack that leaves the original's room beside that array (`/STACK`, 2.8 MB at 800).
+  `UpgradeMapLogicToVersion_102` copies the logic layer to the stack too (640 KB at 800); it runs before the lookup
+  is built, not inside it. Moving both arrays off the stack would remove the need.
 - **Narrow tile numbers and coordinates.** Some structures, commands and network packets keep a tile number or a
   coordinate in 16 bits or fewer. A tile number above 65535 or a coordinate above 32767 does not fit.
 - **Network packets.** The resync commands grow with the grid: a chunk of a tile layer is 10024 bytes at 800, and a
