@@ -26,7 +26,7 @@ namespace Map {
 
 #pragma pack(push, 1)
 
-        // SIZE: 0x000CC670
+        // SIZE: 0x000CC670 with the original's grid (OPENSHC_MAP_SIZE_ORIGINAL); the offsets below are that grid's too
         class PathFindingState {
         public:
             int maxClimbDataCount; // 0x00000000 length: 4
@@ -342,7 +342,8 @@ namespace Map {
             undefined4 retraceAndCommitPathPlan();
         };
 
-        static_assert_cpp98_obj(sizeof(PathFindingState) == 837232, PathFindingState);
+        static_assert_cpp98_obj(
+            OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL || sizeof(PathFindingState) == 837232, PathFindingState);
 
 #pragma pack(pop)
 
