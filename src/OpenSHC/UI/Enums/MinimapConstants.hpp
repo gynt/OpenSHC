@@ -13,7 +13,8 @@ namespace UI {
     namespace Enums {
         typedef enum MinimapConstants {
 
-            MMC_BUFFER_ROW_BYTES = 400 // 0x00000190
+            // a row of the minimap picture: a pixel of 2 bytes for each of the grid's OPENSHC_MAP_HALF screen columns
+            MMC_BUFFER_ROW_BYTES = OPENSHC_MAP_SIZE // 400
 
         } MinimapConstants;
 

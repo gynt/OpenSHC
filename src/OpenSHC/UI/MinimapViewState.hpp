@@ -41,8 +41,9 @@ namespace UI {
         undefined4 field_0x38; // 0x00000038 length: 4
         BOOLEnum minimapClickEnabled; // 0x0000003C length: 4
         int someMiniMapCounterTill4; // 0x00000040 length: 4
-        ushort field_0x44[80000]; // 0x00000044 length: 160000
-        ushort minimapPixelBuffer[80000]; // 0x00027144 length: 160000
+        // the minimap pictures, MMC_BUFFER_ROW_BYTES a row: the original's grid fills 200 rows of 200 pixels
+        ushort field_0x44[OPENSHC_MAP_HALF * OPENSHC_MAP_SIZE]; // 0x00000044 length: 160000
+        ushort minimapPixelBuffer[OPENSHC_MAP_HALF * OPENSHC_MAP_SIZE]; // 0x00027144 length: 160000
         short loadedMiniMap[200][200]; // 0x0004E244 length: 80000
         MapHeaderSection4IntStruct DAT_MapU4B64; // 0x00061AC4 length: 64
         int spawnMomentX[20]; // 0x00061B04 length: 80
@@ -97,7 +98,8 @@ namespace UI {
         void renderMiniMapForSaving(int param_1, int param_2, int param_3, int param_4);
     };
 
-    static_assert_cpp98_obj(sizeof(MinimapViewState) == 400376, MinimapViewState);
+    static_assert_cpp98_obj(
+        OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL || sizeof(MinimapViewState) == 400376, MinimapViewState);
 
 #pragma pack(pop)
 

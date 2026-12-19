@@ -64,7 +64,8 @@ namespace Game {
         MenuItem MenuItems_SingleplayerMapChoice[46]; // 0x0002AFCC length: 3680
         MenuItem MenuItems_MapEditorProperties[16]; // 0x0002BE2C length: 1280
         MenuItem MenuItems_NewMapMaptype[8]; // 0x0002C32C length: 640
-        MenuItem MenuItems_NewMapMapsize[7]; // 0x0002C5AC length: 560
+        // on a grid larger than the original's, a fifth button makes a map of the whole grid
+        MenuItem MenuItems_NewMapMapsize[7 + (OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL)]; // 0x0002C5AC length: 560
         MenuItem MenuItems_UnusedChooseAvailableKeeps[14]; // 0x0002C7DC length: 1120
         MenuItem MenuItems_UnusedChooseGameType[9]; // 0x0002CC3C length: 720
         MenuItem MenuItems_UnusedCreateSiege[10]; // 0x0002CF0C length: 800
@@ -225,6 +226,7 @@ namespace Game {
     } RenderingDefinedData;
 #pragma pack(pop)
 
-    static_assert_cpp98_obj(sizeof(RenderingDefinedData) == 349284, RenderingDefinedData);
+    static_assert_cpp98_obj(
+        OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL || sizeof(RenderingDefinedData) == 349284, RenderingDefinedData);
 } // namespace Game
 } // namespace OpenSHC
