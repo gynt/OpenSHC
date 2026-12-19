@@ -23,6 +23,10 @@
 #include "OpenSHC/Globals/DAT_SoundEffectsHelperData1.hpp"
 #include "OpenSHC/Globals/DAT_SoundSystemState.hpp"
 #include "OpenSHC/Globals/TIME_ReceivedMessage_2.hpp"
+#if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
+#include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/Globals/DAT_TileMapState.hpp"
+#endif
 
 namespace OpenSHC {
 namespace IO {
@@ -190,6 +194,24 @@ namespace IO {
         } else {
             OS::_ucrt_read(_fileDescriptor, &this->directory, this->directorySize - sizeof(this->directorySize));
         }
+
+#if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
+        // A file of another grid, such as the original's, has tile layers of another size, and its buildings, units and
+        // trees stand on that grid's tiles. It is not read: an empty map of the whole grid takes its place.
+        for (int section = 0; section < this->directory.sectionCount; ++section) {
+            if (this->directory.id[section] == 1003 // the logic layer
+                && this->directory.uncompressedSize[section] != sizeof(DAT_TileMapState.LogicLayer)) {
+                OS::_ucrt_close(_fileDescriptor);
+                OS::_free_base(_previewOrDescriptionUnk);
+                OS::_free_base(this->tempMem);
+                this->tempMem = NULL;
+                DAT_TileMapState.setupAllMapSections();
+                DAT_TileMapState.mapSize = OPENSHC_MAP_SIZE;
+                DAT_TileMapState.resetHeightAndMapBorders(OPENSHC_MAP_SIZE);
+                return;
+            }
+        }
+#endif
 
         OS::_ucrt_read(_fileDescriptor, this->tempMem, this->directory.filePayloadSize);
         OS::_ucrt_close(_fileDescriptor);
