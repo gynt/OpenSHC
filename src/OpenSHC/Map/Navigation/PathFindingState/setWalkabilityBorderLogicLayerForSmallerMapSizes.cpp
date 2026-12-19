@@ -30,8 +30,8 @@ namespace Map {
             this->searchQueue.writeIndex = 1;
             this->searchQueue.currentDistance = 1;
             this->searchQueue.yQueue[0] = 2;
-            this->searchQueue.xQueue[0] = 198;
-            int _startTile = DAT_ViewportRenderState.translationMatrix[2].addXgetTile + 198;
+            this->searchQueue.xQueue[0] = OPENSHC_MAP_HALF - 2;
+            int _startTile = DAT_ViewportRenderState.translationMatrix[2].addXgetTile + OPENSHC_MAP_HALF - 2;
             this->searchQueue.tilesQueue[0] = _startTile;
             DAT_TileMapState.CertainPathLayer[_startTile] = this->searchQueue.currentDistance;
             DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;

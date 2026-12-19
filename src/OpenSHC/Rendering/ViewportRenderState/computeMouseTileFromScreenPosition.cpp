@@ -91,9 +91,9 @@ namespace Rendering {
 
             int quadrant = DAT_MapRenderDefinedData.field_0xc24[tileRowY][quadrantX];
             if (quadrant == 1) {
-                lookupIndex += 200;
+                lookupIndex += OPENSHC_MAP_HALF;
             } else if (quadrant == 2) {
-                lookupIndex += 201;
+                lookupIndex += OPENSHC_MAP_HALF + 1;
             } else if (quadrant == 3) {
                 lookupIndex += OPENSHC_SCREEN_POINT_ROW_PAIR;
             }

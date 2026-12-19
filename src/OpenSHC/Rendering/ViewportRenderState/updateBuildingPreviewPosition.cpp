@@ -155,9 +155,9 @@ namespace Rendering {
         }
         int quadrant = DAT_MapRenderDefinedData.field_0xc24[quadrantY][quadrantX];
         if (quadrant == 1) {
-            lookupIndex += 200;
+            lookupIndex += OPENSHC_MAP_HALF;
         } else if (quadrant == 2) {
-            lookupIndex += 201;
+            lookupIndex += OPENSHC_MAP_HALF + 1;
         } else if (quadrant == 3) {
             lookupIndex += OPENSHC_SCREEN_POINT_ROW_PAIR;
         }
@@ -244,9 +244,9 @@ namespace Rendering {
 
             int probeQuadrant = DAT_MapRenderDefinedData.field_0xc24[probeRowY][quadrantX];
             if (probeQuadrant == 1) {
-                probeIndex += 200;
+                probeIndex += OPENSHC_MAP_HALF;
             } else if (probeQuadrant == 2) {
-                probeIndex += 201;
+                probeIndex += OPENSHC_MAP_HALF + 1;
             } else if (probeQuadrant == 3) {
                 probeIndex += OPENSHC_SCREEN_POINT_ROW_PAIR;
             }
