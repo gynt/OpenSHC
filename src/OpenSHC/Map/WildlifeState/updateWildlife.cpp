@@ -16,8 +16,8 @@ namespace Map {
         if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
             return;
         }
-        for (int y = 0; y < 40; y++) {
-            for (int x = 0; x < 40; x++) {
+        for (int y = 0; y < OPENSHC_MAP_SECTORS_PER_SIDE; y++) {
+            for (int x = 0; x < OPENSHC_MAP_SECTORS_PER_SIDE; x++) {
                 this->grid[x][y].field_0x34 = 0;
                 this->grid[x][y].field_0x50 = 0;
                 this->grid[x][y].field_0x60 = 0;
@@ -33,8 +33,8 @@ namespace Map {
                 }
             }
         }
-        for (int y = 0; y < 40; y++) {
-            for (int x = 0; x < 40; x++) {
+        for (int y = 0; y < OPENSHC_MAP_SECTORS_PER_SIDE; y++) {
+            for (int x = 0; x < OPENSHC_MAP_SECTORS_PER_SIDE; x++) {
                 if (this->grid[x][y].unstalkedUnitCount) {
                     this->floodFillField13FromCell(x, y, 2);
                 } else if (this->grid[x][y].buildingTiles) {

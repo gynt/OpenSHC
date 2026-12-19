@@ -63,14 +63,16 @@ namespace Map {
                 "Slink  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         }
         // render the squares
-        for (int line = 0; line < 41; line++) {
-            DAT_PencilRenderCore.drawLine(x1, y + line * 10, x1 + 400, y + line * 10, COL_WHITE.shortValue);
+        for (int line = 0; line < OPENSHC_MAP_SECTORS_PER_SIDE + 1; line++) {
+            DAT_PencilRenderCore.drawLine(
+                x1, y + line * 10, x1 + OPENSHC_MAP_SECTORS_PER_SIDE * 10, y + line * 10, COL_WHITE.shortValue);
         }
-        for (int line = 0; line < 41; line++) {
-            DAT_PencilRenderCore.drawLine(x1 + line * 10, y, x1 + line * 10, y + 400, COL_WHITE.shortValue);
+        for (int line = 0; line < OPENSHC_MAP_SECTORS_PER_SIDE + 1; line++) {
+            DAT_PencilRenderCore.drawLine(
+                x1 + line * 10, y, x1 + line * 10, y + OPENSHC_MAP_SECTORS_PER_SIDE * 10, COL_WHITE.shortValue);
         }
-        for (int row = 0; row < 40; row++) {
-            for (int column = 0; column < 40; column++) {
+        for (int row = 0; row < OPENSHC_MAP_SECTORS_PER_SIDE; row++) {
+            for (int column = 0; column < OPENSHC_MAP_SECTORS_PER_SIDE; column++) {
                 if (this->grid[column][row].firstMember <= 0) {
                     continue;
                 }

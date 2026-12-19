@@ -86,7 +86,7 @@ namespace Synchrony {
         DAT_GameSynchronyState.syncStatus = 3;
         DAT_PathFindingState.searchGeneration = 1;
         DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TileMapState.WalkLayer), 0, DAT_TileMapState.WalkLayer);
-        for (int row = 0; row < 40; ++row) {
+        for (int row = 0; row < OPENSHC_MAP_SECTORS_PER_SIDE; ++row) {
             DAT_WildlifeState.updateWildlifeGrid(row);
         }
         DAT_MinimapViewState.triggerMinimapRedraw(1);

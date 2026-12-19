@@ -29,8 +29,8 @@ namespace Map {
         this->casDisRelated = always2or3or5;
         this->candidateIndex = 0;
         this->candidateIndex2 = 1;
-        for (int row = 0; row < 40; row++) {
-            for (int column = 0; column < 40; column++) {
+        for (int row = 0; row < OPENSHC_MAP_SECTORS_PER_SIDE; row++) {
+            for (int column = 0; column < OPENSHC_MAP_SECTORS_PER_SIDE; column++) {
                 this->grid[column][row].casDisRelated2 = 0;
                 this->grid[column][row].field_0x3c = 0;
             }
@@ -52,7 +52,8 @@ namespace Map {
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + cellX;
                 uint const neighbourY
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + cellY;
-                if (neighbourX > 39 || neighbourY > 39 || this->grid[neighbourX][neighbourY].firstMember <= 0
+                if (neighbourX > (OPENSHC_MAP_SECTORS_PER_SIDE - 1) || neighbourY > (OPENSHC_MAP_SECTORS_PER_SIDE - 1)
+                    || this->grid[neighbourX][neighbourY].firstMember <= 0
                     || areaID != this->grid[neighbourX][neighbourY].separateAreaID) {
                     continue;
                 }
@@ -83,13 +84,13 @@ namespace Map {
                     this->DAT_X10_Array_Section1034[this->candidateIndex2] = (short)neighbourX;
                     this->DAT_Y10_Array_Section1034[this->candidateIndex2] = (short)neighbourY;
                     this->candidateIndex2++;
-                    if (this->candidateIndex2 >= 1600) {
+                    if (this->candidateIndex2 >= OPENSHC_MAP_SECTORS_PER_SIDE * OPENSHC_MAP_SECTORS_PER_SIDE) {
                         this->candidateIndex2 = 0;
                     }
                 }
             }
             this->candidateIndex++;
-            if (this->candidateIndex >= 1600) {
+            if (this->candidateIndex >= OPENSHC_MAP_SECTORS_PER_SIDE * OPENSHC_MAP_SECTORS_PER_SIDE) {
                 this->candidateIndex = 0;
             }
         }
@@ -112,7 +113,8 @@ namespace Map {
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + cellX;
                 uint const neighbourY
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + cellY;
-                if (neighbourX <= 39 && neighbourY <= 39 && this->grid[neighbourX][neighbourY].firstMember > 0
+                if (neighbourX <= (OPENSHC_MAP_SECTORS_PER_SIDE - 1) && neighbourY <= (OPENSHC_MAP_SECTORS_PER_SIDE - 1)
+                    && this->grid[neighbourX][neighbourY].firstMember > 0
                     && this->grid[neighbourX][neighbourY].casDisRelated2 != 0
                     && this->grid[neighbourX][neighbourY].casDisRelated2 < threshold) {
                     int const distance = this->grid[neighbourX][neighbourY].casDisRelated2;
