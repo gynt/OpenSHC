@@ -398,12 +398,6 @@ namespace IO {
             for (int i = 0; i < attack.unitIDIndex_0x2c520 && i < countof(attack.tileArray_0x2bd50); ++i) {
                 attack.tileArray_0x2bd50[i] = convertOptionalTile(attack.tileArray_0x2bd50[i]);
             }
-            // an x and y at 0x46A00, in the padding: naming them in AttackInfo.hpp changes the code the original's
-            // grid builds
-            int* const pairInPadding = (int*)&attack.padding_0x469f8[0x46A00 - 0x469F8];
-            if (pairInPadding[0] != 0) {
-                shiftPosition(pairInPadding[0], pairInPadding[1]);
-            }
             for (int player = 0; player < countof(attack.playerInfo); ++player) {
                 Map::AttackInfoSubElement& info = attack.playerInfo[player];
                 convertAttackTiles(info.hackValuesArray, info.hack2, countof(info.hackValuesArray));
