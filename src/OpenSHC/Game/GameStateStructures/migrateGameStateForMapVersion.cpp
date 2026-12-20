@@ -61,7 +61,7 @@ namespace Game {
                 DAT_GameState.mapAndTime.isJesterEnabled = 0;
             }
             if (receivedMapVersion < 133) {
-                for (int unitID = 1; unitID < 2500; ++unitID) {
+                for (int unitID = 1; unitID < OPENSHC_MAX_UNITS; ++unitID) {
                     if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_INVISIBLE
                         && DAT_UnitsState.units[unitID].unitType != (UnitType)0) {
                         DAT_UnitsState.assignNameToUnit(unitID);
@@ -94,7 +94,7 @@ namespace Game {
                     int cowCount = 0;
                     DAT_GameState.playerDataArray[playerID].availableCows = 0;
                     int siegeEngineCount = 0;
-                    for (int unitID = 1; unitID < 2500; ++unitID) {
+                    for (int unitID = 1; unitID < OPENSHC_MAX_UNITS; ++unitID) {
                         if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_INVISIBLE
                             && DAT_UnitsState.units[unitID].unitType != (UnitType)0
                             && DAT_UnitsState.units[unitID].owner == playerID) {
@@ -123,7 +123,7 @@ namespace Game {
                 }
             }
             if (receivedMapVersion < 143 && DAT_GameCore.gameMode_2 == GM_CAMPAIGN_MISSION) {
-                for (int unitID = 1; unitID < 2500; ++unitID) {
+                for (int unitID = 1; unitID < OPENSHC_MAX_UNITS; ++unitID) {
                     if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_INVISIBLE
                         && ((DAT_UnitsState.units[unitID].unitType == Map::Units::UT_JESTER
                                 && DAT_GameState.mapAndTime.isJesterEnabled == 0)

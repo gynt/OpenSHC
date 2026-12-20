@@ -1340,7 +1340,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                         int i = 0;
                         while ((unitID = DAT_GameState.hotkeyTribes[shortcutKey].units[i].id) == -1) {
                             i++;
-                            if (i >= 2500) {
+                            if (i >= OPENSHC_MAX_UNITS) {
                                 break;
                             }
                         }
