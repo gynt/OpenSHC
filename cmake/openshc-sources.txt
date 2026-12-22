@@ -3531,11 +3531,13 @@ src/OpenSHC/Map/Units/UnitsState.mod.cpp
 src/OpenSHC/Mod/Bindings.cpp
 src/OpenSHC/Mod/Bindings/AI.cpp
 src/OpenSHC/Mod/Bindings/AIFiles.cpp
+src/OpenSHC/Mod/Bindings/Balance.cpp
 src/OpenSHC/Mod/Bindings/BuildingCosts.cpp
 src/OpenSHC/Mod/Bindings/Characters.cpp
 src/OpenSHC/Mod/Bindings/BuildingLists.cpp
 src/OpenSHC/Mod/Bindings/Buildings.cpp
 src/OpenSHC/Mod/Bindings/Game.cpp
+src/OpenSHC/Mod/Bindings/Editor.cpp
 src/OpenSHC/Mod/Bindings/GameQueries.cpp
 src/OpenSHC/Mod/Bindings/Goods.cpp
 src/OpenSHC/Mod/Bindings/Input.cpp
