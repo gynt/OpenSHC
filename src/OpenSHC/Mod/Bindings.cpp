@@ -23,6 +23,7 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
+#include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/SEC_SkirmishLobbySetupStructure.hpp"
 
 namespace {
@@ -84,13 +85,14 @@ const char* renderingCurrentBackend()
 /* The map the current game was started from. A module uses it as a key - rules for this map,
  * a replay named after it - rather than to read the file.
  *
- * This is the lobby's copy, which is where a skirmish or a multiplayer game records its map.
- * A campaign mission's name lives elsewhere (Game::CampaignTrailMission::mapNameAddress) and
- * reaching it needs the trail state, so a scenario answers with an empty name for now rather
- * than with the wrong one; framework/docs/wiring.md tracks it. */
+ * The synchrony state's copy, which is the one every kind of game writes: the lobby commits a
+ * skirmish's map into it, CommandChangeMapSelection a multiplayer host's, and SetupSkirmishMode a
+ * trail mission's, out of the mission's own mapNameAddress. Reading the lobby structure instead
+ * answered a trail mission with the last map the lobby had seen, which is why this reads the one
+ * place all three agree on. */
 const char* gameMapName()
 {
-    return OpenSHC::SEC_SkirmishLobbySetupStructure.mapName;
+    return OpenSHC::DAT_GameSynchronyState.mapName;
 }
 
 /* -------------------------------------------------------------- Buildings */
