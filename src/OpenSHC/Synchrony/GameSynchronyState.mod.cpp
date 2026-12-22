@@ -14,7 +14,11 @@ namespace mod {
 
     shc::mod::GatePoint<int (int /*playerID*/)> lordCultureForPlayer("Synchrony.lordCultureForPlayer");
 
-    shc::mod::Tunable<int> millisecondsPerSecond("Synchrony.millisecondsPerSecond", 0);
+    // 1000, because that is the literal the original has: `mov eax, 1000` in five places in
+    // determineGameTicksToPerform. A tunable stands in for a constant, so its initial value is
+    // that constant - zero here meant a tick lasted no time at all, the game ran the eleven
+    // ticks per render it caps at, and the speed keys changed a number nothing divided by.
+    shc::mod::Tunable<int> millisecondsPerSecond("Synchrony.millisecondsPerSecond", 1000);
 
 }
 }

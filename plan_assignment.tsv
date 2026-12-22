@@ -1,0 +1,805 @@
+pr	address	done	best_pct	best_source	cpp
+IGNORED-OS	0x004791B0	no	0.0	main	OS/basic_ofstream_write.cpp
+IGNORED-OS	0x0047C5D0	no	18.0	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	OS/isEqualGUID.cpp
+IGNORED-OS	0x0057F5FE	no	0.0	main	OS/_localtime.cpp
+IGNORED-OS	0x0057F622	no	0.0	main	OS/__time64.cpp
+IGNORED-OS	0x0057F660	no	0.0	main	OS/_memset.cpp
+IGNORED-OS	0x0057F6DA	no	0.0	main	OS/_sprintf.cpp
+IGNORED-OS	0x0057F8EE	no	0.0	main	OS/__stricmp.cpp
+IGNORED-OS	0x0057FA62	no	0.0	main	OS/_atexit.cpp
+IGNORED-OS	0x0057FA74	no	0.0	main	OS/_free_base.cpp
+IGNORED-OS	0x0057FC19	no	0.0	main	OS/__tolower.cpp
+IGNORED-OS	0x0057FCB2	no	0.0	main	OS/_fclose.cpp
+IGNORED-OS	0x0057FFCA	no	0.0	main	OS/_fread.cpp
+IGNORED-OS	0x00580034	no	0.0	main	OS/_malloc.cpp
+IGNORED-OS	0x0058028F	no	0.0	main	OS/_ftell.cpp
+IGNORED-OS	0x00580384	no	0.0	main	OS/_fseek.cpp
+IGNORED-OS	0x005804CD	no	0.0	main	OS/_fopen.cpp
+IGNORED-OS	0x00580577	no	0.0	main	OS/__vswprintf.cpp
+IGNORED-OS	0x00580735	no	0.0	main	OS/_fgetwc.cpp
+IGNORED-OS	0x005807A8	no	0.0	main	OS/_fwprintf.cpp
+IGNORED-OS	0x0058099B	no	0.0	main	OS/_fwrite.cpp
+IGNORED-OS	0x00580A1D	no	19.4	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	OS/_wcsncpy.cpp
+IGNORED-OS	0x00580B69	no	0.0	main	OS/__wcsicmp.cpp
+IGNORED-OS	0x00580C0B	no	0.0	main	OS/__wtol.cpp
+IGNORED-OS	0x00580DC1	no	0.0	main	OS/_free.cpp
+IGNORED-OS	0x00580DC6	no	0.0	main	OS/_memcpy_s.cpp
+IGNORED-OS	0x00580E9C	no	0.0	main	OS/_free_cpp.cpp
+IGNORED-OS	0x00580F38	no	0.0	main	OS/_ucrt_close.cpp
+IGNORED-OS	0x005815C6	no	0.0	main	OS/_ucrt_read.cpp
+IGNORED-OS	0x005816C3	no	0.0	main	OS/_ucrt_open.cpp
+IGNORED-OS	0x005816EE	no	0.0	main	OS/_srand.cpp
+IGNORED-OS	0x005816FB	no	0.0	main	OS/_rand.cpp
+IGNORED-OS	0x005818EB	no	0.0	main	OS/__strlwr.cpp
+IGNORED-OS	0x00581F6F	no	0.0	main	OS/_ucrt_write.cpp
+IGNORED-OS	0x00582050	no	0.0	main	OS/_memcpy.cpp
+IGNORED-OS	0x005824CD	no	0.0	main	OS/__toupper.cpp
+IGNORED-OS	0x005826FB	no	0.0	main	OS/_ucrt_tell.cpp
+IGNORED-OS	0x0058277E	no	0.0	main	OS/_ucrt_lseek.cpp
+IGNORED-OS	0x005835BB	no	0.0	main	OS/__strnicmp.cpp
+IGNORED-OS	0x00583D55	no	0.0	main	OS/_exit.cpp
+P01 TextManager-100 (#509 split a)	0x00424320	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderInGameText.cpp
+P01 TextManager-100 (#509 split a)	0x00424360	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderTextToScreen2.cpp
+P01 TextManager-100 (#509 split a)	0x00424390	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderText.cpp
+P01 TextManager-100 (#509 split a)	0x004243E0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderText2.cpp
+P01 TextManager-100 (#509 split a)	0x00424420	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderInGameText2.cpp
+P01 TextManager-100 (#509 split a)	0x00424470	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderTextFromTextGroup.cpp
+P01 TextManager-100 (#509 split a)	0x004244C0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderMultilineText2.cpp
+P01 TextManager-100 (#509 split a)	0x00424500	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderMultilineTextUnk.cpp
+P01 TextManager-100 (#509 split a)	0x00424540	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderMultilineText2Unk.cpp
+P01 TextManager-100 (#509 split a)	0x00424580	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderMultilineText3Unk.cpp
+P01 TextManager-100 (#509 split a)	0x004245D0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderMultilineText4Unk.cpp
+P01 TextManager-100 (#509 split a)	0x00424620	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderNumber.cpp
+P01 TextManager-100 (#509 split a)	0x00424650	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderLeftAlignedNumberToScreen.cpp
+P01 TextManager-100 (#509 split a)	0x00424680	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderNumberToScreen.cpp
+P01 TextManager-100 (#509 split a)	0x004246B0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/computeTextWidthForTextGroup.cpp
+P01 TextManager-100 (#509 split a)	0x00469E70	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/setupFontSizeClassObjects.cpp
+P01 TextManager-100 (#509 split a)	0x00469F20	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/setTextClipRange.cpp
+P01 TextManager-100 (#509 split a)	0x00469F40	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/resetTextClipRange.cpp
+P01 TextManager-100 (#509 split a)	0x00469F50	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/trimText.cpp
+P01 TextManager-100 (#509 split a)	0x00469F70	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/getTextWidthTillCursorUnk.cpp
+P01 TextManager-100 (#509 split a)	0x00469FA0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/fillIntegerTextBuffer.cpp
+P01 TextManager-100 (#509 split a)	0x0046A050	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/getTextStringInGroupAtOffset.cpp
+P01 TextManager-100 (#509 split a)	0x0046A2C0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderPartOfNumberUnk.cpp
+P01 TextManager-100 (#509 split a)	0x0046A4D0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/calcRenderedNumberWidth.cpp
+P01 TextManager-100 (#509 split a)	0x0046A720	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/getCharWidth.cpp
+P01 TextManager-100 (#509 split a)	0x00471690	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/computeTextWidth.cpp
+P01 TextManager-100 (#509 split a)	0x004716D0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/computeNumberTextWidth.cpp
+P01 TextManager-100 (#509 split a)	0x00473A70	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderMultilineText5Unk.cpp
+P01 TextManager-100 (#509 split a)	0x00473AC0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderMultilineText6Unk.cpp
+P01 TextManager-100 (#509 split a)	0x00473B50	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderMultilineWideTextUnk.cpp
+P01 TextManager-100 (#509 split a)	0x00473BE0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderSomeSpecificTextUnk.cpp
+P01 TextManager-100 (#509 split a)	0x00474250	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderTextToScreen.cpp
+P01 TextManager-100 (#509 split a)	0x004742F0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderWideText.cpp
+P01 TextManager-100 (#509 split a)	0x00474390	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderNumber2.cpp
+P01 TextManager-100 (#509 split a)	0x00474430	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderNumberToScreen2.cpp
+P01 TextManager-100 (#509 split a)	0x00475E00	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/TextManager/renderInGameTextWithShadow.cpp
+P02 UserTextHandler-100 (#509 split b)	0x004694A0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/Constructor_UserTextHandler.cpp
+P02 UserTextHandler-100 (#509 split b)	0x00469790	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/resetToTextIndex.cpp
+P02 UserTextHandler-100 (#509 split b)	0x004697C0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/getCurrentText.cpp
+P02 UserTextHandler-100 (#509 split b)	0x004697E0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/getTextArrayPointer.cpp
+P02 UserTextHandler-100 (#509 split b)	0x00469800	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/setTextEntryAndUpdateCursor.cpp
+P02 UserTextHandler-100 (#509 split b)	0x00469860	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/getCurrentFontSize.cpp
+P02 UserTextHandler-100 (#509 split b)	0x00469870	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/handleReturnKey.cpp
+P02 UserTextHandler-100 (#509 split b)	0x00469880	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/handleRightKey.cpp
+P02 UserTextHandler-100 (#509 split b)	0x004698A0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/handleLeftKey.cpp
+P02 UserTextHandler-100 (#509 split b)	0x004698C0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/resetCursorToStart.cpp
+P02 UserTextHandler-100 (#509 split b)	0x004698D0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/moveCursorToEnd.cpp
+P02 UserTextHandler-100 (#509 split b)	0x004698F0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/shiftTextLeftAtCursor.cpp
+P02 UserTextHandler-100 (#509 split b)	0x00469930	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/shiftTextRightAtCursor.cpp
+P02 UserTextHandler-100 (#509 split b)	0x00469980	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/handleCharacterIntoInputBuffer.cpp
+P02 UserTextHandler-100 (#509 split b)	0x004699E0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/dequeueInputBufferChar.cpp
+P02 UserTextHandler-100 (#509 split b)	0x00471570	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/getTextWidthUntilCurrentCursor.cpp
+P02 UserTextHandler-100 (#509 split b)	0x004715A0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/handleBackspace.cpp
+P02 UserTextHandler-100 (#509 split b)	0x00472B90	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/clearTextAndCursor.cpp
+P02 UserTextHandler-100 (#509 split b)	0x00472BE0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/clearEntry.cpp
+P02 UserTextHandler-100 (#509 split b)	0x00472C30	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/copyIntoTextArray.cpp
+P02 UserTextHandler-100 (#509 split b)	0x00472CB0	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/isTextInputAtCapacity.cpp
+P02 UserTextHandler-100 (#509 split b)	0x00472D00	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/handleDeleteKey.cpp
+P02 UserTextHandler-100 (#509 split b)	0x00474110	yes	100.0	sourcehold-OpenSHC/reimpl/Text-Manager-UserTextHandler-100-1	Text/UserTextHandler/handleCharacterCode.cpp
+P03 TileMapState-100-2a (#396 split)	0x004F6B20	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/setupMovementDirectionTranslationMatrix.cpp
+P03 TileMapState-100-2a (#396 split)	0x004F70F0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/updateLogicalTileMapRelatedSections.cpp
+P03 TileMapState-100-2a (#396 split)	0x004F7A80	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/computeTileLuminescence.cpp
+P03 TileMapState-100-2a (#396 split)	0x004F8BD0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/renderWallDragPreview.cpp
+P03 TileMapState-100-2a (#396 split)	0x004F9000	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/reassignWallOwnershipForPlayer.cpp
+P03 TileMapState-100-2a (#396 split)	0x004F9590	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/setupBuildingSizeIndexMappingForBuildingWithSize.cpp
+P03 TileMapState-100-2a (#396 split)	0x004F9A60	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/isBuildingPlacementAllowedAtTile.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FA2D0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/checkDrawbridgePlacement.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FAEE0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/isUnitBlockingSizeFiveFootprint.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FB0C0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/setMiscDisplayLayer.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FB3F0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/spawnFloatingNumberAroundTile.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FB8E0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/clearTreeFootprintFlags.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FB970	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/clearRockFootprintFlags.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FB9E0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/renderWallPlacementPreview.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FBE70	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/isTileSuitableForBrushPlacement.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FC0B0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/computeTileCliffEdgeFlags.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FC280	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/propagateCliffEdgeFlagFromNeighbor.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FC490	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/generateDustClouds.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FC9E0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/updateGFXLayers.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FDB00	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/updateMacroLayerRelated.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FF080	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/updateMacroLayerRelated2.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FF870	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/setBitFlagBasedOnWallTowerGatehouseOrKeep.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FF990	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/returnSomeHeight.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FFBA0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/getTotalHeightAt.cpp
+P03 TileMapState-100-2a (#396 split)	0x004FFF10	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/getHeightAtTileIncludingOwnersBuildings.cpp
+P03 TileMapState-100-2a (#396 split)	0x005003D0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/setXYBasedOnMoatID.cpp
+P03 TileMapState-100-2a (#396 split)	0x005017C0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/useEraserBrush.cpp
+P04 TileMapState-100-2b (#396 split)	0x00501D90	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/raiseLand.cpp
+P04 TileMapState-100-2b (#396 split)	0x00501F50	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/createPlateau.cpp
+P04 TileMapState-100-2b (#396 split)	0x00502110	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/useLevelBrush.cpp
+P04 TileMapState-100-2b (#396 split)	0x00502390	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/setLand.cpp
+P04 TileMapState-100-2b (#396 split)	0x005029D0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/validateWallBuildPath.cpp
+P04 TileMapState-100-2b (#396 split)	0x00502F30	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeWalls.cpp
+P04 TileMapState-100-2b (#396 split)	0x00506370	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/updateBuildingGraphicsLayer.cpp
+P04 TileMapState-100-2b (#396 split)	0x00506BD0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeWorkshopOrHovel.cpp
+P04 TileMapState-100-2b (#396 split)	0x00506D40	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeSiegetowerPlaced.cpp
+P04 TileMapState-100-2b (#396 split)	0x00506E10	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeSiegeTent.cpp
+P04 TileMapState-100-2b (#396 split)	0x00506F40	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placePositiveFearfactor.cpp
+P04 TileMapState-100-2b (#396 split)	0x00507060	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/stampBuildingOntoTileMap.cpp
+P04 TileMapState-100-2b (#396 split)	0x00507130	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeTower.cpp
+P04 TileMapState-100-2b (#396 split)	0x00507280	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/upgradeTowerLogicLayer.cpp
+P04 TileMapState-100-2b (#396 split)	0x00507420	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeGatehouseSmall.cpp
+P04 TileMapState-100-2b (#396 split)	0x00507560	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeGatehouseLarge.cpp
+P04 TileMapState-100-2b (#396 split)	0x005076A0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeBarracks.cpp
+P04 TileMapState-100-2b (#396 split)	0x00507BD0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeEngineersguild.cpp
+P04 TileMapState-100-2b (#396 split)	0x00507E00	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeTunnelersguild.cpp
+P04 TileMapState-100-2b (#396 split)	0x00508250	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeQuarry.cpp
+P04 TileMapState-100-2b (#396 split)	0x00508760	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/clearSizeFiveBuildingFootprintAndMoats.cpp
+P04 TileMapState-100-2b (#396 split)	0x00508910	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/floodMoatUnderRemovedBuilding.cpp
+P04 TileMapState-100-2b (#396 split)	0x00508A00	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/renderPreviewMapperWithBrush.cpp
+P04 TileMapState-100-2b (#396 split)	0x00508DD0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/applyTreeBrushToLogicalLayer.cpp
+P04 TileMapState-100-2b (#396 split)	0x00508EC0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/eraseAreaWithBrush.cpp
+P04 TileMapState-100-2b (#396 split)	0x00509180	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/updateGfxLayer.cpp
+P04 TileMapState-100-2b (#396 split)	0x005111D0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/findNearestFriendlyMoatTileForDigging.cpp
+P04 TileMapState-100-2b (#396 split)	0x005116E0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placePitchDitch.cpp
+P04 TileMapState-100-2b (#396 split)	0x00512450	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/prepareMap.cpp
+P04 TileMapState-100-2b (#396 split)	0x00512940	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/setTerrain.cpp
+P04 TileMapState-100-2b (#396 split)	0x00514520	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeKillingPit.cpp
+P04 TileMapState-100-2b (#396 split)	0x005146D0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeKeep.cpp
+P04 TileMapState-100-2b (#396 split)	0x00514DE0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeDrawbridge.cpp
+P04 TileMapState-100-2b (#396 split)	0x00514F30	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeWheatfarm.cpp
+P04 TileMapState-100-2b (#396 split)	0x005151C0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeHopfarm.cpp
+P04 TileMapState-100-2b (#396 split)	0x005154D0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeDairyfarm.cpp
+P04 TileMapState-100-2b (#396 split)	0x00515740	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeApplefarm.cpp
+P04 TileMapState-100-2b (#396 split)	0x00515C80	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/createWaterForDrawBridge.cpp
+P04 TileMapState-100-2b (#396 split)	0x005160C0	yes	100.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/prepareAreaForBuildingPlacement.cpp
+P04 TileMapState-100-2b (#396 split)	0x00517790	yes	100.0	Wilps93-OpenSHC/reimpl/processEntityDamageToBuildingCollateral	Map/TileMapState/processEntityDamageToBuildingCollateral.cpp
+P05 TileMapState-leftovers	0x004FA000	no	68.7	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/determineBuildingPlacementRotation.cpp
+P05 TileMapState-leftovers	0x004FA760	no	98.6	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/demolishBuildingsInKeepsConstructionFootprint.cpp
+P05 TileMapState-leftovers	0x004FB4D0	no	93.5	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeRock.cpp
+P05 TileMapState-leftovers	0x005024F0	no	83.8	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/isValidCastleSiteLocation.cpp
+P05 TileMapState-leftovers	0x00502680	no	76.4	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/useTerrainHeightBrush.cpp
+P05 TileMapState-leftovers	0x005037B0	no	95.5	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/checkBuildingCanBePlacedHere.cpp
+P05 TileMapState-leftovers	0x00504A30	no	94.2	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/evaluateBuildingPlacementAtCursor.cpp
+P05 TileMapState-leftovers	0x00504F10	no	78.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/setConstructionGFXLayerBasedOnPlacementChecks.cpp
+P05 TileMapState-leftovers	0x00508030	no	98.0	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeOilsmelter.cpp
+P05 TileMapState-leftovers	0x00508540	no	99.3	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeStockpile.cpp
+P05 TileMapState-leftovers	0x00515DA0	no	98.1	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeTree.cpp
+P05 TileMapState-leftovers	0x005162D0	no	97.3	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/placeBuilding.cpp
+P05 TileMapState-leftovers	0x00516B80	no	89.5	sourcehold-OpenSHC/reimpl/TileMapState-100-2	Map/TileMapState/processDamageToBuilding.cpp
+P06 TroopValueState-100-1a (#501 split)	0x005182A0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/searchTribeWithProperties.cpp
+P06 TroopValueState-100-1a (#501 split)	0x00518870	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/applyTribeBehaviorTypes.cpp
+P06 TroopValueState-100-1a (#501 split)	0x00518BB0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/isLessThanPercentageOfTribesInAttackDying.cpp
+P06 TroopValueState-100-1a (#501 split)	0x00518C50	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/renderAttackInfoDebugOverlay.cpp
+P06 TroopValueState-100-1a (#501 split)	0x00519310	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/computeAttackWaveTroopComposition.cpp
+P06 TroopValueState-100-1a (#501 split)	0x00519690	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/buildRallyPointsFromSiegeUnits.cpp
+P06 TroopValueState-100-1a (#501 split)	0x00519790	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/setRallyPointForLaddermenTribe.cpp
+P06 TroopValueState-100-1a (#501 split)	0x00519850	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/initializeAttackZoneSearch.cpp
+P06 TroopValueState-100-1a (#501 split)	0x005198C0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/recomputeTargetedBuildingTilesArray.cpp
+P06 TroopValueState-100-1a (#501 split)	0x00519CC0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/findEnemyWalls.cpp
+P06 TroopValueState-100-1a (#501 split)	0x00519DE0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/setScale3.cpp
+P06 TroopValueState-100-1a (#501 split)	0x00519E40	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/findNearestAvailableScalePoint.cpp
+P06 TroopValueState-100-1a (#501 split)	0x00519F50	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/setTown2.cpp
+P06 TroopValueState-100-1a (#501 split)	0x00519FB0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/findEnemyBuildingsClosestToUnit.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051A0C0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/countAvailablePeopleValueSlots.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051A140	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/calculateTile2PeoplValueClosestToUnit.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051A220	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/findEnemyLord.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051A2D0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/setGate2.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051A330	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/findEnemyTowersOrGates.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051A550	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/setWide3.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051A5B0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/getClosestWideValueBasedOnPlayer.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051A720	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/setMoat3.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051A780	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/calculateTile2MoatValueClosestToUnit.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051A8A0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/findNearestDiggableMoatPoint.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051A920	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/findTribeWithMoatAttackBehavior.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051A9F0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/calculateHigh2ClostestToTribeTargetUnit.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051AB60	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/calculateArch2ClosestToTribeTargetUnit.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051AF20	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/findOrReserveArcherPointSlot.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051AFF0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/claimArcherAttackPoint.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051B0C0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/getSupportPointIndex.cpp
+P06 TroopValueState-100-1a (#501 split)	0x0051B190	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/assignTribeToSupportPoint.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051B240	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/getSiegeIndexForTile.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051B310	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/placeSiegeTentAtAttackAngle.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051B570	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/placeTunnelEntrances.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051B6C0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/playAttackAlarmSound.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051BC70	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/addUnitToNewTribe.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051BDE0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/getPlayerNot1AndHasKeep.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051BE60	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/registerSpottedEnemyTile.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051BF20	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/shouldLightPitchBasedOnTroopValue.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051C2D0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/updateArcherBrazierProximityFlags.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051C360	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/getValueOfTroopType.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051C470	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/queueOilThrowForIdleArchers.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051CA50	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/collectArcherUnitsByLocation.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051CBD0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/redeployArchersToDefensivePositions.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051CF90	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/trySendMacemenTribeToAttack.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051D020	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/trySendKnightTribeToAttack.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051D0D0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/sendAttackingPatrolTribeToComputedDestination.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051D1C0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/moveTribeToReachableNearbyTile.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051D2B0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/decideAndExecuteTribeAttackAction.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051D450	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/moveTribeToNearbyGatehouse.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051D510	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/moveTowardsParticularUnits.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051D5D0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/decrementTileMap1104.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051D690	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/advanceAttackWaveStaging.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051D730	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/updateActiveAttackWaveState.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051F4B0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/scanForSupportPoints.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051F950	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/processSpottedEnemyTiles.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051F9C0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/recountTotalTroopValue.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051FA70	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/recomputeTotalTroopValueOfTroopsNearKeep.cpp
+P07 TroopValueState-100-1b (#501 split)	0x0051FE80	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/updateAttackInfoTick.cpp
+P07 TroopValueState-100-1b (#501 split)	0x005200A0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/aiRecomputeAttacks2.cpp
+P07 TroopValueState-100-1b (#501 split)	0x005202B0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/aiRecomputeAttacks.cpp
+P07 TroopValueState-100-1b (#501 split)	0x00520CD0	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/executeDelayedAttackWaveTargetAssignment.cpp
+P07 TroopValueState-100-1b (#501 split)	0x00520F70	yes	100.0	gynt-OpenSHC/reimpl/TroopValueState-100-batch-1	Map/Units/TroopValueState/aiControlNonSkirmishUnitMovement.cpp
+P08 TroopValueState-leftovers (#275)	0x00518180	no	84.8	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/initializeAttackWaveSlot.cpp
+P08 TroopValueState-leftovers (#275)	0x00518380	no	74.5	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/sortAttackInfoTribeIDArrayBasedOn.cpp
+P08 TroopValueState-leftovers (#275)	0x00518930	no	72.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/assignBehaviorTypeToNearbyTribes.cpp
+P08 TroopValueState-leftovers (#275)	0x00518A10	no	74.6	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/assignBehaviorTypeAndLinkSupportTribe.cpp
+P08 TroopValueState-leftovers (#275)	0x00519990	no	41.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/computeSiegeSpotScores.cpp
+P08 TroopValueState-leftovers (#275)	0x0051ACE0	no	95.4	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/expandAIZoneLayerStage1.cpp
+P08 TroopValueState-leftovers (#275)	0x0051AE00	no	95.6	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/expandAIZoneLayerStage2.cpp
+P08 TroopValueState-leftovers (#275)	0x0051AE90	no	95.6	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/expandAIZoneLayerStage3.cpp
+P08 TroopValueState-leftovers (#275)	0x0051AF70	no	80.5	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/pruneStaleArcherPoints.cpp
+P08 TroopValueState-leftovers (#275)	0x0051B110	no	70.7	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/pruneStaleSupportPoints.cpp
+P08 TroopValueState-leftovers (#275)	0x0051B290	no	70.7	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/pruneStaleTentPoints.cpp
+P08 TroopValueState-leftovers (#275)	0x0051B420	no	71.6	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/placeSiegeTentOrTunnelAtSuitableLocationAndAssignEngineers.cpp
+P08 TroopValueState-leftovers (#275)	0x0051B710	no	26.9	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Units/TroopValueState/placeSiegeTentsAndAssignEngineers.cpp
+P08 TroopValueState-leftovers (#275)	0x0051BA30	no	68.3	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/placeTunnelForEveryTunneler.cpp
+P08 TroopValueState-leftovers (#275)	0x0051BD10	no	77.7	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/exitSiegeEquipmentForWave.cpp
+P08 TroopValueState-leftovers (#275)	0x0051BF70	no	49.1	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/giveLightPitchInstructionToUnitClosestToPitch.cpp
+P08 TroopValueState-leftovers (#275)	0x0051C570	no	95.0	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/ifNecessaryThrowOilAutomatically.cpp
+P08 TroopValueState-leftovers (#275)	0x0051C800	no	77.6	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/commandUnitsToMoveToKeep.cpp
+P08 TroopValueState-leftovers (#275)	0x0051CCB0	no	49.6	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Units/TroopValueState/assignMacemenAndKnightsNotFromPlayer1ToTribes.cpp
+P08 TroopValueState-leftovers (#275)	0x0051D7F0	no	74.4	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/updateTribeBehaviorBasedOnBehaviorType.cpp
+P08 TroopValueState-leftovers (#275)	0x0051E300	no	42.5	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/recomputeAttackInfo.cpp
+P08 TroopValueState-leftovers (#275)	0x0051F340	no	82.7	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/scanForArcherPoints.cpp
+P08 TroopValueState-leftovers (#275)	0x0051F5C0	no	37.1	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/scanForSiegeTentPoints.cpp
+P08 TroopValueState-leftovers (#275)	0x0051FB90	no	79.4	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/recountAttackTroopValue.cpp
+P08 TroopValueState-leftovers (#275)	0x0051FF90	no	54.8	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/initializeOrAdvanceAttackWave.cpp
+P08 TroopValueState-leftovers (#275)	0x00520450	no	78.4	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/updateInProgressAttackWave.cpp
+P08 TroopValueState-leftovers (#275)	0x005205A0	no	87.7	gynt-OpenSHC/reimpl/TroopValueState	Map/Units/TroopValueState/executeAttackWaveTargetAssignment.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00521280	no	33.3	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/moveUnitToBehaviorTarget.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00521500	no	40.1	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/predictUnitInterceptPosition.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00521720	no	93.1	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/getMajoritySelectedUnitType.cpp
+P09 TribesState-a membership/selection (#279 split)	0x005217E0	no	65.4	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/playUnitSelectionSound.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00521A90	no	41.2	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/playUnitCombatSpeechForTarget.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00521EB0	no	94.1	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/playUnitSelectSpeech.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00521EF0	no	82.8	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/playUnitMoveSpeech.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00522090	no	89.1	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/playAttackCommandFeedback.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00522390	no	58.0	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/getUnitIDForIndexInTribe.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00522410	no	55.1	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/getSpecificUnitFromTribe.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00522590	no	86.7	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/addUnitToTribe.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00522630	no	79.5	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/removeUnitFromThisTribeIfInTribe.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00522720	no	62.3	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/getAvailableTribeID.cpp
+P09 TribesState-a membership/selection (#279 split)	0x005227E0	no	86.2	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/createTribeForPlayer.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00522890	no	79.0	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/createTribe.cpp
+P09 TribesState-a membership/selection (#279 split)	0x005229C0	no	76.1	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/addUnitsToTribeAndComputeMovementSpeed.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00522B00	no	71.1	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/addUnitToTribeAndUpdateTribeMovementSpeed.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00522CA0	no	95.8	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/snapshotSelectionTribeAndComputeStance.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00522EF0	no	70.6	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/trimTribeToSize.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00523030	no	98.3	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/spawnUnitsIntoNewTribe.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00523520	no	96.0	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/hasAvailableSpawnSlotForWildlifeOrMercs.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00523A30	no	57.6	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/drawFlagsAndUnitDestinations.cpp
+P09 TribesState-a membership/selection (#279 split)	0x00523EF0	no	62.5	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/upgradeTribeArrayLayoutForMapVersion.cpp
+P09 TribesState-a membership/selection (#279 split)	0x005242B0	no	88.2	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/getMajorityArcherTypeEuropeanOrArabian.cpp
+P09 TribesState-a membership/selection (#279 split)	0x005244D0	no	44.6	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/assignAttackTargetsForTribe.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00524890	no	75.0	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/stopTribeMovementAndCheckIdle.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00524930	no	56.2	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/sortTribePathDestinationsByCost.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00524B30	no	80.7	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/isTribeUnitBlockedByOtherUnit.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00524BF0	no	85.9	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/getTribeAliveStatus.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00524CA0	no	18.8	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/isTribePathToDestinationClear.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00524E20	no	93.1	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/applyLadderDestructionToTribeUnits.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00524EF0	no	48.7	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/applyUnitTopSpeedDelayBasedOnTribeSize.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00525790	no	96.8	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/removeSelectedUnitsFromTheirCurrentTribes.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00525870	no	97.1	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/clearTribesOfUnitType.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00525970	no	97.1	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/clearTribesNotOfUnitType.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00525A70	no	67.1	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/removeUnitFromTribe.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00525BA0	no	46.8	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/createAnimal.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00525F20	no	74.1	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/spawnDeerLionOrRabbit.cpp
+P10 TribesState-b orders/animals (#279 split)	0x005263A0	no	30.0	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/giveTribeMoveInstruction.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00526F00	no	42.3	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/commandUnitsToLocation.cpp
+P10 TribesState-b orders/animals (#279 split)	0x005270F0	no	47.2	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/computeTribePercentages.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00527330	no	75.0	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/updateTribeUnitAssignments.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00527440	no	60.4	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/spawnQueuedReinforcementWaves.cpp
+P10 TribesState-b orders/animals (#279 split)	0x00527C80	no	60.6	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/giveTribeAnInstruction.cpp
+P10 TribesState-b orders/animals (#279 split)	0x0052A640	no	98.4	main	Map/Units/TribesState/moveTribeToNearbyClearTile.cpp
+P10 TribesState-b orders/animals (#279 split)	0x0052A700	no	45.9	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/moveTribeToIndexedNearbyTile.cpp
+P10 TribesState-b orders/animals (#279 split)	0x0052A7D0	no	75.1	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/updateTribeCombatStanceBehavior.cpp
+P10 TribesState-b orders/animals (#279 split)	0x0052AD50	no	63.3	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/processDeerMoving.cpp
+P10 TribesState-b orders/animals (#279 split)	0x0052B110	no	72.7	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/updateLionWolfTribeBehavior.cpp
+P10 TribesState-b orders/animals (#279 split)	0x0052B390	no	63.0	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/updateRabbitTribeBehavior.cpp
+P10 TribesState-b orders/animals (#279 split)	0x0052B630	no	76.3	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/updateCamelTribeBehavior.cpp
+P10 TribesState-b orders/animals (#279 split)	0x0052B860	no	91.2	gynt-OpenSHC/reimpl/TribesState	Map/Units/TribesState/updateTribes.cpp
+P11 UnitsState	0x0052EDC0	yes	100.0	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/disbandUnit.cpp
+P11 UnitsState	0x0052F5B0	no	62.9	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/ifAnyUnitOnSameTileIsLadderInRightDirection.cpp
+P11 UnitsState	0x0052F730	yes	100.0	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/removeUnitsSameTileLinkageIfNoLongerApplicable.cpp
+P11 UnitsState	0x0052F7E0	yes	100.0	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/calculateUnitMovementSpeed.cpp
+P11 UnitsState	0x00531000	yes	100.0	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/shouldUnitsEngageInMelee.cpp
+P11 UnitsState	0x00531220	no	57.0	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/processUnitAttackOtherUnit.cpp
+P11 UnitsState	0x00531920	no	77.5	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/processEntityDamageToUnit.cpp
+P11 UnitsState	0x00532460	yes	100.0	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/processFireDamageToUnit.cpp
+P11 UnitsState	0x00532700	no	78.9	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/shootProjectile.cpp
+P11 UnitsState	0x00532BA0	yes	100.0	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/recomputeTroopValuesForPlayer.cpp
+P11 UnitsState	0x00533630	yes	100.0	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/findAndAttackNearbyEnemyLaddermanInPosition.cpp
+P11 UnitsState	0x00533D50	no	77.0	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/updateUnitFadeAndVisibilityNearStructures.cpp
+P11 UnitsState	0x00534030	no	91.3	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/updateMicroPosition.cpp
+P11 UnitsState	0x00534240	no	50.0	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/stopUnitIfNextToTarget.cpp
+P11 UnitsState	0x00536780	no	73.7	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/isTowerTileOvercrowdedByCurrentPlayer.cpp
+P11 UnitsState	0x00536E30	no	94.5	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/giveMoveCommand.cpp
+P11 UnitsState	0x005371F0	no	57.6	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/findFreeTileNearby.cpp
+P11 UnitsState	0x00537880	no	98.9	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/findNearestShootableDeer.cpp
+P11 UnitsState	0x00537AA0	no	72.1	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/findClosestAnimalStoreResult.cpp
+P11 UnitsState	0x00537C10	no	85.9	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/findClosestEnemyByAreaAndRange.cpp
+P11 UnitsState	0x00537F60	yes	100.0	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/getUnitStateTextParameterAndResourceType.cpp
+P11 UnitsState	0x00539DF0	no	74.0	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/chooseHusbandAndWife.cpp
+P11 UnitsState	0x0053A070	no	64.0	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/isWorkerAtProductionIdleState.cpp
+P11 UnitsState	0x0053CBD0	no	85.8	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/prepareProjectileTarget.cpp
+P11 UnitsState	0x0053D030	no	56.7	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/harassBuildingsWithSiegeAI.cpp
+P11 UnitsState	0x0053D3D0	no	64.2	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/setDestinationForUnit.cpp
+P11 UnitsState	0x0053DDD0	no	74.4	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/selectWorkerSpeechOrMoraleStateID.cpp
+P11 UnitsState	0x0053E440	no	92.9	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/spawnUnit.cpp
+P11 UnitsState	0x0053E9F0	no	79.0	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/commitMimmicLocation.cpp
+P11 UnitsState	0x00549C70	no	84.5	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/processMeleeInitiation.cpp
+P11 UnitsState	0x0054A7B0	no	67.2	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/findNearestEnemyAndHeadTowardsIt.cpp
+P11 UnitsState	0x0054B0D0	no	71.7	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/acquireShootTarget.cpp
+P11 UnitsState	0x0054C4F0	no	86.2	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/handleUnitMovementWhenTargetingBuildings.cpp
+P11 UnitsState	0x00578C40	yes	100.0	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/processUnitMove.cpp
+P11 UnitsState	0x00579300	no	94.5	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UnitsState/updateUnits.cpp
+P12 BuildingsState-100 (#377)	0x0040A060	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/displayPopularityAndGoldPopups.cpp
+P12 BuildingsState-100 (#377)	0x0040A260	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/spawnCrowForBuilding.cpp
+P12 BuildingsState-100 (#377)	0x0040B260	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/recomputeAllFearFactors.cpp
+P12 BuildingsState-100 (#377)	0x0040CF20	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/updateWheatFieldTileGraphics.cpp
+P12 BuildingsState-100 (#377)	0x0040D9C0	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/getKeepLocationForAIUnit.cpp
+P12 BuildingsState-100 (#377)	0x0040EDF0	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/updateHopsFieldTileGraphics.cpp
+P12 BuildingsState-100 (#377)	0x0040F8A0	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/applySnoozedStateBasedOnPlayerData.cpp
+P12 BuildingsState-100 (#377)	0x00410320	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/updateRepairCostAndReturnIfDamaged.cpp
+P12 BuildingsState-100 (#377)	0x00419780	yes	100.0	6and8-OpenSHC/reimpl/BuildingsState	Map/Buildings/BuildingsState/initBuildingCosts.cpp
+P12 BuildingsState-100 (#377)	0x00419EB0	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/aiFindBuildingToAttack.cpp
+P12 BuildingsState-100 (#377)	0x00419FA0	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/findClosestEnemyBuildingWithinRadius.cpp
+P12 BuildingsState-100 (#377)	0x0041ADE0	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/determineBuildingEntranceFromKeepArea.cpp
+P12 BuildingsState-100 (#377)	0x0041B7C0	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/computeBuildingEntranceFlagsForOrientations.cpp
+P12 BuildingsState-100 (#377)	0x0041BFD0	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/processPlacementResourceLossForBuildingType.cpp
+P12 BuildingsState-100 (#377)	0x0041C310	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/processResourceGain.cpp
+P12 BuildingsState-100 (#377)	0x0041C6F0	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/sortBuildingIDsNeedPeasantsQueue.cpp
+P12 BuildingsState-100 (#377)	0x00421BE0	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/resolveBuildingEntryAccessibility.cpp
+P12 BuildingsState-100 (#377)	0x004224F0	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/updateGateDrawBridgeOpenCloseLogic.cpp
+P12 BuildingsState-100 (#377)	0x00422C60	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/spreadFireRandomlyToBuildings.cpp
+P12 BuildingsState-100 (#377)	0x00422E20	yes	100.0	sourcehold-OpenSHC/reimpl/BuildingsState-100	Map/Buildings/BuildingsState/updateBuildings.cpp
+P13 navigation-mapprops (#293)	0x0046C920	yes	100.0	gynt-OpenSHC/reimpl/map-navigation-functions	Map/Navigation/DirectionAlgorithmState/calculateOrientation.cpp
+P13 navigation-mapprops (#293)	0x0046C9A0	yes	100.0	gynt-OpenSHC/reimpl/map-navigation-functions	Map/Navigation/DirectionAlgorithmState/calculateOrientationFromTiles.cpp
+P13 navigation-mapprops (#293)	0x0046C9E0	yes	100.0	gynt-OpenSHC/reimpl/map-navigation-functions	Map/Navigation/DirectionAlgorithmState/calculatePreferredRelativeOrientation.cpp
+P13 navigation-mapprops (#293)	0x0046CAA0	yes	100.0	gynt-OpenSHC/reimpl/map-navigation-functions	Map/Navigation/DirectionAlgorithmState/somethingWithProjectileDistance.cpp
+P13 navigation-mapprops (#293)	0x0046CC80	yes	100.0	gynt-OpenSHC/reimpl/map-navigation-functions	Map/Navigation/DirectionAlgorithmState/setAxisBasedDistanceResult.cpp
+P13 navigation-mapprops (#293)	0x0046CDF0	yes	100.0	gynt-OpenSHC/reimpl/map-navigation-functions	Map/Navigation/DirectionAlgorithmState/computeMaskedBitAccumulator.cpp
+P13 navigation-mapprops (#293)	0x0046CE30	yes	100.0	gynt-OpenSHC/reimpl/map-navigation-functions	Map/Navigation/DirectionAlgorithmState/rotateByteLeft.cpp
+P13 navigation-mapprops (#293)	0x0049B8C0	yes	100.0	gynt-OpenSHC/reimpl/map-navigation-functions	Map/Navigation/CalcApproxEuclideanDistance.cpp
+P13 navigation-mapprops (#293)	0x004A4D60	yes	100.0	gynt-OpenSHC/reimpl/map-navigation-functions	Map/Navigation/UpdateClimbDataState01.cpp
+P13 navigation-mapprops (#293)	0x004A4E40	yes	100.0	gynt-OpenSHC/reimpl/map-navigation-functions	Map/Navigation/UpdateClimbDataState03.cpp
+P13 navigation-mapprops (#293)	0x004A4F90	yes	100.0	gynt-OpenSHC/reimpl/map-navigation-functions	Map/Navigation/UpdateClimbDataState04.cpp
+P13 navigation-mapprops (#293)	0x004A50E0	yes	100.0	gynt-OpenSHC/reimpl/map-navigation-functions	Map/Navigation/UpdateClimbDataState05.cpp
+P13 navigation-mapprops (#293)	0x004A5230	yes	100.0	gynt-OpenSHC/reimpl/map-navigation-functions	Map/Navigation/UpdateClimbDataState07.cpp
+P13 navigation-mapprops (#293)	0x004B7800	yes	100.0	gynt-OpenSHC/reimpl/map-navigation-functions	Map/MapPropertiesState/importTradingCosts.cpp
+P13 navigation-mapprops (#293)	0x004BD980	yes	100.0	gynt-OpenSHC/reimpl/map-navigation-functions	Map/MapPropertiesState/createScenarioEventForNextMonth.cpp
+P13 navigation-mapprops (#293)	0x004BDA80	yes	100.0	gynt-OpenSHC/reimpl/map-navigation-functions	Map/MapPropertiesState/createChainedMissionOutcomeEvents.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x004F2020	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/LandscapeState/setTreeStageRelatedValues.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x004F20E0	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/LandscapeState/setCurrentTimeOnSomeTrees.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x004F2280	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/LandscapeState/lightUpTree.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x004F2380	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/Trees/UpdateTree1.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x004F2920	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/Trees/UpdateTree17.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x004F2970	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/Trees/UpdateTree18.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x004F29C0	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/Trees/UpdateTree19.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x004F2C20	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/LandscapeState/getTreeGrowthTargetStage.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x004F2CC0	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/LandscapeState/setTreeSpreadInterval.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x004F2DA0	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/LandscapeState/ageFourFifthsOfGrowingTrees.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x004F3010	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/LandscapeState/damageTreeAndTriggerDeathIfDepleted.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x004F3080	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/LandscapeState/advanceTreeDecayState.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x004F30D0	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/LandscapeState/markNearbyTreesAsCrowTargets.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x0052C570	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/WildlifeState/floodFillField13FromCell.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x0052C810	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/WildlifeState/floodFillField20FromCell.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x0052D620	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/WildlifeState/hasAdjacentCellWithField24Or25.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x0052D690	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/WildlifeState/isAttackStagingCandidateCell.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x0052D720	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/WildlifeState/floodFillZoneProximityFromCell.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x0052D9D0	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/WildlifeState/floodFillCasDisFromSignpost.cpp
+P14 landscape-wildlife-trees-100 (#292)	0x0052DD20	yes	100.0	gynt-OpenSHC/reimpl/map-landscape-wildlife-trees	Map/WildlifeState/getDistanceFromAttackSignpostToZoneProximity.cpp
+P15 mission-skirmish-flow	0x00441270	no	0.0	main	UI/Actions/LaunchSkirmishGame.cpp
+P15 mission-skirmish-flow	0x0044B680	no	48.7	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Audio/SFX/ComputePlayerRanking.cpp
+P15 mission-skirmish-flow	0x00490060	no	94.4	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Game/Skirmish/SkirmishLobbySetupStructure/restoreSkirmishLobbySetup.cpp
+P15 mission-skirmish-flow	0x004968A0	no	46.7	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	UI/MenuTextInputState/loadOrSaveGame.cpp
+P15 mission-skirmish-flow	0x004BC110	no	28.9	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/MapPropertiesState/adjustEventMonthAndYearForSection1047.cpp
+P15 mission-skirmish-flow	0x004BD800	no	34.5	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Game/Tutorial_IsActionAllowed.cpp
+P15 mission-skirmish-flow	0x004BDE40	no	56.8	gynt-OpenSHC/reimpl/UI-Core-development	Map/MapPropertiesState/computeMissionCompletionScore.cpp
+P15 mission-skirmish-flow	0x004C13F0	no	46.9	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/MapPropertiesState/spawnInvasionEventAttackWave.cpp
+P15 mission-skirmish-flow	0x004C31A0	no	26.8	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/MapPropertiesState/processSingleplayerEvents.cpp
+P15 mission-skirmish-flow	0x004C62C0	no	36.3	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/MapPropertiesState/loadMap.cpp
+P15 mission-skirmish-flow	0x004C6820	no	3.7	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/MapPropertiesState/loadMapSiegeHeaderForMissionIndex.cpp
+P15 mission-skirmish-flow	0x004C6880	no	21.1	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/MapPropertiesState/loadMissionMapAndSetLord.cpp
+P15 mission-skirmish-flow	0x004C68D0	no	38.3	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Game/Skirmish/SetupSkirmishMode.cpp
+P15 mission-skirmish-flow	0x004C6B20	no	71.2	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Synchrony/LoadSkirmishCampaignData.cpp
+P15 mission-skirmish-flow	0x004D52A0	no	14.2	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Game/Skirmish/StoreGameIntoSKMasters.cpp
+P15 mission-skirmish-flow	0x004D5370	no	13.7	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Game/Skirmish/SkirmishLeaderboard_DeleteEntry.cpp
+P15 mission-skirmish-flow	0x004D9400	no	36.5	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Game/Skirmish/Skirmish_PrepareLeaderboardView.cpp
+P16 map-entities-100 (#291)	0x00401150	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/EntityState/playerHasEntityOfType.cpp
+P16 map-entities-100 (#291)	0x00401460	yes	100.0	Wilps93-OpenSHC/reimpl/EntityState-batch2	Map/Entities/EntityState/doSomethingWithOtherEntitiesOnTile.cpp
+P16 map-entities-100 (#291)	0x00401570	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/EntityState/updateAllFireEntitiesAtTile.cpp
+P16 map-entities-100 (#291)	0x00401620	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/EntityState/recountActiveFires.cpp
+P16 map-entities-100 (#291)	0x00401690	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/EntityState/flagUnitsWithActiveEntity.cpp
+P16 map-entities-100 (#291)	0x004016E0	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/EntityState/findNearestDiseaseCloudForHealer.cpp
+P16 map-entities-100 (#291)	0x00401880	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/EntityState/refreshPoisonCloudNearUnit.cpp
+P16 map-entities-100 (#291)	0x00401910	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/EntityState/assignPoisonCloudTargetEntity.cpp
+P16 map-entities-100 (#291)	0x004019D0	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/EntityState/destroyEntitiesOnTile.cpp
+P16 map-entities-100 (#291)	0x00401A50	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/EntityState/isBrazierNearby.cpp
+P16 map-entities-100 (#291)	0x00401B20	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/EntityState/swapEntityOwnership.cpp
+P16 map-entities-100 (#291)	0x00401C30	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateCatapultProjectileEntity.cpp
+P16 map-entities-100 (#291)	0x00401CC0	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdatePebbleEntity.cpp
+P16 map-entities-100 (#291)	0x00401D20	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateFirethrowSecondaryEntity.cpp
+P16 map-entities-100 (#291)	0x00401D70	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateArrowsSecondaryEntity.cpp
+P16 map-entities-100 (#291)	0x00401E20	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateEntity_20_37.cpp
+P16 map-entities-100 (#291)	0x00401EA0	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateEntity_21.cpp
+P16 map-entities-100 (#291)	0x00401FF0	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateEntity_PoisonCloud.cpp
+P16 map-entities-100 (#291)	0x00402260	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateEntity_26.cpp
+P16 map-entities-100 (#291)	0x00402330	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateEntity_27.cpp
+P16 map-entities-100 (#291)	0x004023A0	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateEntity_28.cpp
+P16 map-entities-100 (#291)	0x004023F0	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateEntity_29.cpp
+P16 map-entities-100 (#291)	0x004024F0	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateEntity_30.cpp
+P16 map-entities-100 (#291)	0x00402580	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateEntity_31.cpp
+P16 map-entities-100 (#291)	0x00402620	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateEntity_32.cpp
+P16 map-entities-100 (#291)	0x00402660	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateEntity_40.cpp
+P16 map-entities-100 (#291)	0x00402730	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateEntity_41.cpp
+P16 map-entities-100 (#291)	0x00402820	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateEntity_42_43.cpp
+P16 map-entities-100 (#291)	0x00402A20	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateFlag3Entity.cpp
+P16 map-entities-100 (#291)	0x00402BD0	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/EntityState/angleToRotationFrameIndex.cpp
+P16 map-entities-100 (#291)	0x00403900	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/EntityState/removeEntityFromTileLinkedList.cpp
+P16 map-entities-100 (#291)	0x00405C00	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateHeadsOnSpikesEntity.cpp
+P16 map-entities-100 (#291)	0x00406FD0	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/UpdateEntityType8.cpp
+P16 map-entities-100 (#291)	0x004082A0	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/EntityState/spawnEntityEffect2.cpp
+P16 map-entities-100 (#291)	0x004083A0	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/EntityState/spawnEntityEffect1.cpp
+P16 map-entities-100 (#291)	0x00408770	yes	100.0	gynt-OpenSHC/reimpl/map-entities-functions	Map/Entities/EntityState/handleMapVersionUpgrade.cpp
+P17 entities-projectiles-fire (from archive)	0x00402180	no	12.2	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Entities/UpdateEntity_CowFlying.cpp
+P17 entities-projectiles-fire (from archive)	0x00402900	no	47.3	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Entities/UpdateFlag_1_2_4_Entity.cpp
+P17 entities-projectiles-fire (from archive)	0x00402C50	no	56.9	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Entities/EntityState/math_atan_1.cpp
+P17 entities-projectiles-fire (from archive)	0x00402E20	no	7.7	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Entities/EntityState/computeLineOfSightDistance.cpp
+P17 entities-projectiles-fire (from archive)	0x004036F0	no	24.2	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Entities/EntityState/calculateEntityDrawOffset.cpp
+P17 entities-projectiles-fire (from archive)	0x00403A20	no	34.9	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Entities/EntityState/initializeProjectileVelocities.cpp
+P17 entities-projectiles-fire (from archive)	0x00403FF0	no	74.9	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Entities/EntityState/handleProjectileWallBounce.cpp
+P17 entities-projectiles-fire (from archive)	0x00404AE0	no	70.4	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Entities/EntityState/spawnProjectileEntity.cpp
+P17 entities-projectiles-fire (from archive)	0x004052E0	no	65.6	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Entities/IgniteFireAtMiniTile.cpp
+P17 entities-projectiles-fire (from archive)	0x00405680	no	29.3	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Entities/UpdateFireEntity.cpp
+P17 entities-projectiles-fire (from archive)	0x00405DA0	no	78.7	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Entities/EntityState/spawnProjectileImpactDebris.cpp
+P17 entities-projectiles-fire (from archive)	0x00406900	no	47.5	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Entities/EntityState/processSeaGulls.cpp
+P17 entities-projectiles-fire (from archive)	0x00407190	no	44.1	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Entities/EntityState/processEntityHitBuildingOrUnit.cpp
+P17 entities-projectiles-fire (from archive)	0x004081E0	no	42.5	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Entities/EntityState/updateProjectileHeightAndCollision.cpp
+P17 entities-projectiles-fire (from archive)	0x004084A0	no	46.5	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Entities/EntityState/moveProjectileEntity.cpp
+P17 entities-projectiles-fire (from archive)	0x004087C0	no	56.4	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/Entities/EntityState/updateEntities.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x00496EC0	no	89.5	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findClosestTileToStartingTile.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x00496F90	no	75.8	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findNextTileInExistingSearchThatIsModuloDistanceAway.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x00497080	no	93.2	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/pathFindingResultBased.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x00497180	no	97.1	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findNextTileByModuloAmongPreviousSearchNotOnDefensiveStructure.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x00497280	no	68.4	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/doMoveFromTileToTile.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x004974D0	no	84.7	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findNeighbourTileThatCanServeAsClimbPointClosestToXY.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x00497740	no	84.3	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findLinkageBasedPathOrWalkRadius.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x00497B80	no	86.7	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findSuitableSpawnLocationUnk.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x00498020	no	85.8	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findPathUsingClimbingWithHeightMargin16.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x00498400	no	93.0	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/pathFindingWithBuildingsIncluded.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x00498A40	no	91.9	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/calculatePathKeepAndWallsGatesNotAllowed.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x00498FD0	no	66.7	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/commitUnitPathPlanUsingWalkLayer.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x004999C0	no	80.6	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/updatePathLinkageLayerBasedOnBuildingsUnk.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x00499DC0	no	67.1	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/updatePathLinkageLayerAtTileForSomeLogicalReason.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x00499FA0	no	37.5	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/updatePathLinkageTileMapRelatedToGates.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049A1C0	no	77.5	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/updatePathLinkageTileMapRelatedToKeeps.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049A2E0	no	96.3	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/updatePathLinkageTileMapRelatedToSiegeTower.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049A370	no	94.5	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/tracePathPlanToDestinationViaUnoccupiedTiles.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049A5E0	no	91.7	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/reverseCurrentPathPlan.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049AAD0	no	87.1	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/updateWalkAndPathLayer.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049AF50	no	78.3	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/setChangedLayerZeroBasedOn40x40Layer.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049B1D0	no	87.3	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/pathFindingDeerAndLionsUnk.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049B5B0	no	73.0	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/algTunnelerFindTarget.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049B940	no	86.5	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findMapBorderEdgeTileAndStoreInSignpostData.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049BE60	no	54.5	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/getTileInSquareBrush.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049C370	no	80.0	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findNoTreeInRange.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049C5C0	no	88.2	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findDestinationCostLowerThan6.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049C690	no	77.1	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/computeTotalUnitsWithinDistance.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049D340	no	73.2	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findWalkableTileThatDoesNotContainUnit.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049D640	no	84.4	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/someBinaryAlgFunctionPathFinding.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049D880	no	80.7	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findClosestFreeTileNearUnitOnBuilding.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049DB30	no	83.3	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/checkEnemyBuildingOrDefensiveStructureWithin12Tiles.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049DDC0	no	60.6	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/budgetFloodFillOnCertainPathLayer.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049E0D0	no	87.5	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/updateUnitDeathHeatmapIn3SpacesAroundTile.cpp
+P18 PathFinding-a search/linkage (#373 split)	0x0049E510	no	91.7	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/recomputeALGPathFindingTileMapUnk.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x0049F040	no	86.5	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findArcherRelatedAttackInfoIndex.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x0049F2D0	no	91.2	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findSupportPointIndex.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x0049F540	no	86.5	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/algFindAttackAngle.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x0049F7D0	no	85.8	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findAppropriateLocationForSiegeTent.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x0049FC00	no	62.5	6and8-OpenSHC/reimpl/PathFindingState-development	Map/Navigation/PathFindingState/pathFindingRelated.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x0049FF20	no	72.3	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/pathfindingRelated49ff20.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A0460	no	71.4	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findNearestEnemyBuildingWithinDistance.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A06B0	no	61.9	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findNearestEnemyUnitWithinDistance.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A08E0	no	86.2	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/getGatehouseNearSomethingUnk.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A0B20	no	66.5	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findDistanceOrThreatLevelToUnitUnk.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A1230	no	60.8	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/aggressiveStanceTargetBuildingAtRange.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A1C40	no	98.7	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/isTileInRangeOfKeepRange.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A1D30	no	70.5	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findSomeSuitableLocationUnk.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A2650	no	97.6	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/isSignPostWithinDistance.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A2A90	no	74.7	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/spreadAlgorithmForFlagsAndBraziersUnk.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A3220	no	77.2	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findAccessibleWallAndNearbyFreeTile.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A36B0	no	87.9	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/healUnitsOfPlayerWithinRadius.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A3B20	no	48.1	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/certainDamageToUnitsUnk.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A4140	no	85.5	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/pathFindingToAttackCastleIncludingMoat.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A4470	no	68.8	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/computeAIZoneLayer.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A4930	no	75.7	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/setClimbBasedOnClosestClimbData.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A4BB0	no	74.5	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/recountUnitsUsingClimbData.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A4C70	no	89.8	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/registerUnitOnClimbData.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A5320	no	68.8	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/calculateCanPlayerUnitsNavigateToAreaFromArea.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A58A0	no	42.2	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findConnectingAreaBetweenTwoAreas.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A5DA0	no	86.5	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findBestAdjacentClimbTileToTarget.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A6010	no	78.2	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findBestAttackTargetTileWithHeightAndOwner.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A65E0	no	73.4	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/setDestinationPairsBasedOnPreviousSearch.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A67D0	no	73.1	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/spawnUnitAndAddToTribe.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A6AB0	no	65.9	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findCrossAreaBridgeTileToTarget.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A6DF0	no	85.4	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/canNavigateFunctionReturnsArea.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A7090	no	99.6	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/updateWalkLayerAndAIPathCostLayer.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A75B0	no	49.2	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/pathfindingForAttacksUnk.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A79A0	no	65.3	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/pathPlanningForTribe.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A7F50	no	67.4	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findFreeSpaceNextToEnemyDefensiveStructureInSameAreaWithinDistance.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A83B0	no	74.3	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/populateDestinationsArrayWithWallTileAndFreeTilePairInSameArea.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A8780	no	81.5	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findUnitPreferredOrientationBasedConnectedTile.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A8860	no	61.1	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/findBuildingAccessPoint.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A8AB0	no	80.1	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/pathfindingUpdate_0x4a8ab0.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A9200	no	74.2	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/isOpponentBuildingInRange.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A9510	no	93.6	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/createClimbData.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A97D0	no	47.7	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/traceAndCommitPathPlan.cpp
+P19 PathFinding-b targets/climb/areas (#373 split)	0x004A9B20	no	69.8	sourcehold-OpenSHC/reimpl/PathFindingState	Map/Navigation/PathFindingState/doPathfinding.cpp
+P20 units-update-civilians (#204 split)	0x0053BE00	no	44.3	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateCamel.cpp
+P20 units-update-civilians (#204 split)	0x0053EAA0	no	37.1	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdatePeasant.cpp
+P20 units-update-civilians (#204 split)	0x00540440	no	57.6	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateHealer.cpp
+P20 units-update-civilians (#204 split)	0x00541A30	no	46.8	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateMerchantHorse.cpp
+P20 units-update-civilians (#204 split)	0x00542D10	no	42.7	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateCow.cpp
+P20 units-update-civilians (#204 split)	0x00543DC0	no	53.7	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateLady.cpp
+P20 units-update-civilians (#204 split)	0x005464F0	no	40.5	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateChicken.cpp
+P20 units-update-civilians (#204 split)	0x00546BC0	no	50.4	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateMother.cpp
+P20 units-update-civilians (#204 split)	0x005477C0	no	27.3	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateChild.cpp
+P20 units-update-civilians (#204 split)	0x00549090	no	37.1	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateJuggler.cpp
+P20 units-update-civilians (#204 split)	0x00549650	no	35.7	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateFireEater.cpp
+P20 units-update-civilians (#204 split)	0x0054C710	no	42.9	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateWoodcutter.cpp
+P20 units-update-civilians (#204 split)	0x0054D8F0	no	31.3	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateFletcher.cpp
+P20 units-update-civilians (#204 split)	0x0054F860	no	52.1	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateHunter.cpp
+P20 units-update-civilians (#204 split)	0x00550D70	no	59.8	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateQuarryWorker.cpp
+P20 units-update-civilians (#204 split)	0x00551980	no	49.2	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdatePitchman.cpp
+P20 units-update-civilians (#204 split)	0x005521D0	no	24.5	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateWheatFarmer.cpp
+P20 units-update-civilians (#204 split)	0x00552F80	yes	100.0	sourcehold-OpenSHC/reimpl/UnitsState	Map/Units/UpdateHopsFarmer.cpp
+P20 units-update-civilians (#204 split)	0x00553AE0	no	43.3	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateAppleFarmer.cpp
+P20 units-update-civilians (#204 split)	0x00554500	no	55.0	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateDairyFarmer.cpp
+P20 units-update-civilians (#204 split)	0x00554CC0	no	35.8	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateMiller.cpp
+P20 units-update-civilians (#204 split)	0x00555880	no	57.7	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateBaker.cpp
+P20 units-update-civilians (#204 split)	0x005565D0	no	62.4	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateBrewer.cpp
+P20 units-update-civilians (#204 split)	0x00557230	no	48.4	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdatePoleTurner.cpp
+P20 units-update-civilians (#204 split)	0x00557F70	no	56.1	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateBlacksmith.cpp
+P20 units-update-civilians (#204 split)	0x00558CB0	no	30.9	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateArmorer.cpp
+P20 units-update-civilians (#204 split)	0x005598D0	no	44.9	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateTanner.cpp
+P20 units-update-civilians (#204 split)	0x00566750	no	63.2	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdatePriest.cpp
+P20 units-update-civilians (#204 split)	0x00567640	no	40.9	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateMonk.cpp
+P20 units-update-civilians (#204 split)	0x0056E190	no	50.1	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateJester.cpp
+P21 units-update-military (#204 split)	0x0053C300	no	52.4	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateShield.cpp
+P21 units-update-military (#204 split)	0x00544750	no	38.9	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateSiegeTower.cpp
+P21 units-update-military (#204 split)	0x0054E6C0	no	42.2	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateTunneler.cpp
+P21 units-update-military (#204 split)	0x0055A800	no	40.1	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateCrusaderArcher.cpp
+P21 units-update-military (#204 split)	0x0055C7B0	no	41.0	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateCrossbowman.cpp
+P21 units-update-military (#204 split)	0x0055DA50	no	51.0	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateSpearman.cpp
+P21 units-update-military (#204 split)	0x0055F110	no	41.5	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdatePikeman.cpp
+P21 units-update-military (#204 split)	0x00560700	no	44.0	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateMaceman.cpp
+P21 units-update-military (#204 split)	0x00563910	no	37.4	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateLadderman.cpp
+P21 units-update-military (#204 split)	0x00564250	no	36.8	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateEngineer.cpp
+P21 units-update-military (#204 split)	0x0056C560	no	45.3	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateLord.cpp
+P21 units-update-military (#204 split)	0x00570400	no	52.0	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateArabianArcher.cpp
+P21 units-update-military (#204 split)	0x00571C00	no	49.9	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateSlave.cpp
+P21 units-update-military (#204 split)	0x00572E80	no	31.6	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateSlinger.cpp
+P21 units-update-military (#204 split)	0x005769F0	no	47.0	sourcehold-OpenSHC/reimpl/map-units-updatefunctions	Map/Units/UpdateFireThrower.cpp
+P22 buildings-leftovers	0x00411540	no	84.6	main	Map/Buildings/UpdateOutpostBuilding.cpp
+P22 buildings-leftovers	0x00412730	no	54.9	main	Map/Buildings/UpdateArmory.cpp
+P22 buildings-leftovers	0x004140B0	no	81.2	main	Map/Buildings/UpdateTannersWorkshop.cpp
+P22 buildings-leftovers	0x00414B60	no	78.1	main	Map/Buildings/UpdateBrewery.cpp
+P22 buildings-leftovers	0x00415110	no	60.9	main	Map/Buildings/UpdateGranary.cpp
+P22 buildings-leftovers	0x00415E80	no	99.7	main	Map/Buildings/UpdateOilSmelter.cpp
+P22 buildings-leftovers	0x004167E0	no	97.9	main	Map/Buildings/UpdateDairyFarm.cpp
+P22 buildings-leftovers	0x00416F80	no	90.4	main	Map/Buildings/UpdateMill.cpp
+P22 buildings-leftovers	0x00418C80	no	99.2	main	Map/Buildings/UpdateTower1.cpp
+P22 buildings-leftovers	0x00419420	no	85.8	main	Map/Buildings/UpdateBadBuildingDunkingStool.cpp
+P22 buildings-leftovers	0x0041B2B0	no	98.2	sourcehold-OpenSHC/reimpl/BuildingsState	Map/Buildings/BuildingsState/determineBuildingEntranceFromCustomArea.cpp
+P22 buildings-leftovers	0x0041CA00	no	81.2	main	Map/Buildings/UpdateOxTether.cpp
+P22 buildings-leftovers	0x0041D510	no	98.8	main	Map/Buildings/UpdateQuarry.cpp
+P22 buildings-leftovers	0x0041E650	no	52.9	main	Map/Buildings/UpdateKillingPit.cpp
+P22 buildings-leftovers	0x0041E870	no	97.5	main	Map/Buildings/UpdateTower2.cpp
+P22 buildings-leftovers	0x0041EB00	no	99.4	main	Map/Buildings/UpdateTower3.cpp
+P22 buildings-leftovers	0x0041EDA0	no	82.4	main	Map/Buildings/UpdateTower4.cpp
+P22 buildings-leftovers	0x0041F110	no	99.4	main	Map/Buildings/UpdateTower5.cpp
+P22 buildings-leftovers	0x0041F3B0	no	99.6	main	Map/Buildings/UpdateCatapultBuilding.cpp
+P22 buildings-leftovers	0x0041F7C0	no	67.9	main	Map/Buildings/UpdateTrebutchetBuilding.cpp
+P22 buildings-leftovers	0x0041FC90	no	77.0	main	Map/Buildings/UpdateSiegeTowerBuilding.cpp
+P22 buildings-leftovers	0x00420120	no	77.0	main	Map/Buildings/UpdateBatteringRamBuilding.cpp
+P22 buildings-leftovers	0x004205B0	no	78.8	main	Map/Buildings/UpdateShieldBuilding.cpp
+P22 buildings-leftovers	0x00420D20	no	93.0	sourcehold-OpenSHC/reimpl/BuildingsState	Map/Buildings/BuildingsState/setupBuildingData.cpp
+P22 buildings-leftovers	0x00421D70	no	90.3	sourcehold-OpenSHC/reimpl/BuildingsState	Map/Buildings/BuildingsState/giveBackResourceForDestroyedBuilding.cpp
+P22 buildings-leftovers	0x004238B0	no	98.5	main	Map/Buildings/UpdateGateHouseLarge.cpp
+P22 buildings-leftovers	0x00423CD0	no	98.9	main	Map/Buildings/UpdateGateHouseSmall.cpp
+P23 landscape-wildlife-development (from archive)	0x004F1CE0	no	56.6	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/LandscapeState/createTree.cpp
+P23 landscape-wildlife-development (from archive)	0x004F2140	no	64.1	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/LandscapeState/createRock.cpp
+P23 landscape-wildlife-development (from archive)	0x004F3150	no	23.4	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/LandscapeState/spawnCrowFromNearbyTree.cpp
+P23 landscape-wildlife-development (from archive)	0x004F3960	no	50.2	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/LandscapeState/updateTreeStage.cpp
+P23 landscape-wildlife-development (from archive)	0x0052BA10	no	56.8	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/WildlifeState/updateWildlifeGrid.cpp
+P23 landscape-wildlife-development (from archive)	0x0052BF40	no	15.7	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/WildlifeState/renderDebugDataMapData.cpp
+P23 landscape-wildlife-development (from archive)	0x0052CAB0	no	44.1	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/WildlifeState/findAndSetNewRallyPointForDeerAndLions.cpp
+P23 landscape-wildlife-development (from archive)	0x0052CFE0	no	42.2	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/WildlifeState/buildRallyPointPathForTribe.cpp
+P23 landscape-wildlife-development (from archive)	0x0052DF30	no	26.5	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/WildlifeState/updateWildlife.cpp
+P23 landscape-wildlife-development (from archive)	0x0052E020	no	47.7	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/WildlifeState/updateSection1034Info.cpp
+P23 landscape-wildlife-development (from archive)	0x0052E120	no	3.5	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Map/WildlifeState/updateNofFpoints.cpp
+P24 static-init-teardown	0x0059A170	no	57.1	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Global/Init/Constructor_MenuView_Reduced.cpp
+P24 static-init-teardown	0x0059C7A0	no	50.0	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Global/Init/Constructor_ScrollingHandler.cpp
+P24 static-init-teardown	0x0059C800	no	50.0	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Global/Init/Constructor_UserTextHandler.cpp
+P24 static-init-teardown	0x0059C9A0	no	66.7	gynt-OpenSHC/reimpl/UI-Rendering-development	Global/Init/Constructor_TextureRenderingCore.cpp
+P24 static-init-teardown	0x0059CA20	no	50.0	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Global/Init/Constructor_ViewportRenderState.cpp
+P24 static-init-teardown	0x0059CAC0	no	50.0	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Global/Init/Constructor_TileMapState.cpp
+P24 static-init-teardown	0x0059CAE0	no	50.0	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Global/Init/Constructor_WildlifeState.cpp
+P24 static-init-teardown	0x0059CB40	no	50.0	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Global/Init/Constructor_EntityState.cpp
+P24 static-init-teardown	0x0059CB80	no	50.0	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Global/Init/Constructor_TroopValueState.cpp
+P24 static-init-teardown	0x0059CCE6	no	0.0	main	Global/Init/Constructor_Locks.cpp
+P24 static-init-teardown	0x0059CD08	no	0.0	main	Global/Init/Constructor_Locks2.cpp
+P24 static-init-teardown	0x0059D7CA	no	0.0	main	Meta/Destructor_0059d7ca.cpp
+P24 static-init-teardown	0x0059D7D4	no	0.0	main	Meta/Destructor_0059d7d4.cpp
+P24 static-init-teardown	0x0059D7DE	no	0.0	main	Meta/Destructor_0059d7de.cpp
+P24 static-init-teardown	0x0059D7E8	no	0.0	main	Meta/Destructor_0059d7e8.cpp
+P24 static-init-teardown	0x0059D7F2	no	0.0	main	Meta/Destructor_0059d7f2.cpp
+P25 AI-leftovers	0x004CC990	no	96.2	sourcehold-OpenSHC/reimpl/AICState	AI/AICState/smallestTribeOfUnitType.cpp
+P25 AI-leftovers	0x004CD2A0	no	85.0	sourcehold-OpenSHC/reimpl/AICState	AI/AICState/recruitHarrassingSiegeEngines.cpp
+P25 AI-leftovers	0x004CDCF0	no	99.0	kotijekriv-OpenSHC/reimpl/AICState-development	AI/AICState/aiShouldAttackOrWaitForTeamCoordination.cpp
+P25 AI-leftovers	0x004D1D60	no	66.9	kotijekriv-OpenSHC/reimpl/AICState-development	AI/AICState/sellExcessGoods.cpp
+P25 AI-leftovers	0x004D2000	no	99.7	sourcehold-OpenSHC/reimpl/AICState	AI/AICState/aiCreateSiegeUnits.cpp
+P25 AI-leftovers	0x004D3320	no	97.2	sourcehold-OpenSHC/reimpl/AICState	AI/AICState/updateAIStrengthState.cpp
+P25 AI-leftovers	0x004D3AE0	no	50.0	sourcehold-OpenSHC/reimpl/AICState	AI/AICState/aiRecruitUnits.cpp
+P25 AI-leftovers	0x004ED0B0	no	97.2	sourcehold-OpenSHC/reimpl/AIVState	AI/AIVState/rotateAIV.cpp
+P25 AI-leftovers	0x004ED240	no	98.2	sourcehold-OpenSHC/reimpl/AIVState	AI/AIVState/aiPlaceFlag.cpp
+P25 AI-leftovers	0x004EDD00	no	98.8	sourcehold-OpenSHC/reimpl/AIVState	AI/AIVState/computeLargestSeparateArea.cpp
+P25 AI-leftovers	0x004EEE10	no	99.3	sourcehold-OpenSHC/reimpl/AIVState	AI/AIVState/findAppropriateGridLocationForBuilding.cpp
+P25 AI-leftovers	0x004EF0D0	no	93.0	sourcehold-OpenSHC/reimpl/AIVState	AI/AIVState/applyAIV.cpp
+P25 AI-leftovers	0x004F0060	no	53.7	sourcehold-OpenSHC/reimpl/AIVState	AI/AIVState/executeDefaultCastleAIV.cpp
+P25 AI-leftovers	0x004F15C0	no	99.0	sourcehold-OpenSHC/reimpl/AIVState	AI/AIVState/aiDecideOnNewBuildings.cpp
+P26 GameStateStructures (#243)	0x00455E10	no	92.2	sourcehold-OpenSHC/reimpl/GameStateStructures	Game/GameStateStructures/resetVariousCountsAndStatisticsAndStartGoodsAndResources.cpp
+P26 GameStateStructures (#243)	0x00456FD0	no	64.0	sourcehold-OpenSHC/reimpl/GameStateStructures	Game/GameStateStructures/computeBuildingCategoryEntryPointAndDestroyEarlierBuilding.cpp
+P26 GameStateStructures (#243)	0x00458280	no	54.6	sourcehold-OpenSHC/reimpl/GameStateStructures	Game/GameStateStructures/spawnMotherOrChild.cpp
+P26 GameStateStructures (#243)	0x00458AD0	yes	100.0	sourcehold-OpenSHC/reimpl/GameStateStructures	Game/GameStateStructures/processFoodConsumption.cpp
+P26 GameStateStructures (#243)	0x00458E60	yes	100.0	sourcehold-OpenSHC/reimpl/GameStateStructures	Game/GameStateStructures/updateCrowding.cpp
+P26 GameStateStructures (#243)	0x00459A20	yes	100.0	sourcehold-OpenSHC/reimpl/GameStateStructures	Game/GameStateStructures/spawnPoisonCloudsAroundBuilding.cpp
+P26 GameStateStructures (#243)	0x0045AF30	yes	100.0	sourcehold-OpenSHC/reimpl/GameStateStructures	Game/GameStateStructures/computePopulationStatistics.cpp
+P26 GameStateStructures (#243)	0x0045B4A0	no	84.0	6and8-OpenSHC/reimpl/GameStateStructures	Game/GameStateStructures/processPeasantSpawnAndDespawnCycle.cpp
+P27 synchrony	0x00465F90	no	46.0	gynt-OpenSHC/reimpl/Synchrony-Actions	Synchrony/Actions/SelectionReplenishAmmo.cpp
+P27 synchrony	0x0047D5B0	no	81.8	kotijekriv-OpenSHC/reimpl/batch3-development	Synchrony/EnumConnectionsCallback.cpp
+P27 synchrony	0x0047D6A0	no	75.1	kotijekriv-OpenSHC/reimpl/GameSynchronyState-development	Synchrony/GameSynchronyState/createCompoundAddressBasedOnSelectedProvider.cpp
+P27 synchrony	0x0047E5B0	no	96.4	gynt-OpenSHC/reimpl/GameSynchronyState	Synchrony/GameSynchronyState/computeLatencyAdjustmentFromMatchTimes.cpp
+P27 synchrony	0x0047F860	no	83.7	kotijekriv-OpenSHC/reimpl/GameSynchronyState-development	Synchrony/GameSynchronyState/renderInGameChat.cpp
+P27 synchrony	0x0047FB50	no	80.1	gynt-OpenSHC/reimpl/GameSynchronyState	Synchrony/GameSynchronyState/renderChatMessageList.cpp
+P27 synchrony	0x00480210	no	96.9	gynt-OpenSHC/reimpl/GameSynchronyState	Synchrony/GameSynchronyState/scheduleReceivedCommand.cpp
+P27 synchrony	0x00480980	yes	100.0	sourcehold-OpenSHC/reimpl/UnitsState	Synchrony/Commands/ShareGameSeedAndMultiplayerSettingsAndStartGame.cpp
+P27 synchrony	0x00483850	no	30.6	sourcehold-OpenSHC/reimpl/Synchrony-Commands	Synchrony/Commands/SharePlayerName.cpp
+P27 synchrony	0x00487650	yes	100.0	kotijekriv-OpenSHC/reimpl/batch3-development	Synchrony/GameSynchronyState/setupSkirmishLobby.cpp
+P27 synchrony	0x00487A30	no	75.6	kotijekriv-OpenSHC/reimpl/batch1-development	Synchrony/GameSynchronyState/determineGameTicksToPerform.cpp
+P27 synchrony	0x0048C230	yes	100.0	kotijekriv-OpenSHC/reimpl/batch3-development	Synchrony/GameSynchronyState/initMultiplayerLobbyState.cpp
+P27 synchrony	0x0048C7B0	no	35.9	gynt-OpenSHC/reimpl/GameSynchronyState	Synchrony/GameSynchronyState/reorderTeamsAndPositions.cpp
+P27 synchrony	0x0048CC90	no	58.8	gynt-OpenSHC/reimpl/GameSynchronyState	Synchrony/GameSynchronyState/recomputeHashesAndSendResync.cpp
+P27 synchrony	0x00491040	no	53.2	kotijekriv-OpenSHC/reimpl/GameSynchronyState-development	Synchrony/GameSynchronyState/handleCommandLineArguments.cpp
+P28 rendering-leftovers	0x00408FC0	no	84.1	kotijekriv-OpenSHC/reimpl/rendering-development	Rendering/Bink/BinkControlClass/copyBinkToVideoBuffer.cpp
+P28 rendering-leftovers	0x00454080	no	86.3	kotijekriv-OpenSHC/reimpl/batch1-development	Rendering/BlitMapImageWithVerticalClipAndYOffset.cpp
+P28 rendering-leftovers	0x004B7C90	no	74.5	kotijekriv-OpenSHC/reimpl/UI-Rendering-development	Rendering/Bink/AIMessageQueue/playAiLordMessage.cpp
+P28 rendering-leftovers	0x004E2050	no	33.0	sourcehold-OpenSHC/reimpl/ViewportRenderState	Rendering/ViewportRenderState/setTileSystemMemoryLookupArrays.cpp
+P28 rendering-leftovers	0x004E2630	no	51.2	sourcehold-OpenSHC/reimpl/ViewportRenderState	Rendering/ViewportRenderState/renderAssassinClimbingOverlay.cpp
+P28 rendering-leftovers	0x004E3980	no	45.0	6and8-OpenSHC/reimpl/ViewportRenderState	Rendering/ViewportRenderState/renderGmOverlayBuilding.cpp
+P28 rendering-leftovers	0x004E5ED0	no	85.7	sourcehold-OpenSHC/reimpl/ViewportRenderState	Rendering/ViewportRenderState/computeMouseTileFromScreenPosition.cpp
+P28 rendering-leftovers	0x004E66F0	no	87.2	sourcehold-OpenSHC/reimpl/ViewportRenderState	Rendering/ViewportRenderState/setupViewport.cpp
+P28 rendering-leftovers	0x004E7810	no	36.2	sourcehold-OpenSHC/reimpl/ViewportRenderState	Rendering/ViewportRenderState/renderUnits.cpp
+P28 rendering-leftovers	0x004E8430	no	68.8	sourcehold-OpenSHC/reimpl/ViewportRenderState	Rendering/ViewportRenderState/updateBuildingPreviewPosition.cpp
+P28 rendering-leftovers	0x004E8CF0	no	33.1	sourcehold-OpenSHC/reimpl/ViewportRenderState	Rendering/ViewportRenderState/renderMap.cpp
+P29 text-editor	0x0045EF90	no	51.6	gynt-OpenSHC/reimpl/UI-MenuItems-development	UI/MenuItems/TextEditor/MenuItemRenderFunction_TextEditor_Scrollbar.cpp
+P29 text-editor	0x0045F5B0	no	99.0	main	Text/TextEditorState/parseHlp.cpp
+P29 text-editor	0x0045FDC0	no	70.1	main	Text/TextEditorState/processHelpRichTextTokens.cpp
+P29 text-editor	0x00461570	no	90.2	kotijekriv-OpenSHC/reimpl/UI-MenuItems-3-development-2	UI/MenuItems/TextEditor/MenuItemActionHandler_TextEditor_TextInputRelatedUnk.cpp
+P29 text-editor	0x00462340	no	80.4	kotijekriv-OpenSHC/reimpl/batch2-development	UI/MenuItems/TextEditor/MenuItemActionHandler_TextEditor_Buttons.cpp
+P29 text-editor	0x00472EF0	no	58.7	main	Text/FontSizeClass/renderMultilineTextUnk.cpp
+P30 ui-rendering-directdraw	0x00424BE0	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Rendering	UI/Rendering/DrawOuterMenuBorder.cpp
+P30 ui-rendering-directdraw	0x00433260	yes	100.0	gynt-OpenSHC/reimpl/ui-rendering-functions	UI/Rendering/RenderScribeFrame.cpp
+P30 ui-rendering-directdraw	0x0044FBF0	yes	100.0	sourcehold-OpenSHC/reimpl/SHC_3BB0A8C1_0x0044FBF0	UI/Rendering/TextureRenderCore/renderUnitAnimationUnk.cpp
+P30 ui-rendering-directdraw	0x00455540	no	39.6	sourcehold-OpenSHC/reimpl/TextureRenderCore	UI/Rendering/TextureRenderCore/renderTextChar.cpp
+P30 ui-rendering-directdraw	0x00462FE0	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Rendering	UI/Rendering/AlphaAndButtonSurface/Constructor_AlphaAndButtonSurface.cpp
+P30 ui-rendering-directdraw	0x004630D0	no	93.5	kotijekriv-OpenSHC/reimpl/rendering-development	UI/Rendering/AlphaAndButtonSurface/isMouseOnButtonImageUnk.cpp
+P30 ui-rendering-directdraw	0x00463270	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Rendering	UI/Rendering/AlphaAndButtonSurface/processBuildingClickBonus.cpp
+P30 ui-rendering-directdraw	0x00463A00	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Rendering	UI/Rendering/AlphaAndButtonSurface/selectUnitAndOpenStatusMenu.cpp
+P30 ui-rendering-directdraw	0x00467850	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Rendering	UI/Rendering/TransformToCurrentModeColor.cpp
+P30 ui-rendering-directdraw	0x004679F0	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Rendering	UI/Rendering/WindowAndDirectDraw/Constructor_WindowAndDirectDraw.cpp
+P30 ui-rendering-directdraw	0x00467D80	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Rendering	UI/Rendering/WindowAndDirectDraw/releaseSurfacesAndDirectDraw.cpp
+P30 ui-rendering-directdraw	0x00467EC0	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Rendering	UI/Rendering/WindowAndDirectDraw/restoreDXSurfaces.cpp
+P30 ui-rendering-directdraw	0x00469290	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Rendering	UI/Rendering/PencilRenderCore/renderUpDownButtonUnk.cpp
+P30 ui-rendering-directdraw	0x004692E0	no	95.2	kotijekriv-OpenSHC/reimpl/UI-A-areas-development	UI/Rendering/PencilRenderCore/drawTableCellBackground.cpp
+P30 ui-rendering-directdraw	0x00470040	no	57.2	kotijekriv-OpenSHC/reimpl/batch1-development	UI/Rendering/WindowAndDirectDraw/renderBltAndFlip.cpp
+P30 ui-rendering-directdraw	0x004706A0	yes	100.0	gynt-OpenSHC/reimpl/ui-rendering-functions	UI/Rendering/WindowAndDirectDraw/bltMapGameSurfaceToScreenMenuSurface.cpp
+P30 ui-rendering-directdraw	0x004706E0	no	82.1	kotijekriv-OpenSHC/reimpl/batch1-development	UI/Rendering/WindowAndDirectDraw/bltMapGameSurfaceToScreen.cpp
+P30 ui-rendering-directdraw	0x004707F0	yes	100.0	gynt-OpenSHC/reimpl/ui-rendering-functions	UI/Rendering/WindowAndDirectDraw/bltScreenMenuSurfaceToScreen.cpp
+P30 ui-rendering-directdraw	0x004708F0	no	80.4	main	UI/Rendering/WindowAndDirectDraw/reinitWindow.cpp
+P30 ui-rendering-directdraw	0x00471000	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Rendering	UI/Rendering/PencilRenderCore/drawBlendedBlackBox.cpp
+P30 ui-rendering-directdraw	0x004711B0	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Rendering	UI/Rendering/PencilRenderCore/drawBorderBox.cpp
+P30 ui-rendering-directdraw	0x004729B0	no	79.1	kotijekriv-OpenSHC/reimpl/rendering-development	UI/Rendering/WindowAndDirectDraw/prepareWindowAndDDraw_2Unk.cpp
+P30 ui-rendering-directdraw	0x00479540	no	87.1	kotijekriv-OpenSHC/reimpl/rendering-development	UI/Rendering/WindowAndDirectDraw/takeScreenshot.cpp
+P30 ui-rendering-directdraw	0x004B2AE0	no	32.5	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	Global/WindowMsgProcessingFunc.cpp
+P30 ui-rendering-directdraw	0x004B5100	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Core	UI/MinimapViewState/Constructor_MinimapViewState.cpp
+P30 ui-rendering-directdraw	0x004B5F70	no	61.1	kotijekriv-OpenSHC/reimpl/batch1-development	UI/MinimapViewState/locatePlayerKeepPositionsOnMinimap.cpp
+P30 ui-rendering-directdraw	0x004B66C0	no	97.6	kotijekriv-OpenSHC/reimpl/UI-B-round47-development	UI/MinimapViewState/drawMinimap.cpp
+P30 ui-rendering-directdraw	0x004D5810	no	59.8	kotijekriv-OpenSHC/reimpl/batch1-development	UI/Rendering/RenderGreatestLordScreen.cpp
+P30 ui-rendering-directdraw	0x004D76A0	no	70.6	kotijekriv-OpenSHC/reimpl/batch1-development	UI/Rendering/RenderMissionObjectivesUnk.cpp
+P30 ui-rendering-directdraw	0x004DA180	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Core	UI/Credits/StopCreditsPlaybackAndSounds.cpp
+P30 ui-rendering-directdraw	0x004DAE90	no	61.5	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	UI/Credits/InsertElementIntoArrayAt_ec0348_2.cpp
+P30 ui-rendering-directdraw	0x004E0A50	no	57.0	gynt-OpenSHC/archive/UI-MenuViews-merged-full	Rendering/ProcessCreditsScriptCommands.cpp
+P30 ui-rendering-directdraw	0x004F4070	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Rendering	UI/Rendering/RenderNoViewsFoundWarning.cpp
+P31 ui-menuitems	0x0042C190	no	83.7	kotijekriv-OpenSHC/reimpl/batch2-development	UI/Helpers/ClearSiegeInformationArray2.cpp
+P31 ui-menuitems	0x0042C1E0	no	89.6	kotijekriv-OpenSHC/reimpl/batch2-development	UI/Helpers/SomeSiegeUnitsComputation.cpp
+P31 ui-menuitems	0x0042C620	yes	100.0	sourcehold-OpenSHC/reimpl/UnitsState	UI/Actions/LaunchSinglePlayerGameUnk.cpp
+P31 ui-menuitems	0x004348D0	no	57.2	kotijekriv-OpenSHC/reimpl/UI-MenuItems-3-development	UI/MenuItems/InGameMenu/MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk.cpp
+P31 ui-menuitems	0x0043E5A0	no	75.0	kotijekriv-OpenSHC/reimpl/batch2-development	UI/Helpers/SomeFearFactorComputation.cpp
+P31 ui-menuitems	0x00440E50	no	66.9	kotijekriv-OpenSHC/reimpl/batch1-development	UI/MenuItems/LobbyMenu/MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons.cpp
+P31 ui-menuitems	0x00443A30	no	99.5	kotijekriv-OpenSHC/reimpl/UI-MenuItems-3-development-2	UI/MenuItems/MapEditorLandscaping/MenuItemActionHandler_MapEditorLandscaping_QueueCommandCallback.cpp
+P31 ui-menuitems	0x004451C0	no	0.0	main	UI/MenuItems/InGameMenu/MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand.cpp
+P31 ui-menuitems	0x004476B0	no	69.0	gynt-OpenSHC/reimpl/UI-MenuItems-development	UI/MenuItems/BuildingAndStatusMenu/MenuItemRenderFunction_BuildingAndStatusMenu_BuildingWorkStatus.cpp
+P31 ui-menuitems	0x00465DB0	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Core	UI/Actions/SetStorageMarketFailState.cpp
+P31 ui-menuitems	0x00467040	yes	100.0	sourcehold-OpenSHC/reimpl/UnitsState	UI/MenuItems/BuildingAndStatusMenu/MenuItemActionHandler_BuildingAndStatusMenu_BuySellMenuButtonsAndHands.cpp
+P31 ui-menuitems	0x0047FD50	no	0.0	main	UI/MenuItems/Chat/MenuItemRenderFunction_Chat_MostButtons.cpp
+P31 ui-menuitems	0x00491840	no	96.5	kotijekriv-OpenSHC/reimpl/UI-B-near-100	UI/MenuItems/OptionsMenu/MenuItemRenderFunction_OptionsMenu_Buttons.cpp
+P31 ui-menuitems	0x004940B0	no	78.0	gynt-OpenSHC/reimpl/UI-MenuItems-development	UI/MenuItems/SoundOptions/MenuItemActionHandler_SoundOptions_Buttons.cpp
+P31 ui-menuitems	0x004950B0	no	92.0	kotijekriv-OpenSHC/reimpl/batch2-development	UI/MenuItems/ProgressBarBox/MenuItemActionHandler_ProgressBarBox_LoadAndSaveGameButtonLogic.cpp
+P31 ui-menuitems	0x004AD920	no	92.5	kotijekriv-OpenSHC/reimpl/UI-MenuItems-3-development-2	UI/MenuItems/AlliesSendAndRequestGoods/MenuItemRenderFunction_AlliesSendAndRequestGoods_Main.cpp
+P31 ui-menuitems	0x004AEF70	no	59.1	gynt-OpenSHC/reimpl/UI-MenuItems-development	UI/MenuItems/Roundtable/MenuItemRenderFunction_Roundtable_Main.cpp
+P31 ui-menuitems	0x004B9C00	no	97.4	kotijekriv-OpenSHC/reimpl/UI-MenuItems-3-development	UI/MenuItems/NewEventAction/MenuItemActionHandler_NewEventAction_Main.cpp
+P31 ui-menuitems	0x004BFE20	no	35.4	gynt-OpenSHC/reimpl/UI-MenuItems-development	UI/MenuItems/Unused/MenuItemActionHandler_UnusedCreateMessageEvent_SetTextUnk.cpp
+P31 ui-menuitems	0x004BFFA0	no	87.6	gynt-OpenSHC/reimpl/UI-MenuItems-development	UI/MenuItems/General/MenuItemRenderFunction_General_EventButtonAndData.cpp
+P31 ui-menuitems	0x004C1770	no	46.7	gynt-OpenSHC/reimpl/UI-MenuItems-development	UI/MenuItems/General/MenuItemActionHandler_General_CreateEventCallbackFunction.cpp
+P31 ui-menuitems	0x004D6F60	no	62.2	kotijekriv-OpenSHC/reimpl/UI-Helpers-part2-development	UI/Helpers/ParseCampaignMapHotspotBitmap.cpp
+P31 ui-menuitems	0x004F4290	no	42.0	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	UI/MenuItem/handleMenuElementsCallbacks.cpp
+P32 ui-menuviews-modals	0x00426600	no	97.7	kotijekriv-OpenSHC/reimpl/UI-MenuViews-development	UI/MenuViews/UnusedDemoBuyItScreen/MenuView_UnusedDemoBuyItScreen_DoInitial.cpp
+P32 ui-menuviews-modals	0x004306D0	no	91.4	kotijekriv-OpenSHC/reimpl/UI-MenuViews-development	UI/MenuViews/UnusedCreateSiege/MenuView_UnusedCreateSiege_DoEveryFrame.cpp
+P32 ui-menuviews-modals	0x0043A9F0	no	66.7	gynt-OpenSHC/reimpl/UI-BuildingMenus	UI/BuildingMenus/RenderBuildingMenu_Keep.cpp
+P32 ui-menuviews-modals	0x0043C1E0	no	87.6	kotijekriv-OpenSHC/reimpl/batch1-development	UI/BuildingMenus/RenderBuildingMenu_ChapelAndChurch.cpp
+P32 ui-menuviews-modals	0x0043C840	no	69.1	gynt-OpenSHC/reimpl/UI-BuildingMenus	UI/BuildingMenus/RenderBuildingMenu_Armory.cpp
+P32 ui-menuviews-modals	0x0043D280	no	99.0	gynt-OpenSHC/reimpl/UI-BuildingMenus	UI/BuildingMenus/RenderBuildingMenu_Marketplace_Trade.cpp
+P32 ui-menuviews-modals	0x0043E6C0	no	99.3	kotijekriv-OpenSHC/reimpl/batch1-development	UI/StatusMenus/RenderStatusMenu_Popularity.cpp
+P32 ui-menuviews-modals	0x0043FAC0	no	86.8	kotijekriv-OpenSHC/reimpl/batch1-development	UI/StatusMenus/RenderStatusMenu_Food.cpp
+P32 ui-menuviews-modals	0x00447DC0	no	85.0	gynt-OpenSHC/reimpl/UI-StatusMenus-development	UI/StatusMenus/RenderStatusMenu_Overview.cpp
+P32 ui-menuviews-modals	0x00447FA0	no	49.7	kotijekriv-OpenSHC/reimpl/batch1-development	UI/StatusMenus/RenderStatusMenu_Army.cpp
+P32 ui-menuviews-modals	0x00448E90	no	92.5	kotijekriv-OpenSHC/reimpl/UI-MenuViews-development	UI/MenuViews/SingleplayerMapChoice/MenuView_SingleplayerMapChoice_DoEveryFrame.cpp
+P32 ui-menuviews-modals	0x004494E0	no	72.9	kotijekriv-OpenSHC/reimpl/UI-MenuViews-development	UI/MenuViews/BuildingAndStatusMenu/MenuView_BuildingAndStatusMenu_DoEveryFrame.cpp
+P32 ui-menuviews-modals	0x0044B800	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Core	UI/GreatestLord/GetLowestRankedAlivePlayer.cpp
+P32 ui-menuviews-modals	0x00468A90	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Core	UI/ScrollingHandler/Constructor_ScrollingHandler.cpp
+P32 ui-menuviews-modals	0x004917C0	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Core	UI/MenuTextInputState/meth_0x4917c0.cpp
+P32 ui-menuviews-modals	0x004A9E00	yes	100.0	sourcehold-OpenSHC/reimpl/UI-MenuModals	UI/MenuModal/Constructor_MenuModal.cpp
+P32 ui-menuviews-modals	0x004A9E60	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Core	UI/MenuModalComposition/Constructor_MenuModalComposition.cpp
+P32 ui-menuviews-modals	0x004AA930	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Core	UI/MenuModalComposition/setModalSliderParameters.cpp
+P32 ui-menuviews-modals	0x004AE0F0	no	0.0	main	UI/MenuModals/GreatestLord/MenuModalRenderFunction_GreatestLord.cpp
+P32 ui-menuviews-modals	0x004AF5E0	yes	100.0	sourcehold-OpenSHC/reimpl/UI-DisplayElements-pr	UI/DisplayElement/Constructor_DisplayElement.cpp
+P32 ui-menuviews-modals	0x004AF860	no	80.6	kotijekriv-OpenSHC/reimpl/UI-A-areas-development	UI/DisplayElements/RenderDebugNumbersDisplayElement.cpp
+P32 ui-menuviews-modals	0x004B0390	no	62.0	gynt-OpenSHC/reimpl/UI-DisplayElements-pr-development	UI/DisplayElements/RenderPlayerInfoOnHoverDisplayElement.cpp
+P32 ui-menuviews-modals	0x004B0820	no	0.0	main	UI/DisplayElements/RenderUnknownDisplayElement25.cpp
+P32 ui-menuviews-modals	0x004DB8B0	no	76.0	gynt-OpenSHC/archive/UI-MenuViews-merged-full	UI/MenuViews/HistoricMissionIntro/MenuView_HistoricMissionIntro_DoEveryFrame.cpp
+P32 ui-menuviews-modals	0x004DCC90	no	57.5	gynt-OpenSHC/archive/UI-MenuViews-merged-full	UI/MenuViews/CampaignUnk/MenuView_CampaignUnk_Prepare.cpp
+P32 ui-menuviews-modals	0x004DD100	no	88.2	gynt-OpenSHC/archive/UI-MenuViews-merged-full	UI/MenuViews/ScenarioDescription/MenuView_ScenarioDescription_Prepare.cpp
+P32 ui-menuviews-modals	0x004DD350	no	52.8	gynt-OpenSHC/archive/UI-MenuViews-merged-full	UI/MenuViews/ScenarioDescription/MenuView_ScenarioDescription_DoEveryFrame.cpp
+P32 ui-menuviews-modals	0x004DE300	no	54.4	gynt-OpenSHC/reimpl/UI-MenuViews-development	UI/MenuViews/CrusadeMap/MenuView_CrusadeMap_DoEveryFrame.cpp
+P32 ui-menuviews-modals	0x004DFB90	no	62.9	gynt-OpenSHC/reimpl/UI-MenuViews-development	UI/MenuViews/RankingGames/MenuView_RankingGames_DoEveryFrame.cpp
+P32 ui-menuviews-modals	0x004F4020	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Core	UI/MenuView/Constructor_MenuView.cpp
+P32 ui-menuviews-modals	0x004F4050	yes	100.0	sourcehold-OpenSHC/reimpl/UI-Core	UI/MenuView/Constructor_MenuView_Reduced.cpp
+P33 audio-io-leftovers	0x0044B840	yes	100.0	sourcehold-OpenSHC/reimpl/UnitsState	Audio/SFX/UpdateUnitLossSpeechFeedback.cpp
+P33 audio-io-leftovers	0x0044BCE0	no	86.2	main	Audio/SFX/SFXState/updateAmbientSoundStream.cpp
+P33 audio-io-leftovers	0x00471D30	no	83.0	main	IO/ResourceManager/getCurrentResourceCoreNameUnk.cpp
+P33 audio-io-leftovers	0x00477EE0	no	87.5	main	IO/ResourceManager/discoverMapFiles.cpp
+P33 audio-io-leftovers	0x0047BF20	no	97.5	main	Audio/mss/SoundSystem/playRandomBackgroundMusicUnk.cpp
+P33 audio-io-leftovers	0x0057BE10	yes	100.0	sourcehold-OpenSHC/reimpl/AICState-backup	Global/WinMain.cpp

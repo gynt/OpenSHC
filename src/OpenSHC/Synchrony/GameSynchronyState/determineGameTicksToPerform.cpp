@@ -64,7 +64,10 @@ namespace Synchrony {
         // places here. timeprovider changes it to stretch or compress game time - a recorder
         // replaying at ten times speed sets it to 100 - and UCP3 has to find and rewrite each
         // of the five immediates to do the same thing.
-        int const msPerSecond = mod::millisecondsPerSecond;
+        int const configured = mod::millisecondsPerSecond;
+        // A module that sets this to zero would divide every tick duration to nothing and run
+        // the game at the tick cap; the clock falls back rather than letting it.
+        int const msPerSecond = configured > 0 ? configured : 1000;
         int tickDuration;
         if (DAT_GameCore.gameSpeedMultiplicator < 0) {
             tickDuration = -msPerSecond / gameSpeed * DAT_GameCore.gameSpeedMultiplicator;
