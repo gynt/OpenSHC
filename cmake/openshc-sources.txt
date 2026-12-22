@@ -3542,6 +3542,7 @@ src/OpenSHC/Mod/Bindings/Input.cpp
 src/OpenSHC/Mod/Bindings/Map.cpp
 src/OpenSHC/Mod/Bindings/MapQueries.cpp
 src/OpenSHC/Mod/Bindings/Market.cpp
+src/OpenSHC/Mod/Bindings/Outposts.cpp
 src/OpenSHC/Mod/Bindings/Players.cpp
 src/OpenSHC/Mod/Bindings/Rendering.cpp
 src/OpenSHC/Mod/Bindings/Text.cpp
