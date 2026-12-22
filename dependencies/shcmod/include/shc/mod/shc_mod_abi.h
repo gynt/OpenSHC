@@ -97,6 +97,29 @@ typedef struct shc_point_desc {
 
 typedef struct shc_runtime shc_runtime;   /* opaque; owns the lua_State(s) */
 
+/* One control a module puts on a panel: a button, a toggle, a number box. Flat on purpose - a
+ * table cannot cross this boundary, so the runtime reads the module's table and fills one of
+ * these. The strings are owned by the runtime and stay valid for as long as it lives.
+ *
+ * `kind` is the engine's ItemKind: 0 button, 1 picture button, 2 toggle, 3 number box, 4 slider,
+ * 5 label, 6 troop row, 7 page, 8 portrait. `callback` is a handle the runtime resolves, spent
+ * through shc_runtime_call_callback; 0 is a control with no action of its own. `name` is what a
+ * module finds its control by, and is never its position. */
+typedef struct shc_ui_item {
+    int         kind;
+    const char* name;
+    const char* label;
+    const char* picture;
+    int         x;
+    int         y;
+    int         width;
+    int         height;
+    int         value;
+    int         minimum;
+    int         maximum;
+    int         callback;
+} shc_ui_item;
+
 /* Logging and filesystem are provided by OpenSHC so the script side never touches the CRT
  * the game uses. */
 typedef struct shc_host {
@@ -121,6 +144,15 @@ typedef struct shc_host {
     int   (*write_file)(const char* path, const char* data, int length);
     /* Removes one file. Returns 0, or a negative error. */
     int   (*remove_file)(const char* path);
+
+    /* Adds one control to a panel's item list, for `shc.api["UI.add*"]`. `list` is the engine's
+     * own list, which the framework handed the module when it dispatched the panel's build
+     * point; `before` names the control to insert ahead of, or is null to append. Returns
+     * non-zero when it fitted.
+     *
+     * A host may leave this null, and the framework then answers false to a module adding a
+     * control - which is what a host with no panels is: the harness, or a bare engine. */
+    int   (*ui_add_item)(void* list, const shc_ui_item* item, const char* before);
 } shc_host;
 
 /* Create and destroy. `host` is copied. */
@@ -155,6 +187,21 @@ void shc_runtime_publish(shc_runtime* rt, int point_id, const shc_value* values)
 /* Does any module subscribe to this point? OpenSHC caches the answer in the point object;
  * the runtime calls back through shc_host_point_changed when it changes. */
 int shc_runtime_has_subscribers(shc_runtime* rt, int point_id);
+
+/* ----------------------------------------------------------------- callbacks */
+
+/* A function a module handed the framework to be called back: the action of a button it put on
+ * one of the game's panels, the onChange of a toggle. The runtime keeps it under a handle,
+ * because a Lua function cannot cross this boundary and a handle can.
+ *
+ * `value` is the control's value at the moment it was used - a toggle's new state, a number
+ * box's number - and is zero for a control that has none, such as a button.
+ *
+ * It never throws and never longjmps out: a module whose button raises is logged and disabled
+ * rather than taking the game down in the middle of drawing a panel. Returns non-zero when the
+ * callback ran.
+ */
+int shc_runtime_call_callback(shc_runtime* rt, int callback, int value);
 
 /* The runtime calls this (supplied by OpenSHC via shc_runtime_set_notify) when the
  * subscriber count of a point goes from zero to non-zero or back, so that the hot-path

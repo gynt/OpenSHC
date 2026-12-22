@@ -1,5 +1,7 @@
 #include "../Menu.func.hpp"
 
+#include "OpenSHC/Mod/Panels.hpp"
+
 #include "OpenSHC/UI/MenuItem.func.hpp"
 #include "OpenSHC/UI/Enums/MenuItemType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
@@ -98,6 +100,16 @@ namespace UI {
                     break;
                 }
             }
+        }
+
+        // What the modules put on this panel. Drawn after the game's own items so it sits on top
+        // of them, and offered the click before the game acts on it - a module's button over the
+        // game's panel must not be two buttons at once. With no module adding controls, panelName
+        // answers null and this is a compare and a return.
+        if (funcIndex == MIHS_PREPARE_AND_RENDER) {
+            Mod::drawPanelControls();
+        } else if (funcIndex == MIHS_HANDLE_INPUT_CALLBACKS) {
+            Mod::handlePanelClick(this->mouseXScreenSpace, this->mouseYScreenSpace);
         }
     }
 

@@ -27,6 +27,13 @@ bool startup(const char* modulesRoot);
  * game with no modules, which is what makes it safe to call while shutting down. */
 void shutdown();
 
+/* Calls back a function a module handed the framework - the action of a button it put on one of
+ * the game's panels, the onChange of a toggle. `callback` is the handle the module's item
+ * carries; `value` is the control's value at the moment it was used, and zero for a control that
+ * has none. Answers whether the callback ran: a handle from a module that has since been
+ * unloaded does not, and reports so rather than calling into nothing. */
+int callCallback(int callback, int value);
+
 } /* namespace mod */
 } /* namespace shc */
 

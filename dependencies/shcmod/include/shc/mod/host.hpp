@@ -12,6 +12,10 @@
 #ifndef SHC_MOD_HOST_HPP
 #define SHC_MOD_HOST_HPP
 
+/* For shc_ui_item: a control is the one service that is not a file, and its shape is part of the
+ * ABI rather than of the engine, because the runtime fills it. */
+#include "shc/mod/shc_mod_abi.h"
+
 namespace shc {
 namespace mod {
 namespace host {
@@ -36,6 +40,11 @@ int listModules(char* buffer, int capacity);
 int listDir(const char* path, char* buffer, int capacity);
 int writeFile(const char* path, const char* data, int length);
 int removeFile(const char* path);
+
+/* Adds one control to a panel's item list, for `shc.api["UI.add*"]`. The list is the engine's
+ * own, handed to the module when the panel's build point was dispatched; `before` names the
+ * control to insert ahead of, or is null to append. Answers whether it fitted. */
+int uiAddItem(void* list, const shc_ui_item* item, const char* before);
 
 } /* namespace host */
 } /* namespace mod */

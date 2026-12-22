@@ -42,6 +42,7 @@ typedef shc_dispatch_result (*DispatchAroundFn)(
     shc_runtime*, int, shc_value*, void*, shc_continuation, void*);
 typedef void (*PublishFn)(shc_runtime*, int, const shc_value*);
 typedef int (*HasSubscribersFn)(shc_runtime*, int);
+typedef int (*CallCallbackFn)(shc_runtime*, int, int);
 typedef const char* (*VersionFn)(void);
 
 struct Entries {
@@ -56,6 +57,7 @@ struct Entries {
     DispatchAroundFn dispatchAround;
     PublishFn publish;
     HasSubscribersFn hasSubscribers;
+    CallCallbackFn callCallback;
     VersionFn version;
 };
 
@@ -122,6 +124,7 @@ int loaded()
         = (DispatchAroundFn) GetProcAddress(module, "shc_runtime_dispatch_around");
     g_dll.publish = (PublishFn) GetProcAddress(module, "shc_runtime_publish");
     g_dll.hasSubscribers = (HasSubscribersFn) GetProcAddress(module, "shc_runtime_has_subscribers");
+    g_dll.callCallback = (CallCallbackFn) GetProcAddress(module, "shc_runtime_call_callback");
     g_dll.version = (VersionFn) GetProcAddress(module, "shc_runtime_version");
 
     /* All or nothing. A DLL missing one of these is a version mismatch, and half a runtime is
@@ -273,6 +276,14 @@ int shc_runtime_has_subscribers(shc_runtime* runtime, int point_id)
         return 0;
     }
     return g_dll.hasSubscribers(runtime, point_id);
+}
+
+int shc_runtime_call_callback(shc_runtime* runtime, int callback, int value)
+{
+    if (runtime == 0 || usingFallback(runtime) || g_dll.callCallback == 0) {
+        return 0;
+    }
+    return g_dll.callCallback(runtime, callback, value);
 }
 
 const char* shc_runtime_version(void)

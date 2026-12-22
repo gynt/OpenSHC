@@ -143,6 +143,7 @@ bool startup(const char* modulesRoot) {
     services.list_dir = &host::listDir;
     services.write_file = &host::writeFile;
     services.remove_file = &host::removeFile;
+    services.ui_add_item = &host::uiAddItem;
 
     g_runtime = shc_runtime_create(&services);
     if (g_runtime == 0) return false;
@@ -196,6 +197,13 @@ void shutdown() {
     }
     shc_runtime_destroy(g_runtime);
     g_runtime = 0;
+}
+
+/* A module's button, pressed. The panel code holds a handle rather than a function, because a Lua
+ * function cannot cross the ABI; this is where the handle is spent. See Mod/Panels.cpp. */
+int callCallback(int callback, int value) {
+    if (g_runtime == 0 || callback == 0) return 0;
+    return shc_runtime_call_callback(g_runtime, callback, value);
 }
 
 } /* namespace mod */

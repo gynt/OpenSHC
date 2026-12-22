@@ -3558,6 +3558,7 @@ src/OpenSHC/Mod/Bindings/Units.cpp
 src/OpenSHC/Mod/Clock.cpp
 src/OpenSHC/Mod/Host.cpp
 src/OpenSHC/Mod/ModCommand.cpp
+src/OpenSHC/Mod/Panels.cpp
 src/OpenSHC/Mod/Registry.cpp
 src/OpenSHC/Mod/TextOverrides.cpp
 src/OpenSHC/Mod/RuntimeLink.cpp
