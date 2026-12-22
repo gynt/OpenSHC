@@ -28,6 +28,18 @@ namespace mod {
     //   used by: custom-hotkeys
     extern shc::mod::Event<void (const char* /*action*/, const ::OpenSHC::mod::EventArgs&)> actionTriggered;
 
+    // "Input.clipCursor"
+    //   used by: graphicsApiReplacer
+    extern shc::mod::Tunable<bool> clipCursor;
+
+    // "Input.edgeScroll"
+    //   used by: graphicsApiReplacer
+    extern shc::mod::Tunable<bool> edgeScroll;
+
+    // "Input.edgeScrollMargin"
+    //   used by: graphicsApiReplacer
+    extern shc::mod::Tunable<int> edgeScrollMargin;
+
     // "Input.mouseToMap"
     //   used by: smooth-zoom
     extern shc::mod::StepPoint<::OpenSHC::mod::MapPos (int /*screenX*/, int /*screenY*/)> mouseToMap;

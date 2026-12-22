@@ -3489,6 +3489,7 @@ src/OpenSHC/AI/AIVState.mod.cpp
 src/OpenSHC/AI/Outposts.mod.cpp
 src/OpenSHC/AI/Sieges.mod.cpp
 src/OpenSHC/Audio/Audio.mod.cpp
+src/OpenSHC/Balance.mod.cpp
 src/OpenSHC/Chat.mod.cpp
 src/OpenSHC/Game.mod.cpp
 src/OpenSHC/Game/GameStateStructures.mod.cpp
@@ -3522,6 +3523,7 @@ src/OpenSHC/Globals/DAT_UnitSelectionDefinedData.cpp
 src/OpenSHC/Globals/DAT_UserHelpDefinedData.cpp
 src/OpenSHC/Globals/Globals.cpp
 src/OpenSHC/Input.mod.cpp
+src/OpenSHC/Legacy.mod.cpp
 src/OpenSHC/Map/Buildings/BuildingsState.mod.cpp
 src/OpenSHC/Map/PathFinding/PathFindingState.mod.cpp
 src/OpenSHC/Map/Units/TribesState.mod.cpp
@@ -3532,6 +3534,7 @@ src/OpenSHC/Mod/Registry.cpp
 src/OpenSHC/Mod/RuntimeStub.cpp
 src/OpenSHC/Network.mod.cpp
 src/OpenSHC/Rendering/ViewportRenderState.mod.cpp
+src/OpenSHC/Rendering/Window.mod.cpp
 src/OpenSHC/Script.mod.cpp
 src/OpenSHC/Synchrony/GameSynchronyState.mod.cpp
 src/OpenSHC/UI/Build.mod.cpp

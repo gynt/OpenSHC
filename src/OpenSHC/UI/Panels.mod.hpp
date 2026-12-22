@@ -25,12 +25,20 @@ namespace UI {
 namespace mod {
 
     // "UI.Panels.buildPanel"
-    //   used by: ally-deliveries, automarket, outpost-control, smarter-recruits, ui
+    //   used by: ally-deliveries, automarket, outpost-control, smarter-buildings, smarter-recruits, ui
     extern shc::mod::HookPoint<void (const char* /*panel*/, ::OpenSHC::mod::ItemList&)> buildPanel;
 
     // "UI.Panels.buildUnitPanel"
     //   used by: improved-tunnelers
     extern shc::mod::HookPoint<void (int /*unitType*/, ::OpenSHC::mod::ItemList&)> buildUnitPanel;
+
+    // "UI.Panels.repairCost"
+    //   used by: smarter-buildings
+    extern shc::mod::StepPoint<::OpenSHC::mod::Payload (int /*buildingID*/)> repairCost;
+
+    // "UI.Panels.stableCounts"
+    //   used by: smarter-buildings
+    extern shc::mod::StepPoint<::OpenSHC::mod::Payload (int /*buildingID*/)> stableCounts;
 
 }
 }

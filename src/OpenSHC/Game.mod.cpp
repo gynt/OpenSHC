@@ -30,6 +30,8 @@ namespace mod {
 
     shc::mod::Tunable<bool> runMapEventsInSkirmish("Game.runMapEventsInSkirmish", false);
 
+    shc::mod::StepPoint<int (int /*unitType*/, int /*unitID*/)> speed("Game.speed");
+
     shc::mod::Event<void ()> started("Game.started");
 
     shc::mod::Event<void ()> startedFromMap("Game.startedFromMap");

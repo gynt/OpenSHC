@@ -24,9 +24,33 @@ namespace OpenSHC {
 namespace UI {
 namespace mod {
 
+    // "UI.Minimap.brightness"
+    //   used by: true-minimap-colours
+    extern shc::mod::Tunable<int> brightness;
+
+    // "UI.Minimap.heightBrightness"
+    //   used by: true-minimap-colours
+    extern shc::mod::Tunable<int> heightBrightness;
+
+    // "UI.Minimap.hillShading"
+    //   used by: true-minimap-colours
+    extern shc::mod::Tunable<int> hillShading;
+
     // "UI.Minimap.showWholeMap"
     //   used by: full-minimap
     extern shc::mod::Tunable<bool> showWholeMap;
+
+    // "UI.Minimap.slopeShading"
+    //   used by: true-minimap-colours
+    extern shc::mod::Tunable<bool> slopeShading;
+
+    // "UI.Minimap.speckles"
+    //   used by: true-minimap-colours
+    extern shc::mod::Tunable<int> speckles;
+
+    // "UI.Minimap.trueGroundColours"
+    //   used by: true-minimap-colours
+    extern shc::mod::Tunable<bool> trueGroundColours;
 
     // "UI.Minimap.unitSize"
     //   used by: full-minimap

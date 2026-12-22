@@ -10,65 +10,65 @@ namespace mod {
 
     shc::mod::Tunable<bool> behaviorAicOverrides("AI.behaviorAicOverrides", false);
 
-    shc::mod::Tunable<bool> behaviorDefaultsInitialRoleArabianArcher("AI.behaviorDefaultsInitialRoleArabianArcher", false);
+    shc::mod::Tunable<int> behaviorDefaultsInitialRoleArabianArcher("AI.behaviorDefaultsInitialRoleArabianArcher", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsInitialRoleArabianSwordsman("AI.behaviorDefaultsInitialRoleArabianSwordsman", false);
+    shc::mod::Tunable<int> behaviorDefaultsInitialRoleArabianSwordsman("AI.behaviorDefaultsInitialRoleArabianSwordsman", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsInitialRoleArcher("AI.behaviorDefaultsInitialRoleArcher", false);
+    shc::mod::Tunable<int> behaviorDefaultsInitialRoleArcher("AI.behaviorDefaultsInitialRoleArcher", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsInitialRoleAssassin("AI.behaviorDefaultsInitialRoleAssassin", false);
+    shc::mod::Tunable<int> behaviorDefaultsInitialRoleAssassin("AI.behaviorDefaultsInitialRoleAssassin", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsInitialRoleCrossbowman("AI.behaviorDefaultsInitialRoleCrossbowman", false);
+    shc::mod::Tunable<int> behaviorDefaultsInitialRoleCrossbowman("AI.behaviorDefaultsInitialRoleCrossbowman", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsInitialRoleEngineer("AI.behaviorDefaultsInitialRoleEngineer", false);
+    shc::mod::Tunable<int> behaviorDefaultsInitialRoleEngineer("AI.behaviorDefaultsInitialRoleEngineer", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsInitialRoleFireThrower("AI.behaviorDefaultsInitialRoleFireThrower", false);
+    shc::mod::Tunable<int> behaviorDefaultsInitialRoleFireThrower("AI.behaviorDefaultsInitialRoleFireThrower", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsInitialRoleHorseArcher("AI.behaviorDefaultsInitialRoleHorseArcher", false);
+    shc::mod::Tunable<int> behaviorDefaultsInitialRoleHorseArcher("AI.behaviorDefaultsInitialRoleHorseArcher", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsInitialRoleKnight("AI.behaviorDefaultsInitialRoleKnight", false);
+    shc::mod::Tunable<int> behaviorDefaultsInitialRoleKnight("AI.behaviorDefaultsInitialRoleKnight", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsInitialRoleMaceman("AI.behaviorDefaultsInitialRoleMaceman", false);
+    shc::mod::Tunable<int> behaviorDefaultsInitialRoleMaceman("AI.behaviorDefaultsInitialRoleMaceman", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsInitialRolePikeman("AI.behaviorDefaultsInitialRolePikeman", false);
+    shc::mod::Tunable<int> behaviorDefaultsInitialRolePikeman("AI.behaviorDefaultsInitialRolePikeman", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsInitialRoleSlave("AI.behaviorDefaultsInitialRoleSlave", false);
+    shc::mod::Tunable<int> behaviorDefaultsInitialRoleSlave("AI.behaviorDefaultsInitialRoleSlave", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsInitialRoleSlinger("AI.behaviorDefaultsInitialRoleSlinger", false);
+    shc::mod::Tunable<int> behaviorDefaultsInitialRoleSlinger("AI.behaviorDefaultsInitialRoleSlinger", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsInitialRoleSpearman("AI.behaviorDefaultsInitialRoleSpearman", false);
+    shc::mod::Tunable<int> behaviorDefaultsInitialRoleSpearman("AI.behaviorDefaultsInitialRoleSpearman", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsInitialRoleSwordsman("AI.behaviorDefaultsInitialRoleSwordsman", false);
+    shc::mod::Tunable<int> behaviorDefaultsInitialRoleSwordsman("AI.behaviorDefaultsInitialRoleSwordsman", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsMovementArabianArcher("AI.behaviorDefaultsMovementArabianArcher", false);
+    shc::mod::Tunable<int> behaviorDefaultsMovementArabianArcher("AI.behaviorDefaultsMovementArabianArcher", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsMovementArabianSwordsman("AI.behaviorDefaultsMovementArabianSwordsman", false);
+    shc::mod::Tunable<int> behaviorDefaultsMovementArabianSwordsman("AI.behaviorDefaultsMovementArabianSwordsman", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsMovementArcher("AI.behaviorDefaultsMovementArcher", false);
+    shc::mod::Tunable<int> behaviorDefaultsMovementArcher("AI.behaviorDefaultsMovementArcher", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsMovementAssassin("AI.behaviorDefaultsMovementAssassin", false);
+    shc::mod::Tunable<int> behaviorDefaultsMovementAssassin("AI.behaviorDefaultsMovementAssassin", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsMovementCrossbowman("AI.behaviorDefaultsMovementCrossbowman", false);
+    shc::mod::Tunable<int> behaviorDefaultsMovementCrossbowman("AI.behaviorDefaultsMovementCrossbowman", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsMovementEngineer("AI.behaviorDefaultsMovementEngineer", false);
+    shc::mod::Tunable<int> behaviorDefaultsMovementEngineer("AI.behaviorDefaultsMovementEngineer", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsMovementFireThrower("AI.behaviorDefaultsMovementFireThrower", false);
+    shc::mod::Tunable<int> behaviorDefaultsMovementFireThrower("AI.behaviorDefaultsMovementFireThrower", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsMovementHorseArcher("AI.behaviorDefaultsMovementHorseArcher", false);
+    shc::mod::Tunable<int> behaviorDefaultsMovementHorseArcher("AI.behaviorDefaultsMovementHorseArcher", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsMovementKnight("AI.behaviorDefaultsMovementKnight", false);
+    shc::mod::Tunable<int> behaviorDefaultsMovementKnight("AI.behaviorDefaultsMovementKnight", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsMovementMaceman("AI.behaviorDefaultsMovementMaceman", false);
+    shc::mod::Tunable<int> behaviorDefaultsMovementMaceman("AI.behaviorDefaultsMovementMaceman", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsMovementPikeman("AI.behaviorDefaultsMovementPikeman", false);
+    shc::mod::Tunable<int> behaviorDefaultsMovementPikeman("AI.behaviorDefaultsMovementPikeman", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsMovementSlave("AI.behaviorDefaultsMovementSlave", false);
+    shc::mod::Tunable<int> behaviorDefaultsMovementSlave("AI.behaviorDefaultsMovementSlave", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsMovementSlinger("AI.behaviorDefaultsMovementSlinger", false);
+    shc::mod::Tunable<int> behaviorDefaultsMovementSlinger("AI.behaviorDefaultsMovementSlinger", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsMovementSpearman("AI.behaviorDefaultsMovementSpearman", false);
+    shc::mod::Tunable<int> behaviorDefaultsMovementSpearman("AI.behaviorDefaultsMovementSpearman", 0);
 
-    shc::mod::Tunable<bool> behaviorDefaultsMovementSwordsman("AI.behaviorDefaultsMovementSwordsman", false);
+    shc::mod::Tunable<int> behaviorDefaultsMovementSwordsman("AI.behaviorDefaultsMovementSwordsman", 0);
 
     shc::mod::Tunable<bool> behaviorEnabled("AI.behaviorEnabled", false);
 

@@ -12,6 +12,10 @@ namespace mod {
 
     shc::mod::HookPoint<void (int /*unitType*/, ::OpenSHC::mod::ItemList&)> buildUnitPanel("UI.Panels.buildUnitPanel");
 
+    shc::mod::StepPoint<::OpenSHC::mod::Payload (int /*buildingID*/)> repairCost("UI.Panels.repairCost");
+
+    shc::mod::StepPoint<::OpenSHC::mod::Payload (int /*buildingID*/)> stableCounts("UI.Panels.stableCounts");
+
 }
 }
 }

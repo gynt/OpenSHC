@@ -29,6 +29,12 @@ namespace mod {
 
     shc::mod::StepPoint<bool (int /*good*/)> goodTradeable("Map.Buildings.goodTradeable");
 
+    shc::mod::Tunable<int> horseBreedSlowdown("Map.Buildings.horseBreedSlowdown", 1);
+
+    shc::mod::Tunable<int> horseBreedSlowestTicks("Map.Buildings.horseBreedSlowestTicks", 0);
+
+    shc::mod::Tunable<int> horseBreedTicks("Map.Buildings.horseBreedTicks", 550);
+
     shc::mod::Tunable<int> hunterCarry("Map.Buildings.hunterCarry", 0);
 
     shc::mod::Tunable<int> hunterChance("Map.Buildings.hunterChance", 0);
@@ -43,9 +49,13 @@ namespace mod {
 
     shc::mod::StepPoint<::OpenSHC::mod::Tile (::OpenSHC::mod::Tile /*from*/, ::OpenSHC::mod::Tile /*to*/, ::OpenSHC::mod::Tile /*current*/)> nextWallTile("Map.Buildings.nextWallTile");
 
+    shc::mod::Tunable<int> stableHorses("Map.Buildings.stableHorses", 4);
+
     shc::mod::Event<void (::OpenSHC::mod::Tile, int /*heightBefore*/)> stairsDamaged("Map.Buildings.stairsDamaged");
 
     shc::mod::StepPoint<int (::OpenSHC::mod::Tile)> stairsRebuildHeight("Map.Buildings.stairsRebuildHeight");
+
+    shc::mod::StepPoint<int (int /*buildingID*/)> stallsInUse("Map.Buildings.stallsInUse");
 
     shc::mod::StepPoint<bool (int /*x*/, int /*y*/, const char* /*kind*/)> tileBlockedByUnit("Map.Buildings.tileBlockedByUnit");
 

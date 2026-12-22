@@ -13,6 +13,22 @@ namespace mod {
 
     shc::mod::StepPoint<int (const char* /*item*/, int /*heldMs*/, int /*lastRepeatMs*/)> buttonHeld("UI.Menus.buttonHeld");
 
+    shc::mod::StepPoint<const char* (int /*mission*/, int /*line*/)> missionBriefing("UI.Menus.missionBriefing");
+
+    shc::mod::StepPoint<const char* ()> missionLockedText("UI.Menus.missionLockedText");
+
+    shc::mod::StepPoint<const char* (int /*mission*/)> missionName("UI.Menus.missionName");
+
+    shc::mod::StepPoint<const char* ()> trailBackground("UI.Menus.trailBackground");
+
+    shc::mod::StepPoint<::OpenSHC::mod::Payload ()> trailButton("UI.Menus.trailButton");
+
+    shc::mod::StepPoint<::OpenSHC::mod::Payload (const char* /*name*/)> trailScreenButton("UI.Menus.trailScreenButton");
+
+    shc::mod::StepPoint<const char* ()> trailSummary("UI.Menus.trailSummary");
+
+    shc::mod::StepPoint<const char* ()> trailTitle("UI.Menus.trailTitle");
+
 }
 }
 }

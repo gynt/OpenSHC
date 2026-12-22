@@ -68,6 +68,10 @@ namespace mod {
     //   used by: scenario-events
     extern shc::mod::Tunable<bool> runMapEventsInSkirmish;
 
+    // "Game.speed"
+    //   used by: map-weather
+    extern shc::mod::StepPoint<int (int /*unitType*/, int /*unitID*/)> speed;
+
     // "Game.started"
     //   used by: recorder
     extern shc::mod::Event<void ()> started;

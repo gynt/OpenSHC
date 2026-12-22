@@ -28,9 +28,21 @@ namespace mod {
     //   used by: graphicsApiReplacer
     extern shc::mod::Tunable<const char*> api;
 
+    // "Rendering.debug"
+    //   used by: graphicsApiReplacer
+    extern shc::mod::Tunable<const char*> debug;
+
+    // "Rendering.filterLinear"
+    //   used by: graphicsApiReplacer
+    extern shc::mod::Tunable<bool> filterLinear;
+
     // "Rendering.mapLayer"
     //   used by: map-png, map-render, map-weather
     extern shc::mod::Event<void (::OpenSHC::mod::Surface&)> mapLayer;
+
+    // "Rendering.pixelFormat"
+    //   used by: graphicsApiReplacer
+    extern shc::mod::Tunable<const char*> pixelFormat;
 
     // "Rendering.presentMap"
     //   used by: smooth-zoom
@@ -43,6 +55,14 @@ namespace mod {
     // "Rendering.setupViewport"
     //   used by: smooth-zoom
     extern shc::mod::StepPoint<::OpenSHC::mod::Viewport (int x, int y, int width, int height)> setupViewport;
+
+    // "Rendering.vsync"
+    //   used by: graphicsApiReplacer
+    extern shc::mod::Tunable<bool> vsync;
+
+    // "Rendering.waitWithGLFinish"
+    //   used by: graphicsApiReplacer
+    extern shc::mod::Tunable<bool> waitWithGLFinish;
 
 }
 }

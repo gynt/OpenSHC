@@ -65,6 +65,18 @@ namespace mod {
     //   used by: custom-skirmish-trails
     extern shc::mod::StepPoint<bool (int /*good*/)> goodTradeable;
 
+    // "Map.Buildings.horseBreedSlowdown"
+    //   used by: smarter-buildings
+    extern shc::mod::Tunable<int> horseBreedSlowdown;
+
+    // "Map.Buildings.horseBreedSlowestTicks"
+    //   used by: smarter-buildings
+    extern shc::mod::Tunable<int> horseBreedSlowestTicks;
+
+    // "Map.Buildings.horseBreedTicks"
+    //   used by: smarter-buildings
+    extern shc::mod::Tunable<int> horseBreedTicks;
+
     // "Map.Buildings.hunterCarry"
     //   used by: smarter-buildings
     extern shc::mod::Tunable<int> hunterCarry;
@@ -93,6 +105,10 @@ namespace mod {
     //   used by: smarter-walls
     extern shc::mod::StepPoint<::OpenSHC::mod::Tile (::OpenSHC::mod::Tile /*from*/, ::OpenSHC::mod::Tile /*to*/, ::OpenSHC::mod::Tile /*current*/)> nextWallTile;
 
+    // "Map.Buildings.stableHorses"
+    //   used by: smarter-buildings
+    extern shc::mod::Tunable<int> stableHorses;
+
     // "Map.Buildings.stairsDamaged"
     //   used by: smarter-walls
     extern shc::mod::Event<void (::OpenSHC::mod::Tile, int /*heightBefore*/)> stairsDamaged;
@@ -100,6 +116,10 @@ namespace mod {
     // "Map.Buildings.stairsRebuildHeight"
     //   used by: smarter-walls
     extern shc::mod::StepPoint<int (::OpenSHC::mod::Tile)> stairsRebuildHeight;
+
+    // "Map.Buildings.stallsInUse"
+    //   used by: smarter-buildings
+    extern shc::mod::StepPoint<int (int /*buildingID*/)> stallsInUse;
 
     // "Map.Buildings.tileBlockedByUnit"
     //   used by: build-over-workers

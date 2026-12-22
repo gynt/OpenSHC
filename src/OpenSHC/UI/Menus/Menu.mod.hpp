@@ -33,6 +33,38 @@ namespace mod {
     //   used by: autoclicker
     extern shc::mod::StepPoint<int (const char* /*item*/, int /*heldMs*/, int /*lastRepeatMs*/)> buttonHeld;
 
+    // "UI.Menus.missionBriefing"
+    //   used by: custom-skirmish-trails
+    extern shc::mod::StepPoint<const char* (int /*mission*/, int /*line*/)> missionBriefing;
+
+    // "UI.Menus.missionLockedText"
+    //   used by: custom-skirmish-trails
+    extern shc::mod::StepPoint<const char* ()> missionLockedText;
+
+    // "UI.Menus.missionName"
+    //   used by: custom-skirmish-trails
+    extern shc::mod::StepPoint<const char* (int /*mission*/)> missionName;
+
+    // "UI.Menus.trailBackground"
+    //   used by: custom-skirmish-trails
+    extern shc::mod::StepPoint<const char* ()> trailBackground;
+
+    // "UI.Menus.trailButton"
+    //   used by: custom-skirmish-trails
+    extern shc::mod::StepPoint<::OpenSHC::mod::Payload ()> trailButton;
+
+    // "UI.Menus.trailScreenButton"
+    //   used by: custom-skirmish-trails
+    extern shc::mod::StepPoint<::OpenSHC::mod::Payload (const char* /*name*/)> trailScreenButton;
+
+    // "UI.Menus.trailSummary"
+    //   used by: custom-skirmish-trails
+    extern shc::mod::StepPoint<const char* ()> trailSummary;
+
+    // "UI.Menus.trailTitle"
+    //   used by: custom-skirmish-trails
+    extern shc::mod::StepPoint<const char* ()> trailTitle;
+
 }
 }
 }

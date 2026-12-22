@@ -30,123 +30,123 @@ namespace mod {
 
     // "AI.behaviorDefaultsInitialRoleArabianArcher"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsInitialRoleArabianArcher;
+    extern shc::mod::Tunable<int> behaviorDefaultsInitialRoleArabianArcher;
 
     // "AI.behaviorDefaultsInitialRoleArabianSwordsman"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsInitialRoleArabianSwordsman;
+    extern shc::mod::Tunable<int> behaviorDefaultsInitialRoleArabianSwordsman;
 
     // "AI.behaviorDefaultsInitialRoleArcher"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsInitialRoleArcher;
+    extern shc::mod::Tunable<int> behaviorDefaultsInitialRoleArcher;
 
     // "AI.behaviorDefaultsInitialRoleAssassin"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsInitialRoleAssassin;
+    extern shc::mod::Tunable<int> behaviorDefaultsInitialRoleAssassin;
 
     // "AI.behaviorDefaultsInitialRoleCrossbowman"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsInitialRoleCrossbowman;
+    extern shc::mod::Tunable<int> behaviorDefaultsInitialRoleCrossbowman;
 
     // "AI.behaviorDefaultsInitialRoleEngineer"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsInitialRoleEngineer;
+    extern shc::mod::Tunable<int> behaviorDefaultsInitialRoleEngineer;
 
     // "AI.behaviorDefaultsInitialRoleFireThrower"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsInitialRoleFireThrower;
+    extern shc::mod::Tunable<int> behaviorDefaultsInitialRoleFireThrower;
 
     // "AI.behaviorDefaultsInitialRoleHorseArcher"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsInitialRoleHorseArcher;
+    extern shc::mod::Tunable<int> behaviorDefaultsInitialRoleHorseArcher;
 
     // "AI.behaviorDefaultsInitialRoleKnight"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsInitialRoleKnight;
+    extern shc::mod::Tunable<int> behaviorDefaultsInitialRoleKnight;
 
     // "AI.behaviorDefaultsInitialRoleMaceman"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsInitialRoleMaceman;
+    extern shc::mod::Tunable<int> behaviorDefaultsInitialRoleMaceman;
 
     // "AI.behaviorDefaultsInitialRolePikeman"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsInitialRolePikeman;
+    extern shc::mod::Tunable<int> behaviorDefaultsInitialRolePikeman;
 
     // "AI.behaviorDefaultsInitialRoleSlave"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsInitialRoleSlave;
+    extern shc::mod::Tunable<int> behaviorDefaultsInitialRoleSlave;
 
     // "AI.behaviorDefaultsInitialRoleSlinger"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsInitialRoleSlinger;
+    extern shc::mod::Tunable<int> behaviorDefaultsInitialRoleSlinger;
 
     // "AI.behaviorDefaultsInitialRoleSpearman"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsInitialRoleSpearman;
+    extern shc::mod::Tunable<int> behaviorDefaultsInitialRoleSpearman;
 
     // "AI.behaviorDefaultsInitialRoleSwordsman"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsInitialRoleSwordsman;
+    extern shc::mod::Tunable<int> behaviorDefaultsInitialRoleSwordsman;
 
     // "AI.behaviorDefaultsMovementArabianArcher"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsMovementArabianArcher;
+    extern shc::mod::Tunable<int> behaviorDefaultsMovementArabianArcher;
 
     // "AI.behaviorDefaultsMovementArabianSwordsman"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsMovementArabianSwordsman;
+    extern shc::mod::Tunable<int> behaviorDefaultsMovementArabianSwordsman;
 
     // "AI.behaviorDefaultsMovementArcher"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsMovementArcher;
+    extern shc::mod::Tunable<int> behaviorDefaultsMovementArcher;
 
     // "AI.behaviorDefaultsMovementAssassin"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsMovementAssassin;
+    extern shc::mod::Tunable<int> behaviorDefaultsMovementAssassin;
 
     // "AI.behaviorDefaultsMovementCrossbowman"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsMovementCrossbowman;
+    extern shc::mod::Tunable<int> behaviorDefaultsMovementCrossbowman;
 
     // "AI.behaviorDefaultsMovementEngineer"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsMovementEngineer;
+    extern shc::mod::Tunable<int> behaviorDefaultsMovementEngineer;
 
     // "AI.behaviorDefaultsMovementFireThrower"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsMovementFireThrower;
+    extern shc::mod::Tunable<int> behaviorDefaultsMovementFireThrower;
 
     // "AI.behaviorDefaultsMovementHorseArcher"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsMovementHorseArcher;
+    extern shc::mod::Tunable<int> behaviorDefaultsMovementHorseArcher;
 
     // "AI.behaviorDefaultsMovementKnight"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsMovementKnight;
+    extern shc::mod::Tunable<int> behaviorDefaultsMovementKnight;
 
     // "AI.behaviorDefaultsMovementMaceman"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsMovementMaceman;
+    extern shc::mod::Tunable<int> behaviorDefaultsMovementMaceman;
 
     // "AI.behaviorDefaultsMovementPikeman"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsMovementPikeman;
+    extern shc::mod::Tunable<int> behaviorDefaultsMovementPikeman;
 
     // "AI.behaviorDefaultsMovementSlave"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsMovementSlave;
+    extern shc::mod::Tunable<int> behaviorDefaultsMovementSlave;
 
     // "AI.behaviorDefaultsMovementSlinger"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsMovementSlinger;
+    extern shc::mod::Tunable<int> behaviorDefaultsMovementSlinger;
 
     // "AI.behaviorDefaultsMovementSpearman"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsMovementSpearman;
+    extern shc::mod::Tunable<int> behaviorDefaultsMovementSpearman;
 
     // "AI.behaviorDefaultsMovementSwordsman"
     //   used by: aiv-troops-behaviour
-    extern shc::mod::Tunable<bool> behaviorDefaultsMovementSwordsman;
+    extern shc::mod::Tunable<int> behaviorDefaultsMovementSwordsman;
 
     // "AI.behaviorEnabled"
     //   used by: aiv-troops-behaviour
