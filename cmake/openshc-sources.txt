@@ -3536,14 +3536,17 @@ src/OpenSHC/Mod/Bindings/Characters.cpp
 src/OpenSHC/Mod/Bindings/BuildingLists.cpp
 src/OpenSHC/Mod/Bindings/Buildings.cpp
 src/OpenSHC/Mod/Bindings/Game.cpp
+src/OpenSHC/Mod/Bindings/GameQueries.cpp
 src/OpenSHC/Mod/Bindings/Goods.cpp
 src/OpenSHC/Mod/Bindings/Input.cpp
 src/OpenSHC/Mod/Bindings/Map.cpp
+src/OpenSHC/Mod/Bindings/MapQueries.cpp
 src/OpenSHC/Mod/Bindings/Market.cpp
 src/OpenSHC/Mod/Bindings/Players.cpp
 src/OpenSHC/Mod/Bindings/Rendering.cpp
 src/OpenSHC/Mod/Bindings/Text.cpp
 src/OpenSHC/Mod/Bindings/Tiles.cpp
+src/OpenSHC/Mod/Bindings/UnitCommands.cpp
 src/OpenSHC/Mod/Bindings/Units.cpp
 src/OpenSHC/Mod/Clock.cpp
 src/OpenSHC/Mod/Host.cpp
