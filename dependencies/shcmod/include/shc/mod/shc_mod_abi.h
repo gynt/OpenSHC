@@ -18,6 +18,16 @@ extern "C" {
 
 /* ------------------------------------------------------------------ values */
 
+/* How bad a log line is. These belong in the ABI rather than in the runtime's own header
+ * because it is the *host* that is handed the level and has to act on it: OpenSHC maps them onto
+ * its log, and a host that cannot name them has to guess at integers. */
+typedef enum shc_log_level {
+    SHC_LOG_DEBUG   = 0,
+    SHC_LOG_INFO    = 1,
+    SHC_LOG_WARNING = 2,
+    SHC_LOG_ERROR   = 3
+} shc_log_level;
+
 /* The type of one hook argument, return value or tunable. Keep in sync with
  * shc::mod::TypeOf<T> in hook.hpp and with the writer in shc.d.luau. */
 typedef enum shc_type {
@@ -31,8 +41,22 @@ typedef enum shc_type {
     SHC_TYPE_DOUBLE  = 7,
     SHC_TYPE_CSTRING = 8,   /* const char*, NUL terminated, owned by the caller */
     SHC_TYPE_OPAQUE  = 9,   /* a game pointer; script sees a userdata it cannot deref */
-    SHC_TYPE_ENUM    = 10   /* int whose descriptor names an enum in shc.enums */
+    SHC_TYPE_ENUM    = 10,  /* int whose descriptor names an enum in shc.enums */
+    SHC_TYPE_LIST    = 11   /* shc_list, an answer only: see below */
 } shc_type;
+
+/* A list, which is the one shape the scalar slots above cannot carry and which the engine
+ * genuinely has to answer with: "which content files match this pattern" (strings), "which
+ * siege engines are walking" (unit ids). A module iterates the answer, so answering with a
+ * number or a flag is not a lesser answer, it is a crash in the module.
+ *
+ * It is an answer only - a binding's return, never an argument. The items and the array belong
+ * to the engine and need only outlive the call: the runtime copies what it hands to script. */
+typedef struct shc_list {
+    int           count;
+    unsigned char item_type; /* SHC_TYPE_CSTRING or SHC_TYPE_INT; nothing else is a list */
+    const void*   items;     /* `const char* const*` or `const int*`, by item_type */
+} shc_list;
 
 /* One value in a call frame. Values are passed by pointer so that a handler can write
  * back to an in/out argument without a second frame. */
@@ -83,6 +107,20 @@ typedef struct shc_host {
     int   (*file_size)(const char* path);
     /* Enumerates module directories under the configured modules root. */
     int   (*list_modules)(char* buffer, int capacity);
+
+    /* The three below serve `shc.api["Content.*"]` and `shc.api["Storage.*"]`: reading the
+     * files the modules ship, and writing the ones a module keeps for itself. A host may leave
+     * any of them null, and the framework then answers as a host with no such files - an empty
+     * listing, a refused write - rather than failing, which is what a bare engine is. */
+
+    /* Names the entries of one directory, one per line, without "." and "..". Returns the byte
+     * count, or a negative error when the directory does not exist. */
+    int   (*list_dir)(const char* path, char* buffer, int capacity);
+    /* Writes `length` bytes, creating the file and the directories above it. Returns the count
+     * written, or a negative error. */
+    int   (*write_file)(const char* path, const char* data, int length);
+    /* Removes one file. Returns 0, or a negative error. */
+    int   (*remove_file)(const char* path);
 } shc_host;
 
 /* Create and destroy. `host` is copied. */

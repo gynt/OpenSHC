@@ -112,6 +112,85 @@ namespace mod {
             return written;
         }
 
+        // The three below serve Content.* and Storage.*: the files the modules ship, and the
+        // ones a module keeps for itself. Paths arrive relative to the install, as the runtime
+        // builds them, and go to the C runtime unchanged - the game's working directory is the
+        // install directory.
+
+        int listDir(const char* path, char* buffer, int capacity)
+        {
+            if (path == 0 || buffer == 0 || capacity <= 0) {
+                return -1;
+            }
+            char pattern[MAX_PATH];
+            _snprintf(pattern, sizeof(pattern), "%s\\*", path);
+            pattern[sizeof(pattern) - 1] = '\0';
+
+            WIN32_FIND_DATAA found;
+            HANDLE search = FindFirstFileA(pattern, &found);
+            if (search == INVALID_HANDLE_VALUE) {
+                // A module that ships no such folder is the common case; -1 says the folder is
+                // not there, which is what the caller needs to tell it from an empty one.
+                return -1;
+            }
+
+            int written = 0;
+            do {
+                if (found.cFileName[0] == '.') {
+                    continue;
+                }
+                int length = (int)strlen(found.cFileName);
+                if (written + length + 2 > capacity) {
+                    log(2, "shc.mod", "a directory listing did not fit; some files are missing");
+                    break;
+                }
+                memcpy(buffer + written, found.cFileName, (size_t)length);
+                written += length;
+                buffer[written] = '\n';
+                ++written;
+            } while (FindNextFileA(search, &found) != 0);
+            FindClose(search);
+
+            buffer[written] = '\0';
+            return written;
+        }
+
+        int writeFile(const char* path, const char* data, int length)
+        {
+            if (path == 0 || data == 0 || length < 0) {
+                return -1;
+            }
+            // A module's first write is into a folder that does not exist yet, so the folders
+            // above the file are created on the way.
+            char directories[MAX_PATH];
+            _snprintf(directories, sizeof(directories), "%s", path);
+            directories[sizeof(directories) - 1] = '\0';
+            for (char* p = directories; *p != '\0'; ++p) {
+                if (*p == '/' || *p == '\\') {
+                    char separator = *p;
+                    *p = '\0';
+                    CreateDirectoryA(directories, 0);
+                    *p = separator;
+                }
+            }
+
+            FILE* file = fopen(path, "wb");
+            if (file == 0) {
+                return -1;
+            }
+            size_t written = fwrite(data, 1, (size_t)length, file);
+            fclose(file);
+            return (int)written;
+        }
+
+        int removeFile(const char* path)
+        {
+            if (path == 0) {
+                return -1;
+            }
+            return remove(path) == 0 ? 0 : -1;
+        }
+
     }
 }
 }

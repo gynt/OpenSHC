@@ -44,6 +44,11 @@ template <> struct TypeOf<unsigned long>  { static const shc_type value = SHC_TY
 template <> struct TypeOf<float>          { static const shc_type value = SHC_TYPE_FLOAT; };
 template <> struct TypeOf<double>         { static const shc_type value = SHC_TYPE_DOUBLE; };
 template <> struct TypeOf<const char*>    { static const shc_type value = SHC_TYPE_CSTRING; };
+/* A list is an answer only, and only from a binding: the runtime copies it into a Lua array as
+ * soon as the call returns, so an engine function may answer out of a buffer that lives only
+ * until its next call. There is no TypeOf for a list parameter, so a binding that tried to take
+ * one would not compile - which is the intent. */
+template <> struct TypeOf<shc_list>       { static const shc_type value = SHC_TYPE_LIST; };
 
 /* A reference argument is in/out: the same type code, flagged in the frame. */
 template <typename T> struct TypeOf<T&> { static const shc_type value = TypeOf<T>::value; };

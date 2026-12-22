@@ -29,6 +29,14 @@ int fileSize(const char* path);
  * loader's business (framework/luau/bootstrap.luau); this reports what is on disk. */
 int listModules(char* buffer, int capacity);
 
+/* The files the modules ship and the files a module keeps, which is what Content.* and
+ * Storage.* are built on. listDir names one directory's entries, newline separated, and
+ * answers -1 when the directory is not there - a module that ships no such folder is the
+ * common case and the caller needs to tell that from an empty folder. */
+int listDir(const char* path, char* buffer, int capacity);
+int writeFile(const char* path, const char* data, int length);
+int removeFile(const char* path);
+
 } /* namespace host */
 } /* namespace mod */
 } /* namespace shc */

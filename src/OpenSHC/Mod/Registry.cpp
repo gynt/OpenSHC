@@ -140,6 +140,9 @@ bool startup(const char* modulesRoot) {
     services.read_file = &host::readFile;
     services.file_size = &host::fileSize;
     services.list_modules = &host::listModules;
+    services.list_dir = &host::listDir;
+    services.write_file = &host::writeFile;
+    services.remove_file = &host::removeFile;
 
     g_runtime = shc_runtime_create(&services);
     if (g_runtime == 0) return false;
