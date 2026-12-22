@@ -1,5 +1,7 @@
 #include "../WindowAndDirectDraw.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -43,7 +45,7 @@ namespace UI {
                 this->windowMoveEventBlitCountdown--;
                 return;
             }
-            DWORD const now = timeGetTime();
+            DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
             // The time since the last blit is taken before the mode test, and mode 1 overrides it instead of
             // skipping the test (written as `else if (now - last < 5)` the subtraction sinks into the else arm, which
             // the original does not do).

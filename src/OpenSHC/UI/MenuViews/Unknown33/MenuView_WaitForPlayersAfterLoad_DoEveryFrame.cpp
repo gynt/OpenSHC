@@ -1,5 +1,7 @@
 #include "../Unknown33.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Synchrony.func.hpp"
@@ -40,7 +42,7 @@ namespace UI {
                 }
             }
             OpenSHC::UI::MenuItems::LobbyMenu::SetAIPlayerNickNames();
-            DAT_GameSynchronyState.timeSkirmishGameStart = timeGetTime();
+            DAT_GameSynchronyState.timeSkirmishGameStart = OpenSHC::Util::Timing::currentTimeMs();
             DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_HUNTERSHUT;
             DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
             DAT_GameSynchronyState.DAT_TwoIfNotHost = 0;

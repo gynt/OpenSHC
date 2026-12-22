@@ -1,5 +1,7 @@
 #include "../MenuHandlerState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 namespace OpenSHC {
 namespace UI {
 
@@ -7,7 +9,7 @@ namespace UI {
     void MenuHandlerState::computeBuildMenuTransitionShift()
     {
         // the time is read before the test for 100, as the original does
-        int const now = timeGetTime();
+        int const now = OpenSHC::Util::Timing::currentTimeMs();
         if (this->buildMenuTransitionProgress_0x38 == 100) {
             this->isBuildMenuTransitioning_0x18 = FALSE;
             return;

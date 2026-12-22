@@ -1,5 +1,7 @@
 #include "../Tutorial.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/IO.func.hpp"
 #include "OpenSHC/OS.func.hpp"
@@ -53,7 +55,7 @@ namespace UI {
             && DAT_MenuModalComposition1.activeModalDialogID != UI::Enums::MMT_TUTORIAL_BOX_WITH_LEAVE) {
             return;
         }
-        DWORD const now = timeGetTime();
+        DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
         if (DAT_MenuModalComposition1.activeModalDialogID == UI::Enums::MMT_NONE) {
             if (DAT_TutorialCurrentStep == 31) {
                 DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_TUTORIAL_BOX_WITH_LEAVE, FALSE);
@@ -67,10 +69,10 @@ namespace UI {
         if (actionKey != INT_00df5654) {
             INT_00df5654 = actionKey;
             INT_00df5650 = 0;
-            DWORD_00df564c = timeGetTime();
+            DWORD_00df564c = OpenSHC::Util::Timing::currentTimeMs();
         }
         char speechPath[32];
-        if (!INT_00df5650 && DAT_00df5558 > 0 && DAT_00df5558 < DAT_00df555c && timeGetTime() - DWORD_00df564c > 1000) {
+        if (!INT_00df5650 && DAT_00df5558 > 0 && DAT_00df5558 < DAT_00df555c && OpenSHC::Util::Timing::currentTimeMs() - DWORD_00df564c > 1000) {
             INT_00df5650 = 1;
             // "%s%s", "fx\\speech\\"
             OS::_sprintf(speechPath, s__s_s_005aa800, s_fx_speech__005a64cc,

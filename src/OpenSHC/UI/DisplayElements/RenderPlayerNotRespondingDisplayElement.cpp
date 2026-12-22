@@ -1,5 +1,7 @@
 #include "../DisplayElements.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
@@ -32,7 +34,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004B2530
         void RenderPlayerNotRespondingDisplayElement(int posX, int posY, DWORD elementState)
         {
-            DWORD const currentTime = timeGetTime();
+            DWORD const currentTime = OpenSHC::Util::Timing::currentTimeMs();
             if (DAT_GameCore.mapU4Int0 != 0) {
                 posY += 65;
             }
@@ -105,7 +107,7 @@ namespace UI {
                         if (!DAT_MouseState.leftClickStart) {
                             return;
                         }
-                        DAT_GameSynchronyState.lagNotificationTime = timeGetTime();
+                        DAT_GameSynchronyState.lagNotificationTime = OpenSHC::Util::Timing::currentTimeMs();
                         // "Ejected"
                         DAT_GameSynchronyState.lagNotificationCode = 66;
                         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SHARE_LAG_NOTIFICATION);

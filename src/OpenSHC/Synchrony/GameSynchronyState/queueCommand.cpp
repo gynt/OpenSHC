@@ -1,5 +1,8 @@
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Mod/Command.hpp"
+#include "OpenSHC/Synchrony/GameSynchronyState.mod.hpp"
+
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
 #include "OpenSHC/Synchrony/GameCommandState.hpp"
@@ -43,6 +46,23 @@ namespace Synchrony {
             .commandFunctions[this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].commandType]();
         this->DAT_CommandParameterOffset = 0;
         dword _time = this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].time;
+
+        // recorder logs the command stream here, and protocol watches it. This is after the
+        // command's own function has filled its parameters and before it is transmitted, so a
+        // subscriber sees exactly what every machine will execute - which is the property a
+        // replay needs and the reason this is an event: a subscriber cannot alter the stream
+        // and so cannot desynchronise the game.
+        if (mod::commandQueued.active()) {
+            ::OpenSHC::mod::Command queued;
+            queued.kind = (int) commandType;
+            queued.playerID = this->currentPlayerSlotID;
+            queued.tick = (int) _time;
+            queued.data = (const unsigned char*)
+                &this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].parameters;
+            queued.size = this->DAT_CommandSize;
+            mod::commandQueued.publish((int) _time, queued);
+        }
+
         if (0 < (int)_time) {
             this->transmitCommand(commandType, _time,
                 (char*)&this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].parameters, this->DAT_CommandSize,

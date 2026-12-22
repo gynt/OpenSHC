@@ -1,5 +1,7 @@
 #include "../InGameMenu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameMode2.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -21,7 +23,7 @@ namespace UI {
             int const slot = DAT_GameSynchronyState.currentPlayerSlotID;
             // while a tax setting is animated: one step every 60 milliseconds
             if (DAT_GameCore.scribeAnimationSequence != 0) {
-                DWORD const now = timeGetTime();
+                DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
                 if ((int)(now - DAT_GameCore.scribeAnimationStepTime) < 60) {
                     return;
                 }

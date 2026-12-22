@@ -1,5 +1,7 @@
 #include "../Units.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
@@ -419,10 +421,10 @@ namespace Map {
                       .motherRockBaby[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame == 2
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumberHasJustIncremented) {
-                if ((SEC_RNG.currentNumber2 & 1) != 0 && timeGetTime() - DWORD_00ee104c > 8000) {
+                if ((SEC_RNG.currentNumber2 & 1) != 0 && OpenSHC::Util::Timing::currentTimeMs() - DWORD_00ee104c > 8000) {
                     DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_BABY);
-                    DWORD_00ee104c = timeGetTime();
+                    DWORD_00ee104c = OpenSHC::Util::Timing::currentTimeMs();
                 }
                 SEC_RNG.nextRandomNumber2();
             }
@@ -467,10 +469,10 @@ namespace Map {
             if (DAT_UnitHasBecomeIdle == 0) {
                 return;
             }
-            if (timeGetTime() - DWORD_00ee1048 > 5000) {
+            if (OpenSHC::Util::Timing::currentTimeMs() - DWORD_00ee1048 > 5000) {
                 DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_GIRL_SCREAM);
-                DWORD_00ee1048 = timeGetTime();
+                DWORD_00ee1048 = OpenSHC::Util::Timing::currentTimeMs();
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded

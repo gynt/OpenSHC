@@ -1,5 +1,7 @@
 #include "../Units.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
@@ -978,7 +980,7 @@ namespace Map {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_LORD_SWING);
                     // warn the player that his lord is fighting
                     if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner == DAT_GameSynchronyState.currentPlayerSlotID
-                        && timeGetTime() - DWORD_00ee105c > 120000
+                        && OpenSHC::Util::Timing::currentTimeMs() - DWORD_00ee105c > 120000
                         && DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackedUnitID != 0
                         && DAT_UnitsState.units[DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackedUnitID].isStalked
                             == 0
@@ -986,7 +988,7 @@ namespace Map {
                                 .state.generic
                             == OpenSHC::Map::Units::States::US_MELEE_ATTACK) {
                         DAT_SFXState.playWAVSFX("General_Warning12.wav");
-                        DWORD_00ee105c = timeGetTime();
+                        DWORD_00ee105c = OpenSHC::Util::Timing::currentTimeMs();
                     }
                 }
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackedUnitID != 0

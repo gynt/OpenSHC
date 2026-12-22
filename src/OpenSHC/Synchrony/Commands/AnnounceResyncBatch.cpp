@@ -1,5 +1,7 @@
 #include "../Commands.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
@@ -32,7 +34,7 @@ namespace Synchrony {
                     DAT_GameSynchronyState.syncRelatedStatusArray[player] = 0;
                 }
             }
-            DAT_GameSynchronyState.announcementReceiveTime = timeGetTime();
+            DAT_GameSynchronyState.announcementReceiveTime = OpenSHC::Util::Timing::currentTimeMs();
             DAT_GameSynchronyState.announcementReceivedBool = FALSE;
             DAT_GameSynchronyState.syncRelatedStatusArray[DAT_GameSynchronyState.currentPlayerSlotID] = 1;
             return;

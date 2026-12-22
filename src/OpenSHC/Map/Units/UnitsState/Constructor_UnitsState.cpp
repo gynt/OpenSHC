@@ -1,5 +1,7 @@
 #include "../UnitsState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Map/Units/UnitsState.hpp"
 
 namespace OpenSHC {
@@ -11,7 +13,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0053B8B0
         UnitsState::UnitsState()
         {
-            this->creationTime = timeGetTime();
+            this->creationTime = OpenSHC::Util::Timing::currentTimeMs();
             this->clearAllUnits();
             this->lastSelectedUnitID = 0;
             this->blockedMoveCounter = 0;

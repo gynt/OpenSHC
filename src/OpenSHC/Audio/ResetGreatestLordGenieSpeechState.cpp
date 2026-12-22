@@ -1,5 +1,7 @@
 #include "../Audio.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/OS.func.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentPlayerRanking.hpp"
@@ -28,7 +30,7 @@ namespace Audio {
         INT_00b98484 = -1;
         DAT_IsKeepEnclosed = 0;
 
-        unsigned int currentTime = timeGetTime();
+        unsigned int currentTime = OpenSHC::Util::Timing::currentTimeMs();
         DWORD_KeepEnclosementTimer = currentTime;
         DWORD_LatestPLayerStatusMessageTime = currentTime;
         DAT_KeepEnclosementCooldown = currentTime;

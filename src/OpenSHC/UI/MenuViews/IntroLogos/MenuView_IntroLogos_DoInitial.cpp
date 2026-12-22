@@ -1,5 +1,7 @@
 #include "../IntroLogos.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/UI/Menu.hpp"
 
 #include "OpenSHC/Globals/DAT_IntroTimestamp.hpp"
@@ -23,7 +25,7 @@ namespace UI {
                 menu->yPosition = y;
                 DAT_MenuHandlerState.x = x;
                 DAT_MenuHandlerState.y = y;
-                DAT_IntroTimestamp = timeGetTime();
+                DAT_IntroTimestamp = OpenSHC::Util::Timing::currentTimeMs();
             }
 
         }

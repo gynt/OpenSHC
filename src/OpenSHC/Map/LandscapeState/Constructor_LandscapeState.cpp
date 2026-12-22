@@ -1,5 +1,7 @@
 #include "../LandscapeState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Map/LandscapeState.hpp"
 
 namespace OpenSHC {
@@ -10,7 +12,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3930
     LandscapeState::LandscapeState()
     {
-        this->creationTime = timeGetTime();
+        this->creationTime = OpenSHC::Util::Timing::currentTimeMs();
         this->clearRocksAndTrees();
         this->resetWind();
         this->isTreeGrowthEnabled = 1;

@@ -1,5 +1,7 @@
 #include "../CampaignUnk.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuItems/Unknown27CampaignUnk.func.hpp"
@@ -67,7 +69,7 @@ namespace UI {
             INT_00ed2778 = 0;
             if (!INT_00ed27b0) {
                 INT_00eb9b4c = 100;
-                INT_00eb9b44 = timeGetTime();
+                INT_00eb9b44 = OpenSHC::Util::Timing::currentTimeMs();
             }
             INT_00ed277c = 0;
             INT_00ed3068 = 0;

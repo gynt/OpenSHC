@@ -1,5 +1,7 @@
 #include "../MouseState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 
 namespace OpenSHC {
@@ -36,9 +38,9 @@ namespace Input {
 
         this->isRotateGestureDone = 0;
 
-        this->currentTime1 = timeGetTime();
-        this->rightDragGestureTime = timeGetTime();
-        this->currentTime3 = timeGetTime();
+        this->currentTime1 = OpenSHC::Util::Timing::currentTimeMs();
+        this->rightDragGestureTime = OpenSHC::Util::Timing::currentTimeMs();
+        this->currentTime3 = OpenSHC::Util::Timing::currentTimeMs();
 
         this->rightDragGestureElapsed = 0;
         this->activeRightDragGesture = 0;

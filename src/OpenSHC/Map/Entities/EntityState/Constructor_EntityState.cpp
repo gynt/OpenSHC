@@ -1,5 +1,7 @@
 #include "../EntityState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 namespace OpenSHC {
 namespace Map {
     namespace Entities {
@@ -7,7 +9,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00403980
         EntityState::EntityState()
         {
-            this->classConstructionTime = timeGetTime();
+            this->classConstructionTime = OpenSHC::Util::Timing::currentTimeMs();
             this->clearEntityArrayAndSeagullArray();
             this->fireCount = 0;
         }

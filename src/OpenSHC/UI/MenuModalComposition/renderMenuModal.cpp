@@ -1,5 +1,7 @@
 #include "../MenuModalComposition.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Text/TextEditorState.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
@@ -40,7 +42,7 @@ namespace UI {
             return;
         }
         if (this->mbr_0x6c != 0) {
-            this->disappearAfter -= (timeGetTime() - this->timeItIsSet) / 75;
+            this->disappearAfter -= (OpenSHC::Util::Timing::currentTimeMs() - this->timeItIsSet) / 75;
             if (this->disappearAfter <= 0) {
                 this->activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 this->disappearAfter = 0;
@@ -103,7 +105,7 @@ namespace UI {
             && this->mbr_0x6c == 0) {
             // fixme: this adds the whole time since timeItIsSet on every frame, so disappearAfter grows faster
             // than linearly and can pass 32 on its last step
-            this->disappearAfter += (timeGetTime() - this->timeItIsSet) / 75;
+            this->disappearAfter += (OpenSHC::Util::Timing::currentTimeMs() - this->timeItIsSet) / 75;
         }
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TITLE_BAR) != 0) {
             // title bar

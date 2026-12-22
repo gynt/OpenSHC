@@ -1,5 +1,7 @@
 #include "../MenuHandlerState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 
@@ -11,7 +13,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4C80
     void MenuHandlerState::startBuildMenuTransition(int transitionDuration)
     {
-        this->buildMenuTransitionStartTime_0x30 = timeGetTime();
+        this->buildMenuTransitionStartTime_0x30 = OpenSHC::Util::Timing::currentTimeMs();
         this->buildMenuTransitionDuration_0x34 = transitionDuration;
         this->isBuildMenuTransitioning_0x18 = TRUE;
         this->buildMenuTransitionProgress_0x38 = 0;

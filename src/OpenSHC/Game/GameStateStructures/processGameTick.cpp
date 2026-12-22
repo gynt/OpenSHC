@@ -1,5 +1,7 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/AI/AIVState.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Global.func.hpp"
@@ -92,7 +94,7 @@ namespace Game {
             return;
         }
         if (DAT_GameSynchronyState.quitGameVoteState != 0
-            && timeGetTime() - DAT_GameSynchronyState.quitGameVoteRequestTime > 11000) {
+            && OpenSHC::Util::Timing::currentTimeMs() - DAT_GameSynchronyState.quitGameVoteRequestTime > 11000) {
             DAT_GameSynchronyState.DAT_GameCommandParam0 = 2;
             DAT_GameSynchronyState.queueCommand(Synchrony::GCT_SEND_QUIT_GAME_VOTE);
         }

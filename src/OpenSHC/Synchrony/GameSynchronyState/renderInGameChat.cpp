@@ -1,5 +1,7 @@
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -29,7 +31,7 @@ namespace Synchrony {
             // xPos is the line's text cursor, reset at every line: this keeps the saved x in its own stack slot
             xPos = x;
             if (this->DAT_ChatEventArray[this->chatMessageRenderIndex].flag == 1) {
-                if ((int)(timeGetTime() - this->DAT_ChatEventArray[this->chatMessageRenderIndex].time) > 10000) {
+                if ((int)(OpenSHC::Util::Timing::currentTimeMs() - this->DAT_ChatEventArray[this->chatMessageRenderIndex].time) > 10000) {
                     this->DAT_ChatEventArray[this->chatMessageRenderIndex].flag = 0;
                 } else {
                     int const sender = this->DAT_ChatEventArray[this->chatMessageRenderIndex].subjectPlayer;

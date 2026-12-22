@@ -1,5 +1,8 @@
 #include "../GameCore.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+#include "OpenSHC/Network.mod.hpp"
+
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
@@ -32,7 +35,15 @@ namespace Game {
         }
         this->menuViewToSwitchTo = menuID;
         this->menuSwitchDelay = delay;
-        this->menuRenderMoment = timeGetTime();
+        this->menuRenderMoment = OpenSHC::Util::Timing::currentTimeMs();
+
+        // steam-multiplayer replaces the transport while the lobby is open, which is the one
+        // moment it may be changed: before a session exists and after the player has asked for
+        // one. The original has no such moment to hook, which is why UCP3 has to patch the
+        // DirectPlay calls themselves.
+        if (menuID == UI::Enums::MVT_LOBBY_MENU) {
+            Network::mod::lobbyOpened.publish();
+        }
 
         switch (menuID) {
         case UI::Enums::MVT_MAP_EDITOR_LANDSCAPING:
@@ -158,7 +169,7 @@ namespace Game {
                 return;
             }
             DAT_SoundSystemState.fadeOutMusic();
-            DAT_SoundSystemState.lastMusicChangeTime = timeGetTime() >> 1;
+            DAT_SoundSystemState.lastMusicChangeTime = OpenSHC::Util::Timing::currentTimeMs() >> 1;
             DAT_SoundSystemState.pendingMusicID = -1;
             return;
         case UI::Enums::MVT_CRUSADE_MAP:

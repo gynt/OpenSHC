@@ -1,5 +1,7 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Game/GameStateStructures.mod.hpp"
+
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
@@ -19,6 +21,10 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x00459490
     void GameStateStructures::spawnDrunkard(int buildingID)
     {
+        // citizens: a player who has turned drunkards off gets none from this inn.
+        if (mod::spawnCitizen.intercepted((int) Map::Units::UT_DRUNK)) {
+            return;
+        }
         uint const entryX = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
         uint const entryY = DAT_BuildingsState.buildings[buildingID].buildingEntryY;
         if (!DAT_ViewportRenderState.xyAreValid(entryX, entryY)) {

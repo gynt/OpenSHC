@@ -1,5 +1,7 @@
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Global.func.hpp"
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -24,7 +26,7 @@ namespace Synchrony {
         this->currentPlayerSlotID = 0;
         this->field_0x109ecc = GetTickCount();
         this->lastSyncMessageTime = GetTickCount();
-        this->field_0x109ed8 = timeGetTime();
+        this->field_0x109ed8 = OpenSHC::Util::Timing::currentTimeMs();
         this->field_0x109ebc = 0;
         this->field_0x109ec0 = 0;
         this->field_0x109eb0 = 1;

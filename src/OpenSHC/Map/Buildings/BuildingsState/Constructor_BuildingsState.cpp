@@ -1,5 +1,7 @@
 #include "../BuildingsState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 namespace OpenSHC {
 namespace Map {
     namespace Buildings {
@@ -7,7 +9,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0041A760
         BuildingsState::BuildingsState()
         {
-            this->field_0x18e080 = timeGetTime();
+            this->field_0x18e080 = OpenSHC::Util::Timing::currentTimeMs();
             this->refreshAllFieldTiles = 1;
             this->gatePathLinkageUpdatePending = 0;
             this->counter = 0;

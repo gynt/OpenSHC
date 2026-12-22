@@ -1,5 +1,7 @@
 #include "../Global.func.hpp"
 
+#include "OpenSHC/Window.mod.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
@@ -149,6 +151,15 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     MouseClickInteraction _clickType;
     XYPairShort _tile;
     int const _currentPlayerSlotID = DAT_GameSynchronyState.currentPlayerSlotID;
+
+    // Every window message, before the game decides what to do with it. winProcHandler exists
+    // for exactly this: UCP3 has to chain its own window procedure in front of the game's to
+    // see them, and a module that wants WM_DEVICECHANGE or a hotkey has nowhere else to look.
+    // An event cannot swallow a message or change the result, so adding a listener here cannot
+    // break the game's input handling - which chaining a procedure can and does.
+    Window::mod::message.publish(
+        (unsigned) message, (unsigned) wParam, (long) lParam);
+
     switch (message) {
     case WM_CREATE:
     case WM_MOVE:

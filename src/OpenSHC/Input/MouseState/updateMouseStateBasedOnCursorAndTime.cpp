@@ -1,5 +1,7 @@
 #include "../MouseState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Globals/DAT_ScrollingHandler.hpp"
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
 
@@ -9,7 +11,7 @@ namespace Input {
     // FUNCTION: STRONGHOLDCRUSADER 0x00468100
     void MouseState::updateMouseStateBasedOnCursorAndTime()
     {
-        DWORD _now = timeGetTime();
+        DWORD _now = OpenSHC::Util::Timing::currentTimeMs();
 
         this->anyActivity = FALSE;
 

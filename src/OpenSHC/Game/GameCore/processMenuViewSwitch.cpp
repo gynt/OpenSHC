@@ -1,5 +1,7 @@
 #include "../GameCore.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
@@ -28,7 +30,7 @@ namespace Game {
     void GameCore::processMenuViewSwitch()
     {
         if (this->menuSwitchDelay != -1) {
-            if (this->menuSwitchDelay != 0 && timeGetTime() - this->menuRenderMoment < (uint)this->menuSwitchDelay) {
+            if (this->menuSwitchDelay != 0 && OpenSHC::Util::Timing::currentTimeMs() - this->menuRenderMoment < (uint)this->menuSwitchDelay) {
                 return;
             }
 

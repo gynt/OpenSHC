@@ -1,5 +1,7 @@
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 
 namespace OpenSHC {
@@ -18,7 +20,7 @@ namespace Synchrony {
                 continue;
             }
             if (this->announcementReceivedBool) {
-                if (timeGetTime() - this->announcementReceiveTime <= 45000) {
+                if (OpenSHC::Util::Timing::currentTimeMs() - this->announcementReceiveTime <= 45000) {
                     return;
                 }
                 for (int other = 1; other < 9; ++other) {
@@ -31,7 +33,7 @@ namespace Synchrony {
                 }
                 break;
             }
-            if (timeGetTime() - this->announcementReceiveTime <= 60000) {
+            if (OpenSHC::Util::Timing::currentTimeMs() - this->announcementReceiveTime <= 60000) {
                 return;
             }
             DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;

@@ -1,5 +1,7 @@
 #include "../InGameMenu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
@@ -55,9 +57,9 @@ namespace UI {
                 && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER
                 && DAT_00b960f8 != 66) {
                 if (INT_00b960f0 == 0) {
-                    INT_00b960f0 = timeGetTime() + 20000;
+                    INT_00b960f0 = OpenSHC::Util::Timing::currentTimeMs() + 20000;
                 } else {
-                    DWORD const now = timeGetTime();
+                    DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
                     if ((int)(now - INT_00b960f0) > 1500) {
                         INT_00b960f0 = now;
                         DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_00b960f8;
@@ -211,7 +213,7 @@ namespace UI {
             }
             // nothing selected: a click selects the unit or opens the building under the mouse, or the stockpile
             // menu when the tile has the stockpile flag and belongs to the player
-            DWORD const clickTime = timeGetTime();
+            DWORD const clickTime = OpenSHC::Util::Timing::currentTimeMs();
             if (!DAT_MouseState.draggingStopped) {
                 return;
             }

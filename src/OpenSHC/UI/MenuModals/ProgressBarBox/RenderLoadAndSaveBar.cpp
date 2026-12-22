@@ -1,5 +1,7 @@
 #include "../ProgressBarBox.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
@@ -25,7 +27,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00493690
         void ProgressBarBox::RenderLoadAndSaveBar(int progressValueUnk)
         {
-            DWORD const currentTime = timeGetTime();
+            DWORD const currentTime = OpenSHC::Util::Timing::currentTimeMs();
             // Redrawn every 30 ms at most
             if ((int)(currentTime - TIME_LoadSaveBar) <= 30) {
                 return;

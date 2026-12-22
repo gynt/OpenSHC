@@ -1,5 +1,7 @@
 #include "../Units.func.hpp"
 
+#include "OpenSHC/Map/Units/UnitsState.mod.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
@@ -158,8 +160,30 @@ namespace Map {
                                   .addXgetTile;
                     }
                 } else {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_MELEE_ATTACK_WALL;
+                    // improved-tunnelers: the wall this tunneller was sent to dig under is
+                    // gone, and the original has it attack whatever is in front of it. The
+                    // module finds the next stretch of wall instead. A module that answers with
+                    // a tile gets the tunneller sent there; answering with the current value,
+                    // which is 0, leaves the original's behaviour exactly as it is.
+                    int const keepDigging = mod::tunnelTargetLost.decide(0, (int) DAT_CurrentUnitSlotID,
+                        (int) DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
+                        (int) DAT_UnitsState.units[DAT_CurrentUnitSlotID].y);
+                    if (keepDigging != 0) {
+                        // Tile to x,y with the engine's own translation, as the moat branch
+                        // above does it: the row comes out of the Y component table and the
+                        // column is what is left over.
+                        int const digY = (int) DAT_ViewportRenderState
+                                             .tileTranslationMatrix_YComponent[keepDigging];
+                        int const digX = keepDigging
+                            - (int) DAT_ViewportRenderState.translationMatrix[digY].addXgetTile;
+                        DAT_UnitsState.setDestinationForUnit(
+                            DAT_CurrentUnitSlotID, (uint) digX, (uint) digY, 0);
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
+                            = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
+                    } else {
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
+                            = OpenSHC::Map::Units::States::US_MELEE_ATTACK_WALL;
+                    }
                 }
             }
             if (DAT_TribesState.tribes[tribe].tribeBehaviorType == OpenSHC::Map::Units::STBT_0x400) {

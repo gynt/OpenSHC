@@ -1,5 +1,7 @@
 #include "../InGameMenu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
@@ -25,7 +27,7 @@ namespace UI {
                 return;
             }
             // two wheel steps within a second count as one move: down views the next keep, up the own keep
-            DWORD const now = timeGetTime();
+            DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
             if (now - DWORD_00b98410 > 1000) {
                 DWORD_00b98410 = now;
                 INT_00b9840c = 0;

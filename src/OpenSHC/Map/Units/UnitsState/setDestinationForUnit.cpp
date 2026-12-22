@@ -1,5 +1,7 @@
 #include "../UnitsState.func.hpp"
 
+#include "OpenSHC/Map/Units/UnitsState.mod.hpp"
+
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
@@ -52,6 +54,13 @@ namespace Map {
                     = DAT_ViewportRenderState.translationMatrix[this->units[unitID].y].addXgetTile + _unitX;
                 DAT_PathFindingState.climbIsIllegal = 0;
                 DAT_PathFindingState.isAssassinMove = 0;
+
+                // smarter-pathing and attack-move watch where units are sent: this is the one
+                // function every order goes through, whoever gave it. Published only on the
+                // path that succeeded, because a destination that was refused was never set.
+                mod::destinationSet.publish(
+                    unitID, (int) x, (int) y, !this->units[unitID].cannotClimb);
+
                 return TRUE;
             }
             dword _fromArea
@@ -192,6 +201,17 @@ namespace Map {
             DAT_PathFindingState.climbIsIllegal = 0;
             DAT_PathFindingState.isAssassinMove = 0;
             this->units[unitID].movementCooldown = 0;
+
+            // smarter-buildings: a worker who cannot reach where he is going. The original
+            // despawns him, which is what makes a farm with a blocked door lose its farmer;
+            // the module walks the door round the building until one works. Answering true
+            // means the module has dealt with it and the unit is not to be despawned.
+            if (mod::workerHasNoRoute.decide(false, unitID)) {
+                DAT_PathFindingState.climbIsIllegal = 0;
+                DAT_PathFindingState.isAssassinMove = 0;
+                return FALSE;
+            }
+
             this->despawnUnreachableUnit(unitID);
             return FALSE;
         }

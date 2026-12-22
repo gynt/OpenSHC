@@ -14,11 +14,10 @@
   It is `Util::Timing::mod::now` (a step point) over timeGetTime(). With no module subscribed it
   is a load, a not-taken branch and the call the original makes.
 
-  Converting a call site is replacing `timeGetTime()` with `currentTimeMs()`. The sites that
-  belong to the simulation are the ones that matter, and framework/modules/timeprovider has the
-  list the mapping resolved; the many that only pace an animation can follow later or not at all.
-  What must not happen is a module being told the clock is replaceable when only some of it is,
-  so the module's note states which sites are converted.
+  Every one of those call sites is converted: `timeGetTime()` appears nowhere else in this tree,
+  so the clock is replaceable wherever the game reads it and timeprovider's note needs no list of
+  exceptions. Each converted function carries one more call than the original did, which is the
+  price of the clock being one place instead of 281.
 */
 
 #pragma once

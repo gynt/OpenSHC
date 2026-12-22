@@ -1,5 +1,7 @@
 #include "../DisplayElements.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -28,7 +30,7 @@ namespace UI {
                 return;
             }
             // the original calls timeGetTime here and drops the result
-            timeGetTime();
+            OpenSHC::Util::Timing::currentTimeMs();
             DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             DAT_PencilRenderCore.drawBorderedBoxWithBlendedBackground(posX, posY, 120, 192);
             DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;

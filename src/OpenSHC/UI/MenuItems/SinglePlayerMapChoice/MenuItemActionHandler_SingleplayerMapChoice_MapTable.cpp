@@ -3,6 +3,8 @@
 
 #include "../SinglePlayerMapChoice.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/IO/FilePackager.func.hpp"
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/Text/FontSizeClass.func.hpp"
@@ -44,7 +46,7 @@ namespace UI {
                 return;
             }
             DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected = row;
-            DWORD const currentTime = timeGetTime();
+            DWORD const currentTime = OpenSHC::Util::Timing::currentTimeMs();
             // a second click on the same map within 500 ms starts the game (button 65 of the map choice menu)
             if (DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected
                         + DAT_GameSynchronyState.DAT_MapSelectionScrollOffset

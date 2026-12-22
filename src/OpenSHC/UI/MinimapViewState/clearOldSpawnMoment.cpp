@@ -1,5 +1,7 @@
 #include "../MinimapViewState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 namespace OpenSHC {
 namespace UI {
 
@@ -9,7 +11,7 @@ namespace UI {
         if (this->spawnMomentCount == 0) {
             return;
         }
-        DWORD const now = timeGetTime();
+        DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
         for (int i = 0; i < this->spawnMomentCount; ++i) {
             // drop the first spawn moment older than 20 seconds and shift the rest down
             if (20000 < (int)(now - this->spawnMoment[i])) {

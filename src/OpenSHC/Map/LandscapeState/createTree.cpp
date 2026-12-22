@@ -1,5 +1,7 @@
 #include "../LandscapeState.func.hpp"
 
+#include "OpenSHC/UI/Editor.mod.hpp"
+
 #include "OpenSHC/Map/Trees/TreeStateEnum.hpp"
 #include "OpenSHC/Map/Trees/TreeTypeShort.hpp"
 
@@ -41,6 +43,12 @@ namespace Map {
          */
         this->trees[_treeID].uid = DAT_GameCore.uniqueGameObjectTracker;
         DAT_GameCore.uniqueGameObjectTracker++;
+        // map-editor-improvements lets the editor place a tree at a chosen growth stage: the
+        // original always places the type's default, so a mapper who wants a mature grove has
+        // to place and then age it. The brush size is passed because the module's option is per
+        // brush, and `stage` is the stage the caller asked for, which is what the module adjusts.
+        stage = UI::Editor::mod::treeGrowthStage.decide(stage, (int) treeType, (int) size);
+
         /*
          ***   Set initial state of tree   ***
          */

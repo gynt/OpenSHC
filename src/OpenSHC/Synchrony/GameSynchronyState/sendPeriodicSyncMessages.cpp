@@ -1,12 +1,14 @@
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 namespace OpenSHC {
 namespace Synchrony {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0048C750
     void GameSynchronyState::sendPeriodicSyncMessages()
     {
-        DWORD _now = timeGetTime();
+        DWORD _now = OpenSHC::Util::Timing::currentTimeMs();
         if (1800 < (int)(_now - this->lastPingTime)) {
             this->lastPingTime = _now;
             this->sendPingPacket();

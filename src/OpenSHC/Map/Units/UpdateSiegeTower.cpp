@@ -1,5 +1,7 @@
 #include "../Units.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
@@ -428,13 +430,13 @@ namespace Map {
                                .WallOwnerLayer[DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile]
                            & 7)
                         + 1
-                && timeGetTime() - TIME_LastSiegeTowerWarningMoment > 60000) {
+                && OpenSHC::Util::Timing::currentTimeMs() - TIME_LastSiegeTowerWarningMoment > 60000) {
                 if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
                     || DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]
                         != DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]) {
                     DAT_SFXState.playWAVSFX("General_Warning5.wav");
                 }
-                TIME_LastSiegeTowerWarningMoment = timeGetTime();
+                TIME_LastSiegeTowerWarningMoment = OpenSHC::Util::Timing::currentTimeMs();
             }
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]
                 != -1) {

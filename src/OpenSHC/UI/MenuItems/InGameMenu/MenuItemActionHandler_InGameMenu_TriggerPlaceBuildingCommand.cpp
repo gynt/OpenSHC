@@ -1,5 +1,7 @@
 #include "../InGameMenu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
@@ -806,9 +808,9 @@ namespace UI {
                 if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
                     && DAT_GameSynchronyState.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     // online, at most one command every 200 ms
-                    DWORD now = timeGetTime();
+                    DWORD now = OpenSHC::Util::Timing::currentTimeMs();
                     if (DAT_00b98450 == 0) {
-                        now = timeGetTime();
+                        now = OpenSHC::Util::Timing::currentTimeMs();
                     } else if (now - DAT_00b98450 <= 200) {
                         return;
                     }
@@ -869,9 +871,9 @@ namespace UI {
                 if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
                     && DAT_GameSynchronyState.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     // online, at most one command every 200 ms
-                    DWORD now = timeGetTime();
+                    DWORD now = OpenSHC::Util::Timing::currentTimeMs();
                     if (DAT_00b98454 == 0) {
-                        now = timeGetTime();
+                        now = OpenSHC::Util::Timing::currentTimeMs();
                     } else if (now - DAT_00b98454 <= 200) {
                         return;
                     }

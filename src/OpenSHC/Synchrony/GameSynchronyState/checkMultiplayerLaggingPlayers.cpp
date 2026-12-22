@@ -1,5 +1,7 @@
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
@@ -39,7 +41,7 @@ namespace Synchrony {
                     }
                 }
                 if (allReported) {
-                    DWORD const now = timeGetTime();
+                    DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
                     for (int player = 0; player < 9; ++player) {
                         if (this->currentPlayerFullIDArray[player] != -1
                             && player != DAT_GameSynchronyState.currentPlayerSlotID
@@ -58,7 +60,7 @@ namespace Synchrony {
                     }
                 }
             }
-            DWORD const currentTime = timeGetTime();
+            DWORD const currentTime = OpenSHC::Util::Timing::currentTimeMs();
             if (1800 < (int)(currentTime - this->lastPingTime)) {
                 this->lastPingTime = currentTime;
                 this->sendPingPacket();

@@ -1,5 +1,7 @@
 #include "../BuildingMenus.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
@@ -44,7 +46,7 @@ namespace UI {
         int iconOffsetX = 0;
         INT_00b96120 = 4;
         if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].timeTaxesOrRationsChange != 0) {
-            DWORD now = timeGetTime();
+            DWORD now = OpenSHC::Util::Timing::currentTimeMs();
             if (2000 < now - DAT_GameState.playerDataArray[playerID].timeTaxesOrRationsChange) {
                 int rations = DAT_GameState.playerDataArray[playerID].rationsSetting3;
                 if (rations == 4) {
@@ -55,7 +57,7 @@ namespace UI {
                     OpenSHC::UI::MenuItems::InGameMenu::StartScribeAnimationSequence(1);
                 }
             }
-            now = timeGetTime();
+            now = OpenSHC::Util::Timing::currentTimeMs();
             if (2500 < now - DAT_GameState.playerDataArray[playerID].timeTaxesOrRationsChange) {
                 int rations = DAT_GameState.playerDataArray[playerID].rationsSetting3;
                 DAT_GameState.playerDataArray[playerID].timeTaxesOrRationsChange = 0;

@@ -1,5 +1,7 @@
 #include "../Commands.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/IO.func.hpp"
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
@@ -85,14 +87,14 @@ namespace Synchrony {
         DAT_GameSynchronyState.savedUnitsCRC32Hash = DAT_GameSynchronyState.DAT_GameCommandParam1;
         OpenSHC::UI::MenuItems::ProgressBarBox::ShowProgressBarSaveLoadDialog(
             DAT_GameSynchronyState.DAT_GameCommandParam2);
-        DAT_GameSynchronyState.lastAutoSaveTime = timeGetTime();
+        DAT_GameSynchronyState.lastAutoSaveTime = OpenSHC::Util::Timing::currentTimeMs();
         DAT_GameSynchronyState.isSaveInProgress = 1;
         // a client announces its save; the host waits for the announcements
         if (!DAT_GameSynchronyState.isHost) {
             DAT_GameSynchronyState.isAnnouncementPending = 1;
             return;
         }
-        DAT_GameSynchronyState.announcementReceiveTime = timeGetTime();
+        DAT_GameSynchronyState.announcementReceiveTime = OpenSHC::Util::Timing::currentTimeMs();
         DAT_GameSynchronyState.announcementReceivedBool = FALSE;
     }
 

@@ -3,6 +3,8 @@
 
 #include "../Actions.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
@@ -386,7 +388,7 @@ namespace UI {
         }
         DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
         DAT_WindowAndDirectDraw.menuOverlayBltMode = 1;
-        DWORD_00b95b1c = timeGetTime();
+        DWORD_00b95b1c = OpenSHC::Util::Timing::currentTimeMs();
         DAT_00b960dc = 1;
     }
 

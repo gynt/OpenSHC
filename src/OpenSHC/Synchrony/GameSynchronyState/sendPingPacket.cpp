@@ -1,5 +1,7 @@
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -15,7 +17,7 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x004880E0
     void GameSynchronyState::sendPingPacket()
     {
-        DWORD _now = timeGetTime();
+        DWORD _now = OpenSHC::Util::Timing::currentTimeMs();
         if (this->currentGameMode != Game::GM_SOLITARY && this->currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
             && this->DPLAYX_4A != (IDirectPlay4A*)0) {
             BOOLEnum _inGameMenu = DAT_GameCore.getAreWeInAInGameMenu();

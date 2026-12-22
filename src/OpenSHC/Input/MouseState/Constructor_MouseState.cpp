@@ -1,12 +1,14 @@
 #include "../MouseState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 namespace OpenSHC {
 namespace Input {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004709B0
     MouseState::MouseState()
     {
-        this->lastActivityTime = timeGetTime();
+        this->lastActivityTime = OpenSHC::Util::Timing::currentTimeMs();
         this->storeXYAndResetMouseState();
         this->previewEnabled = 0;
         this->flag = 0;

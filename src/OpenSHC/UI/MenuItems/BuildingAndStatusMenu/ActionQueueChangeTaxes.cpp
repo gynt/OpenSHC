@@ -1,5 +1,7 @@
 #include "../BuildingAndStatusMenu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Tutorial.func.hpp"
@@ -37,7 +39,7 @@ namespace UI {
                         .taxesSliderUI);
             }
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].timeTaxesOrRationsChange
-                = timeGetTime();
+                = OpenSHC::Util::Timing::currentTimeMs();
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSetting2
                 = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSliderUI;
             DAT_GameSynchronyState.DAT_GameCommandParam0

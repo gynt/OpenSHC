@@ -1,5 +1,7 @@
 #include "../LandscapeState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Globals/DAT_00ed31a0.hpp"
 #include "OpenSHC/Globals/DAT_CurrentTreeID.hpp"
 
@@ -9,7 +11,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F20E0
     void LandscapeState::resetTreeAnimationTimes()
     {
-        DAT_00ed31a0 = timeGetTime();
+        DAT_00ed31a0 = OpenSHC::Util::Timing::currentTimeMs();
         for (DAT_CurrentTreeID = 1; DAT_CurrentTreeID < countof(this->trees); DAT_CurrentTreeID++) {
             OpenSHC::Map::Trees::TreeStateEnumShort const state = this->trees[DAT_CurrentTreeID].state;
             if (state != OpenSHC::Map::Trees::TSE_UNUSED && state != OpenSHC::Map::Trees::TSE_TO_BE_REMOVED) {

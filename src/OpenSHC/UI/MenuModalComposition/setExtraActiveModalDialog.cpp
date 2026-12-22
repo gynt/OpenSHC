@@ -1,5 +1,7 @@
 #include "../MenuModalComposition.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Rendering/Bink/AIMessageQueue.func.hpp"
 #include "OpenSHC/UI/Menu.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
@@ -57,7 +59,7 @@ namespace UI {
         }
         this->disappearAfter = 32;
         this->mbr_0x6c = 0;
-        this->timeItIsSet = timeGetTime();
+        this->timeItIsSet = OpenSHC::Util::Timing::currentTimeMs();
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_FADES_OUT) != 0) {
             this->disappearAfter = 0;
         }

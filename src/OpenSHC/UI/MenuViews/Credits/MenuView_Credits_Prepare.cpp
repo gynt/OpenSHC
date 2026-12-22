@@ -1,5 +1,7 @@
 #include "../Credits.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Text/TextEditorState.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
@@ -47,11 +49,11 @@ namespace UI {
                     DAT_TextEditorState.findOrAddHelpSectionName((char*)s_credits_hlp_005a209c));
                 DAT_TextEditorState.helpContentScrollOffsetY = -600;
                 DAT_00b95b3c = 0;
-                INT_00b960d0 = timeGetTime();
+                INT_00b960d0 = OpenSHC::Util::Timing::currentTimeMs();
                 DAT_00b95b70 = 0;
                 DAT_00b9610c = 1;
                 OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
-                INT_00b960d4 = timeGetTime();
+                INT_00b960d4 = OpenSHC::Util::Timing::currentTimeMs();
                 DAT_PencilRenderCore.drawColorBox(0, 0, DAT_WindowAndDirectDraw.resolutionX,
                     DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
             }

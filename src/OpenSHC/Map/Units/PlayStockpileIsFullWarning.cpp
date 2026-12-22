@@ -1,5 +1,7 @@
 #include "../Units.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -17,14 +19,14 @@ namespace Map {
         // guard of the function-local static holding the last warning time
         if (!(BOOLEnum_00ee0fd8 & TRUE)) {
             BOOLEnum_00ee0fd8 |= TRUE;
-            DWORD_00ee0fd4 = timeGetTime() - 60000;
+            DWORD_00ee0fd4 = OpenSHC::Util::Timing::currentTimeMs() - 60000;
         }
-        if (timeGetTime() - DWORD_00ee0fd4 <= 60000) {
+        if (OpenSHC::Util::Timing::currentTimeMs() - DWORD_00ee0fd4 <= 60000) {
             return;
         }
         // "The stockpile is full my lord"
         DAT_SFXState.playWAVSFX(s_placement_warning11_wav_005abbf0);
-        DWORD_00ee0fd4 = timeGetTime() - SEC_RNG.currentNumber2 % 5000;
+        DWORD_00ee0fd4 = OpenSHC::Util::Timing::currentTimeMs() - SEC_RNG.currentNumber2 % 5000;
     }
 
 }

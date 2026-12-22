@@ -1,5 +1,7 @@
 #include "../BuildingAndStatusMenu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
@@ -112,7 +114,7 @@ namespace UI {
                     DAT_TextManagerObject.renderTextFromTextGroupNoBlend(DE::SHCDE::TEXT_IN_TRADEPOST, failState + 8,
                         DAT_MenuHandlerState.x + 220, DAT_MenuHandlerState.y + 579, Text::TTA_LEFT, 0, 18, FALSE);
                     // The call comes before the field load, as in the original.
-                    DWORD const now = timeGetTime();
+                    DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
                     if ((int)(now
                             - DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                 .timeStorageMarketFailState)

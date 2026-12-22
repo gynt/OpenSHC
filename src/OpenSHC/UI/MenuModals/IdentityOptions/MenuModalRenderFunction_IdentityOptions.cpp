@@ -1,5 +1,7 @@
 #include "../IdentityOptions.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
@@ -22,10 +24,10 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00491AC0
         void IdentityOptions::MenuModalRenderFunction_IdentityOptions(int x, int y, int width, int height)
         {
-            uint animFrame = (timeGetTime() - TIME_IdentityOptions) / 100;
+            uint animFrame = (OpenSHC::Util::Timing::currentTimeMs() - TIME_IdentityOptions) / 100;
             if (animFrame > 15) {
                 animFrame = 0;
-                TIME_IdentityOptions = timeGetTime();
+                TIME_IdentityOptions = OpenSHC::Util::Timing::currentTimeMs();
             }
             // "Set-up Identity"
             DAT_PencilRenderCore.drawHeaderTextBanner(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 45, x, y, width, height);

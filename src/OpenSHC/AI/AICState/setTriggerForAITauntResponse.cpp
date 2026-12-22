@@ -1,5 +1,7 @@
 #include "../AICState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -11,7 +13,7 @@ namespace AI {
     void AICState::setTriggerForAITauntResponse()
     {
         if (DAT_GameCore.getAreWeInAInGameMenu()) {
-            this->aiTauntResponseTimeWindow = timeGetTime();
+            this->aiTauntResponseTimeWindow = OpenSHC::Util::Timing::currentTimeMs();
         }
     }
 }

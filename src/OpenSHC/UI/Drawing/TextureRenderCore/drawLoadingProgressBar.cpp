@@ -1,5 +1,7 @@
 #include "../TextureRenderCore.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
 
@@ -16,7 +18,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0044C850
         void TextureRenderCore::drawLoadingProgressBar(GmID currentGmId, int barLengthUnk)
         {
-            DWORD const now = timeGetTime();
+            DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
             if ((int)(now - TIME_LastVisualLoadingBarUpdate) <= 30) {
                 return;
             }

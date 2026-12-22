@@ -1,5 +1,7 @@
 #include "../ScenarioDescription.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Text/FontSizeClass.func.hpp"
@@ -52,9 +54,9 @@ namespace UI {
             int textOffset = 0;
             if (!(INT_00ed3134 & 1U)) {
                 INT_00ed3134 |= 1;
-                INT_00ed3130 = timeGetTime();
+                INT_00ed3130 = OpenSHC::Util::Timing::currentTimeMs();
             }
-            DWORD const now = timeGetTime();
+            DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
             if (!OpenSHC::Util::Timing::TicksSinceCounterStart()) {
                 return;
             }
@@ -72,7 +74,7 @@ namespace UI {
             int frame = (now - INT_00ed3130) / 250;
             if (frame >= 60) {
                 frame = 0;
-                INT_00ed3130 = timeGetTime();
+                INT_00ed3130 = OpenSHC::Util::Timing::currentTimeMs();
             }
             if (frame < 26) {
                 OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(

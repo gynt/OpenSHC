@@ -1,5 +1,7 @@
 #include "../IntroVideo.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Rendering/Bink/BinkControlClass.func.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
@@ -16,7 +18,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00424AD0
         void IntroVideo::MenuView_IntroVideo_DoEveryFrame()
         {
-            DWORD const now = timeGetTime();
+            DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
             if (now - TIME_IntroVideo_Prepare >= 400) {
                 if (DAT_MouseState.draggingStopped) {
                     DAT_BinkControlState.stopBinkPlayback(0);

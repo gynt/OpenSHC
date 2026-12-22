@@ -1,5 +1,7 @@
 #include "../AIMessageQueue.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Rendering.func.hpp"
@@ -34,7 +36,7 @@ namespace Rendering {
         // FUNCTION: STRONGHOLDCRUSADER 0x004B7C90
         void AIMessageQueue::playAiLordMessage(int x, int y)
         {
-            DWORD const now = timeGetTime();
+            DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
             int yOffset = 0;
             if (!DAT_GameCore.getAreWeInAInGameMenu()) {
                 return;

@@ -1,5 +1,7 @@
 #include "../Buildings.func.hpp"
 
+#include "OpenSHC/Map/Buildings/BuildingsState.mod.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
@@ -27,6 +29,11 @@ namespace Map {
         DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
         int buildingID = DAT_CurrentBuildingID;
+
+        // automarket buys and sells here, once per update of this player's market. The event
+        // carries the owner because a market belongs to one player and the module trades for
+        // the local player only.
+        Buildings::mod::marketTick.publish((int) DAT_BuildingsState.buildings[buildingID].owner);
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
         DAT_BuildingsState.buildings[buildingID].animationIncrement = 1;
         DAT_BuildingsState.buildings[buildingID].displayOwnerFlag = 0;

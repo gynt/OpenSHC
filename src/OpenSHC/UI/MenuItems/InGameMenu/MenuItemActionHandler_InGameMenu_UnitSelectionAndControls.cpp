@@ -1,5 +1,7 @@
 #include "../InGameMenu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
@@ -94,7 +96,7 @@ namespace UI {
             BOOLEnum canMove;
             int combatUnitID;
             uint clickStarted;
-            DWORD now = timeGetTime();
+            DWORD now = OpenSHC::Util::Timing::currentTimeMs();
             int cursorState = -2;
             BOOLEnum lordMayAct = FALSE;
             BOOLEnum buildingTarget = FALSE;
@@ -175,7 +177,7 @@ namespace UI {
                         if ((!DAT_UnitsState.doubleClickCandidateUnitID)
                             && (DAT_UnitsState.totalUnitsInSelection == 1)) {
                             DAT_UnitsState.doubleClickCandidateUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);
-                            DAT_UnitsState.timePreviousDoubleClick = timeGetTime();
+                            DAT_UnitsState.timePreviousDoubleClick = OpenSHC::Util::Timing::currentTimeMs();
                         }
                         targetUnitID = DAT_UnitsState.getSelectedLordIDIfOwnedByCurrentPlayer();
                         if (!targetUnitID) {
@@ -1219,7 +1221,7 @@ namespace UI {
                             if (targetUnitID && DAT_UnitsState.units[targetUnitID].isSelected == 0) {
                                 cursorState = 0;
                             } else if (targetUnitID && targetUnitID == DAT_UnitsState.doubleClickCandidateUnitID
-                                && (timeGetTime() - DAT_UnitsState.timePreviousDoubleClick < 500)
+                                && (OpenSHC::Util::Timing::currentTimeMs() - DAT_UnitsState.timePreviousDoubleClick < 500)
                                 && DAT_MouseState.leftClickStart) {
                                 DAT_00b98424 = 0;
                                 DAT_UnitsState.deselectAllUnitsOneByOne();
@@ -1846,7 +1848,7 @@ namespace UI {
                                                 ++DAT_TribesState.rallyCount;
                                                 break;
                                             }
-                                            now = timeGetTime();
+                                            now = OpenSHC::Util::Timing::currentTimeMs();
                                             int moveFlags = 1;
                                             if (DAT_00b98420 == DAT_ViewportRenderState.viewportState.mouseX
                                                 && DAT_00b9841c == DAT_ViewportRenderState.viewportState.mouseY

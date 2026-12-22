@@ -1,5 +1,7 @@
 #include "../Tutorial.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Globals/DWORD_00df5568.hpp"
 #include "OpenSHC/Globals/INT_00df5564.hpp"
 
@@ -10,7 +12,7 @@ namespace UI {
     void Tutorial::SetTutorialHintActiveWithTimestamp()
     {
         INT_00df5564 = 1;
-        DWORD_00df5568 = timeGetTime();
+        DWORD_00df5568 = OpenSHC::Util::Timing::currentTimeMs();
     }
 
 }

@@ -1,5 +1,7 @@
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -17,7 +19,7 @@ namespace Synchrony {
         for (int _slot = 1; _slot < 9; ++_slot) {
             if (DAT_GameSynchronyState.announcementReceivedByPlayer[_slot] == 0) {
                 if (this->announcementReceivedBool) {
-                    DWORD _now = timeGetTime();
+                    DWORD _now = OpenSHC::Util::Timing::currentTimeMs();
                     if (_now - this->announcementReceiveTime <= 45000) {
                         return;
                     }
@@ -31,7 +33,7 @@ namespace Synchrony {
                     }
                     break;
                 }
-                DWORD _now = timeGetTime();
+                DWORD _now = OpenSHC::Util::Timing::currentTimeMs();
                 if (_now - this->announcementReceiveTime <= 45000) {
                     return;
                 }

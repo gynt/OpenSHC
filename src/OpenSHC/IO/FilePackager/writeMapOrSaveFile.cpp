@@ -1,5 +1,7 @@
 #include "../FilePackager.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/IO/DecoderState.func.hpp"
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/IO/ResourceManager.func.hpp"
@@ -51,7 +53,7 @@ namespace IO {
         }
         this->currentlyReadFileSectionIndex = 0;
 
-        DAT_GameCore.gameDuration = timeGetTime() - DAT_GameCore.timeSum_2;
+        DAT_GameCore.gameDuration = OpenSHC::Util::Timing::currentTimeMs() - DAT_GameCore.timeSum_2;
 
         mapSectionAddressArray = tempSectionAddress;
         for (; this->currentlyReadFileSectionIndex < 150 && mapSectionAddressArray->address > 0;

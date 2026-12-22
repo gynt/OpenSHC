@@ -3,6 +3,8 @@
 
 #include "../Commands.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -72,7 +74,7 @@ namespace Synchrony {
             // hold exactly one player
             if (teamCount > 2 || teamCounts[DAT_GameSynchronyState.protocolInvokerPlayerID] != 1) {
                 DAT_GameSynchronyState.allianceRequestTime[DAT_GameSynchronyState.protocolInvokerPlayerID]
-                    = timeGetTime();
+                    = OpenSHC::Util::Timing::currentTimeMs();
                 // "wishes to become an ally."
                 strcpy(DAT_GameSynchronyState.receivedChatMessage,
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(

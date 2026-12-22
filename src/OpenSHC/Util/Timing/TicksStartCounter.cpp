@@ -1,5 +1,7 @@
 #include "../Timing.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Globals/DAT_HasNoQueryPerformanceFrequency.hpp"
 #include "OpenSHC/Globals/DAT_PerformanceCounterFrequency.hpp"
 #include "OpenSHC/Globals/FLOAT_Between1And5.hpp"
@@ -16,7 +18,7 @@ namespace Util {
         if (!QueryPerformanceFrequency(&DAT_PerformanceCounterFrequency)) {
             DAT_HasNoQueryPerformanceFrequency = TRUE;
             TIME_QueryMargin = 16;
-            TIME_PreviousQuery = timeGetTime();
+            TIME_PreviousQuery = OpenSHC::Util::Timing::currentTimeMs();
             FLOAT_Between1and0dot2 = 1.0;
             FLOAT_Between1And5 = 1.0;
             return;

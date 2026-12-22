@@ -1,5 +1,7 @@
 #include "../Units.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
@@ -205,7 +207,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].huntCooldown = OpenSHC::Map::Units::LNHT_COOLDOWN_TICKS;
             DAT_TribesState.tribes[tribe].hungerCounter = 0;
             // "Lions are attacking" at most every 90 seconds
-            if (timeGetTime() - DWORD_00ee1058 <= 90000) {
+            if (OpenSHC::Util::Timing::currentTimeMs() - DWORD_00ee1058 <= 90000) {
                 return;
             }
             int const victim = DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackedUnitID;
@@ -217,7 +219,7 @@ namespace Map {
             }
             // "General_Warning17.wav"
             DAT_SFXState.playWAVSFX(s_General_Warning17_wav_005abe40);
-            DWORD_00ee1058 = timeGetTime();
+            DWORD_00ee1058 = OpenSHC::Util::Timing::currentTimeMs();
             return;
         }
         if (state == OpenSHC::Map::Units::States::US_ANIMAL_IDLE_ALERT) {

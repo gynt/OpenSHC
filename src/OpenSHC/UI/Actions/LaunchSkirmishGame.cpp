@@ -3,6 +3,8 @@
 
 #include "../Actions.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/AI/AIVState.func.hpp"
 #include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
@@ -518,7 +520,7 @@ namespace UI {
         DAT_GameState.mapAndTime.countUpTo201 = 0;
         DAT_GameState.mapAndTime.skirmishNoRushTicksLeft = DAT_GameState.mapAndTime.skirmishNoRushTicks;
         DAT_MenuTextInputState.clearPreviousModalDialogs();
-        DAT_GameSynchronyState.timeSkirmishGameStart = timeGetTime();
+        DAT_GameSynchronyState.timeSkirmishGameStart = OpenSHC::Util::Timing::currentTimeMs();
         DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType = UI::Enums::BASMTT_HUNTERSHUT;
         DAT_MissionDefinedData.isCrusadeMissionIntroPrepared = false;
         if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_SELECT_CRUSADE
@@ -529,14 +531,14 @@ namespace UI {
         }
         DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
         DAT_WindowAndDirectDraw.menuOverlayBltMode = 1;
-        DWORD_00b95b1c = timeGetTime();
+        DWORD_00b95b1c = OpenSHC::Util::Timing::currentTimeMs();
         DAT_00b960dc = 1;
         DAT_GameSynchronyState.recomputeHashesAndSendResync(0);
         DAT_GameSynchronyState.DAT_TwoIfNotHost = 0;
         for (int i = 0; i < countof(DAT_GameSynchronyState.isPlayerReady); ++i) {
             DAT_GameSynchronyState.isPlayerReady[i] = 0;
         }
-        DAT_GameCore.timeSum_2 = timeGetTime();
+        DAT_GameCore.timeSum_2 = OpenSHC::Util::Timing::currentTimeMs();
         DAT_GameCore.gameDuration = 0;
         TIME_ReceivedMessage_2 = 0;
         DAT_00b960f8 = 0;

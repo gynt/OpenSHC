@@ -1,5 +1,7 @@
 #include "../Credits.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -34,7 +36,7 @@ namespace UI {
             INT_00eb0e28 = 220;
         }
         DAT_00ed2784 = 0;
-        DAT_ARRAY_00ed26d0[0].x = timeGetTime();
+        DAT_ARRAY_00ed26d0[0].x = OpenSHC::Util::Timing::currentTimeMs();
     }
 
 }

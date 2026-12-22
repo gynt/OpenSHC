@@ -3,6 +3,8 @@
 
 #include "../Commands.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
@@ -31,7 +33,7 @@ namespace Synchrony {
         }
         if (DAT_GameSynchronyState.protocolInvokerPlayerID != DAT_GameSynchronyState.currentPlayerSlotID) {
             DAT_GameSynchronyState.quitGameVoteState = 1;
-            DAT_GameSynchronyState.quitGameVoteRequestTime = timeGetTime();
+            DAT_GameSynchronyState.quitGameVoteRequestTime = OpenSHC::Util::Timing::currentTimeMs();
             DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_ONLINE_VOTE_QUIT_GAME, FALSE);
         }
         // "End this game?"

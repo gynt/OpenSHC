@@ -1,5 +1,7 @@
 #include "../AICState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Rendering/Bink/AIMessageQueue.func.hpp"
 #include "OpenSHC/AI/AICStateConstants.hpp"
@@ -30,7 +32,7 @@ namespace AI {
             return;
         }
 
-        DWORD now = timeGetTime();
+        DWORD now = OpenSHC::Util::Timing::currentTimeMs();
         if (TIME_LastThanksBikPlaybackTime != 0 && now - TIME_LastThanksBikPlaybackTime < AMCD_THANKS_MS) {
             return;
         }

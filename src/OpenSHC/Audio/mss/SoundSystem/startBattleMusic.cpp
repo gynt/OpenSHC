@@ -1,5 +1,7 @@
 #include "../SoundSystem.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
 
@@ -23,7 +25,7 @@ namespace Audio {
             DAT_SoundEffectsHelperData1.SEC_Section1079.musicState = 5;
             DAT_SoundEffectsHelperData1.SEC_Section1079.battleEndHandled = 0;
             DAT_SoundEffectsHelperData1.SEC_Section1079.troopValueLevel = troopValueLevel;
-            DAT_SoundEffectsHelperData1.lastTroopValueCheckTime = timeGetTime();
+            DAT_SoundEffectsHelperData1.lastTroopValueCheckTime = OpenSHC::Util::Timing::currentTimeMs();
 
             if (troopValueLevel != 2) {
                 if (DAT_TroopValueState.attackInfo.pendingAttackWaveCount == 0) {

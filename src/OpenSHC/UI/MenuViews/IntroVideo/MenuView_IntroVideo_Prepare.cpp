@@ -1,5 +1,7 @@
 #include "../IntroVideo.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Rendering/Bink/BinkControlClass.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -30,7 +32,7 @@ namespace UI {
             // "intro.bik"
             DAT_BinkControlState.playBINK(
                 0, s_intro_bik_005a1f80, 0, 0, DAT_MenuHandlerState.x + 80, DAT_MenuHandlerState.y + 60, 0);
-            TIME_IntroVideo_Prepare = timeGetTime();
+            TIME_IntroVideo_Prepare = OpenSHC::Util::Timing::currentTimeMs();
         }
 
     }

@@ -3,6 +3,8 @@
 
 #include "../AIMessageQueue.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/IO/ResourceManager.func.hpp"
@@ -69,7 +71,7 @@ namespace Rendering {
                 }
             }
             this->messagePlaying_0x0 = TRUE;
-            this->videoStartTime_0xd8 = timeGetTime();
+            this->videoStartTime_0xd8 = OpenSHC::Util::Timing::currentTimeMs();
         }
 
     }

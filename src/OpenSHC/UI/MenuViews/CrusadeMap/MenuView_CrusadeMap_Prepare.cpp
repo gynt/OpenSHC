@@ -1,5 +1,7 @@
 #include "../CrusadeMap.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
@@ -49,7 +51,7 @@ namespace UI {
                     DAT_GameCore.warchestTrailProgress = 19;
                 }
                 INT_00eb9b48 = 1;
-                DWORD_00ed27a8 = timeGetTime();
+                DWORD_00ed27a8 = OpenSHC::Util::Timing::currentTimeMs();
                 // three, less one for each mission of the trail skipped with the chicken (-1200), but not below 0
                 DAT_SkirmishTrailRelated1 = 3;
                 if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_FIRST_EDITION) {

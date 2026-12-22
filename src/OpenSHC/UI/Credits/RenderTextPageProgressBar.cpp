@@ -1,5 +1,7 @@
 #include "../Credits.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
 
@@ -14,7 +16,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004DAFB0
     void Credits::RenderTextPageProgressBar()
     {
-        DWORD elapsed = timeGetTime() - DAT_ARRAY_00ed26d0[0].x;
+        DWORD elapsed = OpenSHC::Util::Timing::currentTimeMs() - DAT_ARRAY_00ed26d0[0].x;
         if (elapsed > 1000000) {
             elapsed = 0;
         }

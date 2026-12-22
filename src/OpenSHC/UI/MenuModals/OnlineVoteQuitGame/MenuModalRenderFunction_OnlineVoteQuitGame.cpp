@@ -1,5 +1,7 @@
 #include "../OnlineVoteQuitGame.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -20,7 +22,7 @@ namespace UI {
             // "End this game?"
             DAT_PencilRenderCore.drawHeaderTextBanner(
                 OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 59, x, y, width, height);
-            int secondsLeft = 10 - (timeGetTime() - DAT_GameSynchronyState.quitGameVoteRequestTime) / 1000;
+            int secondsLeft = 10 - (OpenSHC::Util::Timing::currentTimeMs() - DAT_GameSynchronyState.quitGameVoteRequestTime) / 1000;
             if (secondsLeft < 0) {
                 secondsLeft = 0;
             }

@@ -1,5 +1,7 @@
 #include "../Units.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
@@ -54,10 +56,10 @@ namespace Map {
                 DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
                     DAT_BuildingsState.buildings[building].defensePointX,
                     DAT_BuildingsState.buildings[building].defensePointY, 0);
-                if (timeGetTime() - TIME_LastGhostSoundMoment > 30000) {
+                if (OpenSHC::Util::Timing::currentTimeMs() - TIME_LastGhostSoundMoment > 30000) {
                     DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_GHOST);
-                    TIME_LastGhostSoundMoment = timeGetTime();
+                    TIME_LastGhostSoundMoment = OpenSHC::Util::Timing::currentTimeMs();
                 }
                 // from here to the end of the state through the slot: the original reads it again after the calls
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded

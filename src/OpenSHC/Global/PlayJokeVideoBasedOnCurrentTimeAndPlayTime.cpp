@@ -1,5 +1,7 @@
 #include "../Global.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/OS.func.hpp"
@@ -25,13 +27,13 @@ void Global::PlayJokeVideoBasedOnCurrentTimeAndPlayTime()
     // A function-local static (the last check's time) with its initialisation guard bit.
     if (!(BOOLEnum_02427470 & TRUE)) {
         BOOLEnum_02427470 |= TRUE;
-        DWORD_0242746c = timeGetTime();
+        DWORD_0242746c = OpenSHC::Util::Timing::currentTimeMs();
     }
     if (!DAT_GameCore.getAreWeInAInGameMenu() || DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY
         || TIME_ReceivedMessage_1 != 0) {
         return;
     }
-    DWORD const now = timeGetTime();
+    DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
     if (now - DWORD_0242746c < 10 * 1000) {
         return;
     }

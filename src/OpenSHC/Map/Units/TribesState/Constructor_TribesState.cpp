@@ -1,5 +1,7 @@
 #include "../TribesState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Map/Units/TribesState.hpp"
 
 namespace OpenSHC {
@@ -11,7 +13,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00521180
         TribesState::TribesState()
         {
-            this->constructorTime = timeGetTime();
+            this->constructorTime = OpenSHC::Util::Timing::currentTimeMs();
             this->clans = 0;
             this->fcn_mtribe = 0;
             this->highestActiveTribeID = 1;

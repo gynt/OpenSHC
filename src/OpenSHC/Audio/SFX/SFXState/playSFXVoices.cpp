@@ -1,5 +1,7 @@
 #include "../SFXState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Audio.func.hpp"
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
@@ -52,7 +54,7 @@ namespace Audio {
                 return;
             }
 
-            DWORD _currentTime = timeGetTime();
+            DWORD _currentTime = OpenSHC::Util::Timing::currentTimeMs();
             if (DAT_SoundSystemState.shouldSoundXNotBePlaying()) {
                 return;
             }

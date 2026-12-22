@@ -1,5 +1,7 @@
 #include "../IntroLogos.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
@@ -31,7 +33,7 @@ namespace UI {
                 DAT_IntroTransitionStep = 0;
                 DAT_IntroBlendStrength = 0;
                 DAT_IntroStep = 1;
-                DAT_IntroTimestamp = timeGetTime();
+                DAT_IntroTimestamp = OpenSHC::Util::Timing::currentTimeMs();
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_INTRO_LOGOS, 0);
                 return;
             }
@@ -39,7 +41,7 @@ namespace UI {
                 DAT_IntroTransitionStep = 0;
                 DAT_IntroBlendStrength = 0;
                 DAT_IntroStep = 2;
-                DAT_IntroTimestamp = timeGetTime();
+                DAT_IntroTimestamp = OpenSHC::Util::Timing::currentTimeMs();
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_INTRO_LOGOS, 0);
                 return;
             }

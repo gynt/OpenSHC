@@ -1,5 +1,7 @@
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
@@ -52,7 +54,7 @@ namespace Synchrony {
                 DAT_GameState.playerDataArray[player].gameEndState = 1;
             }
             DAT_GameState.mapAndTime.gameOver = TRUE;
-            DAT_GameState.mapAndTime.gameOverTime = timeGetTime();
+            DAT_GameState.mapAndTime.gameOverTime = OpenSHC::Util::Timing::currentTimeMs();
             DAT_GameState.mapAndTime.playerIsAlive[DAT_GameSynchronyState.currentPlayerSlotID] = 1;
             DAT_GameCore.skipStoreSKMasters = 0;
             UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(UI::Enums::DEID_WIN_DEFEAT_WINDOW, 1);
@@ -121,7 +123,7 @@ namespace Synchrony {
             DAT_GameState.mapAndTime.playerIsAlive[player] = (short)won[player];
             DAT_GameState.mapAndTime.gameOver = TRUE;
             DAT_GameState.playerDataArray[player].gameEndState = 1;
-            DAT_GameState.mapAndTime.gameOverTime = timeGetTime();
+            DAT_GameState.mapAndTime.gameOverTime = OpenSHC::Util::Timing::currentTimeMs();
             DAT_GameCore.skipStoreSKMasters = 0;
             UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(UI::Enums::DEID_WIN_DEFEAT_WINDOW, 1);
             if (DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab == UI::Enums::BMTT_SOLDIERS

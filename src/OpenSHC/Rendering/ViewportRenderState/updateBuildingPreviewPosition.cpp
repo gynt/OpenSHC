@@ -1,5 +1,7 @@
 #include "../ViewportRenderState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/UI/BottomLeftTextDisplayState.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
@@ -170,7 +172,7 @@ namespace Rendering {
 
         if (this->viewportState.mouseRayUnitID != 0) {
             this->viewportState.mouseRayLastUnitID = this->viewportState.mouseRayUnitID;
-            this->viewportState.mouseRayLastUnitTime = timeGetTime();
+            this->viewportState.mouseRayLastUnitTime = OpenSHC::Util::Timing::currentTimeMs();
             if (DAT_UnitsState.units[this->viewportState.mouseRayUnitID].unitType == OpenSHC::Map::Units::UT_S_TOWER
                 && DAT_UnitsState.units[this->viewportState.mouseRayUnitID].state.siegeTower
                     == OpenSHC::Map::Units::States::USTW_DOCKED) {

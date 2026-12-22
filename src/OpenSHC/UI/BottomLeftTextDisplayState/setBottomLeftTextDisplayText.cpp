@@ -1,5 +1,7 @@
 #include "../BottomLeftTextDisplayState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnum.hpp"
@@ -67,7 +69,7 @@ namespace UI {
         this->displayedTextImportance = importanceUnk;
         if (displayDurationUnk != -1) {
             this->textMessageDuration = displayDurationUnk;
-            this->textMessageTime = timeGetTime();
+            this->textMessageTime = OpenSHC::Util::Timing::currentTimeMs();
         } else {
             this->textMessageDuration = 0;
         }

@@ -1,5 +1,7 @@
 #include "../LandscapeState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Map/LandscapeStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_00ed31a0.hpp"
@@ -19,7 +21,7 @@ namespace Map {
         BOOLEnum updateStages = FALSE;
         uint stageRng = 0;
         DAT_GameState.mapAndTime.burningTreeCount = 0;
-        DAT_00ed31a0 = timeGetTime();
+        DAT_00ed31a0 = OpenSHC::Util::Timing::currentTimeMs();
         if (DAT_GameState.gameTicksLoadBalancer % 10 == 8) {
             this->maxTreeCount = 0;
             for (DAT_CurrentTreeID = 1; (int)DAT_CurrentTreeID < 2000; DAT_CurrentTreeID += 1) {

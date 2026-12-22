@@ -1,5 +1,7 @@
 #include "../HistoricMissionSelect.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
@@ -26,7 +28,7 @@ namespace UI {
                 default: {
                     BOOL_CurrentMenuClickState = FALSE;
                     DAT_GameCore.missionNumber1to20 = INT_00b96100 - button - 1;
-                    DWORD const clickTime = timeGetTime();
+                    DWORD const clickTime = OpenSHC::Util::Timing::currentTimeMs();
                     if (DAT_GameCore.missionNumber1to20 != DAT_MenuTextInputState.lastClickedListIndex
                         || (int)(clickTime - DAT_MenuTextInputState.lastListClickTime) >= 500) {
                         DAT_MenuTextInputState.lastClickedListIndex = DAT_GameCore.missionNumber1to20;

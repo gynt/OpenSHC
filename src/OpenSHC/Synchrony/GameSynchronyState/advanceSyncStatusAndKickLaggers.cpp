@@ -1,5 +1,7 @@
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -18,7 +20,7 @@ namespace Synchrony {
         for (int _player = 1; _player < 9; ++_player) {
             if ((this->currentPlayerFullIDArray[_player] != -1) && (this->resyncStagePerPlayer[_player] != 2)) {
                 if (this->announcementReceivedBool) {
-                    if (timeGetTime() - this->announcementReceiveTime <= 45000) {
+                    if (OpenSHC::Util::Timing::currentTimeMs() - this->announcementReceiveTime <= 45000) {
                         return;
                     }
                     for (int _laggard = 1; _laggard < 9; ++_laggard) {
@@ -32,7 +34,7 @@ namespace Synchrony {
                     }
                     break;
                 }
-                if (timeGetTime() - this->announcementReceiveTime <= 60000) {
+                if (OpenSHC::Util::Timing::currentTimeMs() - this->announcementReceiveTime <= 60000) {
                     return;
                 }
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;

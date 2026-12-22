@@ -1,5 +1,7 @@
 #include "../MinimapViewState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 namespace OpenSHC {
 namespace UI {
 
@@ -11,7 +13,7 @@ namespace UI {
         }
         this->spawnMomentX[this->spawnMomentCount] = x;
         this->spawnMomentY[this->spawnMomentCount] = y;
-        this->spawnMoment[this->spawnMomentCount] = timeGetTime();
+        this->spawnMoment[this->spawnMomentCount] = OpenSHC::Util::Timing::currentTimeMs();
         this->spawnMomentCount++;
     }
 

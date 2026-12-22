@@ -1,5 +1,7 @@
 #include "../BuildingAndStatusMenu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Tutorial.func.hpp"
@@ -31,7 +33,7 @@ namespace UI {
             DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_CHANGE_RATIONS);
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].rationsSetting3 = rations;
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].timeTaxesOrRationsChange
-                = timeGetTime();
+                = OpenSHC::Util::Timing::currentTimeMs();
         }
 
     }

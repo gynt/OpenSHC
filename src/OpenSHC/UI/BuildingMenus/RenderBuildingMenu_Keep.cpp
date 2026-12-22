@@ -1,5 +1,7 @@
 #include "../BuildingMenus.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Synchrony/Commands.func.hpp"
@@ -46,7 +48,7 @@ namespace UI {
         // 2 seconds after a tax change StartScribeAnimationSequence gets 2 (bribe), 1 (low) or 3 (high taxes),
         // after 2.5 seconds the adviser names the new rate
         if (DAT_GameState.playerDataArray[playerID].timeTaxesOrRationsChange != 0) {
-            DWORD now = timeGetTime();
+            DWORD now = OpenSHC::Util::Timing::currentTimeMs();
             if (now - DAT_GameState.playerDataArray[playerID].timeTaxesOrRationsChange > 2000) {
                 int const taxes = DAT_GameState.playerDataArray[playerID].taxesSliderUI;
                 if (taxes < 3) {
@@ -57,7 +59,7 @@ namespace UI {
                     OpenSHC::UI::MenuItems::InGameMenu::StartScribeAnimationSequence(3);
                 }
             }
-            now = timeGetTime();
+            now = OpenSHC::Util::Timing::currentTimeMs();
             if (now - DAT_GameState.playerDataArray[playerID].timeTaxesOrRationsChange > 2500) {
                 int speech = DAT_GameState.playerDataArray[playerID].taxesSliderUI;
                 DAT_GameState.playerDataArray[playerID].timeTaxesOrRationsChange = 0;

@@ -1,5 +1,7 @@
 #include "../UnusedEconomicGametypeSelect.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
@@ -35,7 +37,7 @@ namespace UI {
                 int const buttonIndex = DAT_CurrentButtonGmDataIndex;
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 int frame
-                    = ((timeGetTime() - DAT_UIButtonDefinedData.ButtonGmDataArray[buttonIndex].animationStartTime_0x18)
+                    = ((OpenSHC::Util::Timing::currentTimeMs() - DAT_UIButtonDefinedData.ButtonGmDataArray[buttonIndex].animationStartTime_0x18)
                           / 100)
                     & 63;
                 if (frame >= 16) {

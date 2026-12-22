@@ -73,6 +73,9 @@
 #include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
 
+#include "OpenSHC/Game.mod.hpp"
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "shc/mod/registry.hpp"
 #include "OpenSHC/Globals/DAT_SFXState.hpp"
 #include "OpenSHC/Globals/DAT_ScrollingHandler.hpp"
@@ -219,7 +222,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     DAT_MinimapViewState.setTileColorsDependingOnMapSize(0, 100);
     DAT_MinimapViewState.setMapPropertyDependingOnMapSize(0, 100);
     DAT_ViewportRenderState.setViewportBasedOnMapSize();
-    TIME_Sum_1 = timeGetTime();
+    TIME_Sum_1 = OpenSHC::Util::Timing::currentTimeMs();
     TIME_2 = TIME_Sum_1;
     for (int messageIndex = 0; messageIndex < 17; messageIndex++) {
         FLAG_JokeAIMessageArray[messageIndex] = FALSE;
@@ -232,6 +235,8 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
             /*
               game loop start
              */
+            Game::mod::frameBegan.publish();
+
             tagMSG windowMessage;
             if (PeekMessageA(&windowMessage, NULL, 0, 0, 0)) {
                 if (!GetMessageA(&windowMessage, NULL, 0, 0))
@@ -263,7 +268,8 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                     DAT_GameSynchronyState.queueSynchronizedAutosaveProtocol();
                     DAT_GameCore.updateMenuRedrawCountdown();
                     if (DAT_GameCore.gameTicksThisLoop) {
-                        DAT_GameCore.timeBeforeRunningGameTicksThisLoop = timeGetTime();
+                        DAT_GameCore.timeBeforeRunningGameTicksThisLoop
+                            = OpenSHC::Util::Timing::currentTimeMs();
                     }
                     for (DAT_GameCore.performedGameTicksThisLoop = 0;
                         (int)DAT_GameCore.performedGameTicksThisLoop < (int)DAT_GameCore.gameTicksThisLoop;
@@ -274,6 +280,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                          */
 
                         DAT_GameState.processGameTick();
+                        Game::mod::tickEnded.publish();
                         DAT_GameSynchronyState.receiveAllTransmittedCommands();
                         DAT_BinkControlState.processBinkFrames();
                         OpenSHC::UI::MenuItems::TacticalPowerBar::TacticalPowersFill();
@@ -283,7 +290,8 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                     }
                     if (DAT_GameCore.gameTicksThisLoop) {
                         DAT_GameCore.averageTimePerGameTick
-                            = (timeGetTime() - DAT_GameCore.timeBeforeRunningGameTicksThisLoop)
+                            = (OpenSHC::Util::Timing::currentTimeMs()
+                                  - DAT_GameCore.timeBeforeRunningGameTicksThisLoop)
                             / DAT_GameCore.gameTicksThisLoop;
                     }
                     if (DAT_GameCore.getAreWeInAInGameMenu()) {
@@ -379,15 +387,15 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                     if (!DAT_GameCore.gamePausedLogical && !DAT_GameCore.isGameHaltingMenuOpen()
                         && DAT_GameCore.getAreWeInAInGameMenu()) {
                         if (TIME_ReceivedMessage_2) {
-                            int pausedDuration = timeGetTime() - TIME_ReceivedMessage_2;
+                            int pausedDuration = OpenSHC::Util::Timing::currentTimeMs() - TIME_ReceivedMessage_2;
                             TIME_ReceivedMessage_2 = 0;
                             DAT_GameCore.timeSum_2 += pausedDuration;
                         }
                     } else if (!TIME_ReceivedMessage_2) {
-                        TIME_ReceivedMessage_2 = timeGetTime();
+                        TIME_ReceivedMessage_2 = OpenSHC::Util::Timing::currentTimeMs();
                     }
                     if (TIME_ReceivedMessage_1) {
-                        int unfocusedDuration = timeGetTime() - TIME_ReceivedMessage_1;
+                        int unfocusedDuration = OpenSHC::Util::Timing::currentTimeMs() - TIME_ReceivedMessage_1;
                         TIME_ReceivedMessage_1 = 0;
                         TIME_Sum_1 += unfocusedDuration;
                     }
@@ -396,10 +404,10 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                     DAT_GameSynchronyState.receiveAllTransmittedCommands();
                     WaitMessage();
                     if (!TIME_ReceivedMessage_1) {
-                        TIME_ReceivedMessage_1 = timeGetTime();
+                        TIME_ReceivedMessage_1 = OpenSHC::Util::Timing::currentTimeMs();
                     }
                     if (!TIME_ReceivedMessage_2) {
-                        TIME_ReceivedMessage_2 = timeGetTime();
+                        TIME_ReceivedMessage_2 = OpenSHC::Util::Timing::currentTimeMs();
                     }
                 }
             }
@@ -416,6 +424,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
 
     // The modules stop here: every point goes back to its unsubscribed state before the game
     // tears down the subsystems a handler might still have reached into.
+    Game::mod::ended.publish();
     shc::mod::shutdown();
 
     if (timerResolutionSet == 1) {

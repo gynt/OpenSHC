@@ -1,5 +1,7 @@
 #include "../SoundSystem.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
@@ -41,11 +43,11 @@ namespace Audio {
                     }
                     if (DAT_TroopValueState.attackInfo.enemyUnitsInsideCastleCount != 0) {
                         DAT_TroopValueState.attackInfo.enemyUnitsInsideCastleCount = 0;
-                        if (90000 < timeGetTime()
+                        if (90000 < OpenSHC::Util::Timing::currentTimeMs()
                                 - DAT_SoundEffectsHelperData1.DAT_enemyInsideCastleSoundWarningCooldownTimer) {
                             /* the enemy are inside the castle! */
                             DAT_SFXState.playWAVSFX(s_General_Warning4_wav_005a6ccc);
-                            DAT_SoundEffectsHelperData1.DAT_enemyInsideCastleSoundWarningCooldownTimer = timeGetTime();
+                            DAT_SoundEffectsHelperData1.DAT_enemyInsideCastleSoundWarningCooldownTimer = OpenSHC::Util::Timing::currentTimeMs();
                         }
                     }
                 }
@@ -57,7 +59,7 @@ namespace Audio {
             }
             if (0 < this->playingMusicID && this->musicFadeState != 0) {
                 if (this->musicFadeState == 2) {
-                    unsigned int const transitionPercent = (timeGetTime() - this->musicFadeStartTime) / 10;
+                    unsigned int const transitionPercent = (OpenSHC::Util::Timing::currentTimeMs() - this->musicFadeStartTime) / 10;
                     if (transitionPercent >= 100) {
                         this->stopMusicPlayback();
                         this->playingMusicID = 0;
@@ -69,7 +71,7 @@ namespace Audio {
                     }
                 }
                 if (this->musicFadeState == 1) {
-                    unsigned int const transitionPercent = (timeGetTime() - this->musicFadeStartTime) / 200;
+                    unsigned int const transitionPercent = (OpenSHC::Util::Timing::currentTimeMs() - this->musicFadeStartTime) / 200;
                     if (transitionPercent >= 100) {
                         this->setStreamPlaybackVolume(enums::SND_STR_MUSIC, (100 * this->streamTargetVolume[0]) / 100);
                         this->musicFadeState = 0;
@@ -83,7 +85,7 @@ namespace Audio {
             if (this->pendingMusicID != this->playingMusicID && 0 < this->pendingMusicID) {
                 if (this->fadeInPendingMusic == 1) {
                     this->musicFadeState = 1;
-                    this->musicFadeStartTime = timeGetTime();
+                    this->musicFadeStartTime = OpenSHC::Util::Timing::currentTimeMs();
                     this->fadeInPendingMusic = 0;
                 }
                 if (DAT_SFXDefinedData.Pointers[this->pendingMusicID].isLooping) {
@@ -121,8 +123,8 @@ namespace Audio {
                     }
                     if (DAT_SoundEffectsHelperData1.SEC_Section1079.troopValueLevel != 0
                         && DAT_SoundEffectsHelperData1.SEC_Section1079.volumeLevel == 2
-                        && 30000 < timeGetTime() - DAT_SoundEffectsHelperData1.lastTroopValueCheckTime) {
-                        DAT_SoundEffectsHelperData1.lastTroopValueCheckTime = timeGetTime();
+                        && 30000 < OpenSHC::Util::Timing::currentTimeMs() - DAT_SoundEffectsHelperData1.lastTroopValueCheckTime) {
+                        DAT_SoundEffectsHelperData1.lastTroopValueCheckTime = OpenSHC::Util::Timing::currentTimeMs();
                         DAT_TroopValueState.recountTotalTroopValue();
 
                         int const currentPlayerTotalTroopValue
@@ -186,7 +188,7 @@ namespace Audio {
                 if (this->playingMusicID != 0) {
                     if (!this->isSampleOrStreamPlaying(enums::SND_STR_MUSIC)) {
                         if (9 < this->playingMusicID) {
-                            this->lastMusicChangeTime = timeGetTime();
+                            this->lastMusicChangeTime = OpenSHC::Util::Timing::currentTimeMs();
                         }
                         this->playingMusicID = 0;
                         this->pendingMusicID = 0;
@@ -196,13 +198,13 @@ namespace Audio {
                     }
                 }
                 if (this->lastMusicChangeTime == 0) {
-                    this->lastMusicChangeTime = timeGetTime();
+                    this->lastMusicChangeTime = OpenSHC::Util::Timing::currentTimeMs();
                 }
                 if (this->playingMusicID != 0) {
                     return;
                 }
 
-                if (timeGetTime() - this->lastMusicChangeTime
+                if (OpenSHC::Util::Timing::currentTimeMs() - this->lastMusicChangeTime
                     <= DAT_SFXDefinedData.MusicDelays[DAT_SoundEffectsHelperData1.musicDelayIndex]) {
                     return;
                 }
@@ -241,7 +243,7 @@ namespace Audio {
                     }
                     if (DAT_SoundEffectsHelperData1.SEC_Section1079.troopValueLevel != 0
                         && DAT_SoundEffectsHelperData1.SEC_Section1079.volumeLevel == 2
-                        && 30000 < timeGetTime() - DAT_SoundEffectsHelperData1.lastTroopValueCheckTime) {
+                        && 30000 < OpenSHC::Util::Timing::currentTimeMs() - DAT_SoundEffectsHelperData1.lastTroopValueCheckTime) {
                         SEC_RNG.nextRandomNumber1();
                         int const randomNumber = SEC_RNG.currentNumber1 % 3;
                         if (randomNumber == 0) {
@@ -261,7 +263,7 @@ namespace Audio {
                 if (this->playingMusicID != 0) {
                     if (!this->isSampleOrStreamPlaying(enums::SND_STR_MUSIC)) {
                         if (9 < this->playingMusicID) {
-                            this->lastMusicChangeTime = timeGetTime();
+                            this->lastMusicChangeTime = OpenSHC::Util::Timing::currentTimeMs();
                         }
                         this->playingMusicID = 0;
                         this->pendingMusicID = 0;
@@ -271,13 +273,13 @@ namespace Audio {
                     }
                 }
                 if (this->lastMusicChangeTime == 0) {
-                    this->lastMusicChangeTime = timeGetTime();
+                    this->lastMusicChangeTime = OpenSHC::Util::Timing::currentTimeMs();
                 }
                 if (this->playingMusicID != 0) {
                     return;
                 }
 
-                if (timeGetTime() - this->lastMusicChangeTime
+                if (OpenSHC::Util::Timing::currentTimeMs() - this->lastMusicChangeTime
                     <= DAT_SFXDefinedData.MusicDelays[DAT_SoundEffectsHelperData1.musicDelayIndex]) {
                     return;
                 }

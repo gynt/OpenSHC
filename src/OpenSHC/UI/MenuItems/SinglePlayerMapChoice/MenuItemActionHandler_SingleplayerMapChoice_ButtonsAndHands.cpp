@@ -1,5 +1,7 @@
 #include "../SinglePlayerMapChoice.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/UI/Actions.func.hpp"
@@ -40,7 +42,7 @@ namespace UI {
                 } else {
                     DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_CUSTOM_SCENARIOS, 10000);
                 }
-                DWORD_00b95b1c = timeGetTime();
+                DWORD_00b95b1c = OpenSHC::Util::Timing::currentTimeMs();
                 DAT_00b960dc = 1;
                 DAT_MouseState.resetMouseButtonStates();
                 return;

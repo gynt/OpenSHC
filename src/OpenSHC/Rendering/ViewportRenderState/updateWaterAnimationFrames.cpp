@@ -1,12 +1,14 @@
 #include "../ViewportRenderState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 namespace OpenSHC {
 namespace Rendering {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004E5A90
     void ViewportRenderState::updateWaterAnimationFrames()
     {
-        DWORD now = timeGetTime();
+        DWORD now = OpenSHC::Util::Timing::currentTimeMs();
 
         this->slowAnimationTicked = FALSE;
         if ((int)(now - this->slowAnimationPreviousTime) >= this->slowAnimationInterval) {

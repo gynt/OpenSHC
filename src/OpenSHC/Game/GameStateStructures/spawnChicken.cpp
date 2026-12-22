@@ -1,5 +1,7 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Game/GameStateStructures.mod.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
@@ -29,6 +31,12 @@ namespace Game {
             return;
         }
         if (DAT_GameCore.gameMode_2 == GM_SIEGE_THAT) {
+            return;
+        }
+        // citizens turns individual decorative units off. The gate is here rather than in
+        // spawnUnit because it is this cycle the module means: a chicken the player already has
+        // is not removed, it is simply not replaced.
+        if (mod::spawnCitizen.intercepted((int) Map::Units::UT_CHICKEN)) {
             return;
         }
         for (int playerID = 1; playerID < 9; ++playerID) {

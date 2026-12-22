@@ -1,5 +1,7 @@
 #include "../DisplayElements.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
@@ -96,9 +98,9 @@ namespace UI {
         }
         if (hoveredOwner != 0) {
             DAT_00df5530 = hoveredOwner;
-            INT_00df552c = timeGetTime();
+            INT_00df552c = OpenSHC::Util::Timing::currentTimeMs();
         } else if (DAT_00df5530 != 0) {
-            uint elapsed = timeGetTime() - INT_00df552c;
+            uint elapsed = OpenSHC::Util::Timing::currentTimeMs() - INT_00df552c;
             if (720 <= elapsed) {
                 DAT_00df5530 = 0;
             } else if (400 < elapsed) {

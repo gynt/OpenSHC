@@ -1,5 +1,7 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Game/GameStateStructures.mod.hpp"
+
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -74,8 +76,12 @@ namespace Game {
                         if (motherEntryY > 0) {
                             int motherTile
                                 = DAT_ViewportRenderState.translationMatrix[motherEntryY].addXgetTile + motherEntryX;
-                            int motherUnitID = DAT_UnitsState.spawnUnit(playerID, playerID, motherEntryX * 8,
-                                motherEntryY * 8, DAT_TileMapState.HeightLayer[motherTile], Map::Units::UT_MOTHER);
+                            int motherUnitID = 0;
+                            if (!mod::spawnCitizen.intercepted((int) Map::Units::UT_MOTHER)) {
+                                motherUnitID = DAT_UnitsState.spawnUnit(playerID, playerID, motherEntryX * 8,
+                                    motherEntryY * 8, DAT_TileMapState.HeightLayer[motherTile],
+                                    Map::Units::UT_MOTHER);
+                            }
                             if (motherUnitID != 0) {
                                 DAT_BuildingsState.buildings[buildingID].unitRefID = motherUnitID;
                                 DAT_BuildingsState.buildings[buildingID].unitRefUID
@@ -107,8 +113,12 @@ namespace Game {
                             if (childEntryY > 0) {
                                 int childTile
                                     = DAT_ViewportRenderState.translationMatrix[childEntryY].addXgetTile + childEntryX;
-                                int childUnitID = DAT_UnitsState.spawnUnit(playerID, playerID, childEntryX * 8,
-                                    childEntryY * 8, DAT_TileMapState.HeightLayer[childTile], Map::Units::UT_CHILD);
+                                int childUnitID = 0;
+                                if (!mod::spawnCitizen.intercepted((int) Map::Units::UT_CHILD)) {
+                                    childUnitID = DAT_UnitsState.spawnUnit(playerID, playerID, childEntryX * 8,
+                                        childEntryY * 8, DAT_TileMapState.HeightLayer[childTile],
+                                        Map::Units::UT_CHILD);
+                                }
                                 if (childUnitID != 0) {
                                     --spawnBudget;
                                     DAT_BuildingsState.buildings[buildingID]

@@ -1,5 +1,7 @@
 #include "../CrusadeMap.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/OS.func.hpp"
@@ -52,7 +54,7 @@ namespace UI {
                     // this call and the code after it are repeated in each trail's branch, for the match
                     DAT_GameCore.recomputeTrailMissionStartDates(1);
                     --DAT_SkirmishTrailRelated1;
-                    DWORD_00ed311c = timeGetTime();
+                    DWORD_00ed311c = OpenSHC::Util::Timing::currentTimeMs();
                     DAT_SFXState.setSoundWithVariation(258, 100);
                     return;
                 }
@@ -74,7 +76,7 @@ namespace UI {
                     ++DAT_GameCore.furthestWarchestTrailMission;
                     DAT_GameCore.recomputeTrailMissionStartDates(2);
                     --DAT_SkirmishTrailRelated1;
-                    DWORD_00ed311c = timeGetTime();
+                    DWORD_00ed311c = OpenSHC::Util::Timing::currentTimeMs();
                     DAT_SFXState.setSoundWithVariation(258, 100);
                     return;
                 }
@@ -95,7 +97,7 @@ namespace UI {
                     ++DAT_GameCore.furthestExtremeTrailMission;
                     DAT_GameCore.recomputeTrailMissionStartDates(3);
                     --DAT_SkirmishTrailRelated1;
-                    DWORD_00ed311c = timeGetTime();
+                    DWORD_00ed311c = OpenSHC::Util::Timing::currentTimeMs();
                     DAT_SFXState.setSoundWithVariation(258, 100);
                 }
                 return;
@@ -131,7 +133,7 @@ namespace UI {
                         if (clickX >= left && clickX <= left + 20 && clickY >= top && clickY <= top + 20) {
                             DAT_GameCore.skirmishTrailProgress = mission;
                             INT_00eb9b48 = 1;
-                            DWORD_00ed27a8 = timeGetTime();
+                            DWORD_00ed27a8 = OpenSHC::Util::Timing::currentTimeMs();
                             return;
                         }
                     }
@@ -146,7 +148,7 @@ namespace UI {
                         if (clickX >= left && clickX <= left + 20 && clickY >= top && clickY <= top + 20) {
                             DAT_GameCore.warchestTrailProgress = mission;
                             INT_00eb9b48 = 1;
-                            DWORD_00ed27a8 = timeGetTime();
+                            DWORD_00ed27a8 = OpenSHC::Util::Timing::currentTimeMs();
                             return;
                         }
                     }
@@ -161,7 +163,7 @@ namespace UI {
                         if (clickX >= left && clickX <= left + 20 && clickY >= top && clickY <= top + 20) {
                             DAT_GameCore.extremeTrailProgress = mission;
                             INT_00eb9b48 = 1;
-                            DWORD_00ed27a8 = timeGetTime();
+                            DWORD_00ed27a8 = OpenSHC::Util::Timing::currentTimeMs();
                             return;
                         }
                     }

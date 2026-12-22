@@ -1,5 +1,7 @@
 #include "../Timing.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_00df33ac.hpp"
@@ -29,7 +31,7 @@ namespace Util {
             }
             // Compared with 1, as the binary does, not tested for non-zero.
             if (DAT_HasNoQueryPerformanceFrequency == TRUE) {
-                now = timeGetTime();
+                now = OpenSHC::Util::Timing::currentTimeMs();
                 DAT_00df33ac = now;
             }
             if (now - TIME_PreviousQuery >= TIME_QueryMargin) {

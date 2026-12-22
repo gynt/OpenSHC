@@ -1,5 +1,7 @@
 #include "../Commands.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
@@ -45,7 +47,7 @@ namespace Synchrony {
             DAT_SoundSystemState.playSoundOnSpeechStream1(DAT_ResourceManager.getFileNameOfCurrentActiveResource(),
                 OpenSHC::Audio::MSS::FLAG_SOUND_UNINTERRUPTABLE | OpenSHC::Audio::MSS::FLAG_SOUND_INTERRUPT_CURRENT
                     | OpenSHC::Audio::MSS::FLAG_SOUND_LOWER_MUSIC_VOLUME | 1);
-            DAT_GameSynchronyState.kickedAtTime = timeGetTime();
+            DAT_GameSynchronyState.kickedAtTime = OpenSHC::Util::Timing::currentTimeMs();
             DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_MULTIPLAYER_END_OF_GAME;
             DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
             OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::MenuItemActionHandler_General_ConfirmationDialogAnswer(

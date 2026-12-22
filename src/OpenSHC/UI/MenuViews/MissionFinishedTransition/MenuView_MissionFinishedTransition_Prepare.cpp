@@ -1,5 +1,7 @@
 #include "../MissionFinishedTransition.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/Skirmish.func.hpp"
@@ -59,7 +61,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004E1B30
         void MissionFinishedTransition::MenuView_MissionFinishedTransition_Prepare()
         {
-            DAT_GameCore.gameDuration = timeGetTime() - DAT_GameCore.timeSum_2;
+            DAT_GameCore.gameDuration = OpenSHC::Util::Timing::currentTimeMs() - DAT_GameCore.timeSum_2;
             BOOLEnum_00ed279c = FALSE;
             DAT_FinalResultsOrderByColumn = 0;
             DAT_00eb9af8 = 0;

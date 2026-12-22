@@ -1,5 +1,7 @@
 #include "../CrusadeMap.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
@@ -51,10 +53,10 @@ namespace UI {
         {
             if (!(BOOLEnum_00ed313c & TRUE)) {
                 BOOLEnum_00ed313c |= TRUE;
-                DWORD_00ed3138 = timeGetTime();
+                DWORD_00ed3138 = OpenSHC::Util::Timing::currentTimeMs();
             }
-            DWORD const now = timeGetTime();
-            if (DWORD_00ed311c != 0 && timeGetTime() - DWORD_00ed311c > 1000) {
+            DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
+            if (DWORD_00ed311c != 0 && OpenSHC::Util::Timing::currentTimeMs() - DWORD_00ed311c > 1000) {
                 DWORD_00ed311c = 0;
                 // "Afraid?"
                 DAT_SFXState.playWAVSFX("ri_kick_player_01.wav");
@@ -62,7 +64,7 @@ namespace UI {
             int frame = (now - DWORD_00ed3138) / 50;
             if (frame > 15) {
                 frame = 0;
-                DWORD_00ed3138 = timeGetTime();
+                DWORD_00ed3138 = OpenSHC::Util::Timing::currentTimeMs();
             }
             // left uninitialised by the original when INT_00eb9b48 is negative
             int lordFrame;
@@ -70,7 +72,7 @@ namespace UI {
                 int index = (now - DWORD_00ed27a8) / 100;
                 if (index > 21) {
                     index = 0;
-                    DWORD_00ed27a8 = timeGetTime();
+                    DWORD_00ed27a8 = OpenSHC::Util::Timing::currentTimeMs();
                 }
                 lordFrame = DAT_MissionDefinedData.crusadeMapLordAnimationFrames[index];
             }
@@ -78,7 +80,7 @@ namespace UI {
                 lordFrame = (now - DWORD_00ed27a8) / 40;
                 if (lordFrame > 44) {
                     INT_00eb9b48 = 0;
-                    DWORD_00ed27a8 = timeGetTime();
+                    DWORD_00ed27a8 = OpenSHC::Util::Timing::currentTimeMs();
                     lordFrame = 36;
                 } else if (lordFrame > 36) {
                     lordFrame = 36;

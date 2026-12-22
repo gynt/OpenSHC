@@ -1,5 +1,7 @@
 #include "../Units.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
@@ -336,7 +338,7 @@ namespace Map {
             int const logic
                 = DAT_TileMapState.LogicLayer[DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile];
             // "Your gates are under attack" at most every 3 minutes
-            if (building != 0 && timeGetTime() - DWORD_00ee1044 > 180000
+            if (building != 0 && OpenSHC::Util::Timing::currentTimeMs() - DWORD_00ee1044 > 180000
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner != DAT_GameSynchronyState.currentPlayerSlotID
                 && DAT_BuildingsState.buildings[building].owner == DAT_GameSynchronyState.currentPlayerSlotID
                 && DAT_BuildingsState.buildings[building].logicalState != 0
@@ -348,7 +350,7 @@ namespace Map {
                 DAT_SFXState.playWAVSFX(
                     // "General_Warning6.wav"
                     s_General_Warning6_wav_005abe10);
-                DWORD_00ee1044 = timeGetTime();
+                DWORD_00ee1044 = OpenSHC::Util::Timing::currentTimeMs();
             }
             if (DAT_TileMapState.processDamageToBuildingWithoutUnit(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile,

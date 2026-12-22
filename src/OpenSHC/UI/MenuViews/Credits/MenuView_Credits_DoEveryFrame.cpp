@@ -1,5 +1,7 @@
 #include "../Credits.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Text/TextEditorState.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
@@ -32,7 +34,7 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x00426340
             void MenuView_Credits_DoEveryFrame()
             {
-                DWORD now = timeGetTime();
+                DWORD now = OpenSHC::Util::Timing::currentTimeMs();
                 if ((int)DAT_00b9610c > 0) {
                     int fade = (int)(now - INT_00b960d0) / 50;
                     DAT_TextEditorState.pendingCreditsFadeBorder = TRUE;
@@ -80,7 +82,7 @@ namespace UI {
                         (DAT_WindowAndDirectDraw.resolutionY - DAT_TextureRenderCoreObject.loadedGfxArray[0].height)
                             / 2);
                     if ((int)DAT_00b95b70 < 32) {
-                        timeGetTime();
+                        OpenSHC::Util::Timing::currentTimeMs();
                         if (INT_00b95954 == 0) {
                             DAT_PencilRenderCore.drawBlendedBlackBox(DAT_MenuHandlerState.x, DAT_MenuHandlerState.y,
                                 DAT_MenuHandlerState.x + 800, DAT_MenuHandlerState.y + 600, DAT_00b95b70);

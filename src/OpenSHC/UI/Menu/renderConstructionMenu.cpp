@@ -1,5 +1,7 @@
 #include "../Menu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/BottomLeftTextDisplayState.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
@@ -27,7 +29,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F64A0
     void Menu::renderConstructionMenu()
     {
-        DWORD const now = timeGetTime();
+        DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
         MenuItem* const item = this->hoveredItem;
         // the text's index is the low word of textMessageLookupIndex, read as a dword and masked, as the original does
         int const indexMask = 0xffff;

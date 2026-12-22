@@ -1,5 +1,7 @@
 #include "../Units.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
@@ -573,10 +575,10 @@ namespace Map {
             }
             // warn the player that the enemy fills their moat
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner != DAT_GameSynchronyState.currentPlayerSlotID
-                && timeGetTime() - DWORD_00ee1060 > 180000 && moatOwner == DAT_GameSynchronyState.currentPlayerSlotID) {
+                && OpenSHC::Util::Timing::currentTimeMs() - DWORD_00ee1060 > 180000 && moatOwner == DAT_GameSynchronyState.currentPlayerSlotID) {
                 // "General_Warning11.wav"
                 DAT_SFXState.playWAVSFX(s_General_Warning11_wav_005abe28);
-                DWORD_00ee1060 = timeGetTime();
+                DWORD_00ee1060 = OpenSHC::Util::Timing::currentTimeMs();
             }
             break;
         }

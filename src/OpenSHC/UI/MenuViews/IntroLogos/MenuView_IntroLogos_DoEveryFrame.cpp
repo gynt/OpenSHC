@@ -1,5 +1,7 @@
 #include "../IntroLogos.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
@@ -42,14 +44,14 @@ namespace UI {
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GAMEPLAY_ONLINE, 0), x,
                     y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_FFFFFF, 16, FALSE, 0);
             }
-            DWORD const currentTime = timeGetTime();
+            DWORD const currentTime = OpenSHC::Util::Timing::currentTimeMs();
             if (DAT_IntroTransitionStep == 0) {
                 // fade in
                 DAT_IntroBlendStrength = (int)(currentTime - DAT_IntroTimestamp) / 20;
                 if (DAT_IntroBlendStrength >= 32) {
                     DAT_IntroBlendStrength = 32;
                     DAT_IntroTransitionStep = 1;
-                    DAT_IntroTimestamp = timeGetTime();
+                    DAT_IntroTimestamp = OpenSHC::Util::Timing::currentTimeMs();
                 }
             } else if (DAT_IntroTransitionStep == 1) {
                 // hold: 2.5 seconds, the second logo 6
@@ -59,7 +61,7 @@ namespace UI {
                 }
                 if ((int)(currentTime - DAT_IntroTimestamp) > duration) {
                     DAT_IntroTransitionStep = 2;
-                    DAT_IntroTimestamp = timeGetTime();
+                    DAT_IntroTimestamp = OpenSHC::Util::Timing::currentTimeMs();
                 }
             } else if (DAT_IntroTransitionStep == 2) {
                 // fade out, then the next logo or the intro video
@@ -83,8 +85,8 @@ namespace UI {
             if (DAT_IntroBlendStrength >= 32) {
                 return;
             }
-            // the original calls timeGetTime() here and drops the result
-            timeGetTime();
+            // the original calls OpenSHC::Util::Timing::currentTimeMs() here and drops the result
+            OpenSHC::Util::Timing::currentTimeMs();
             DAT_PencilRenderCore.drawBlendedBlackBox(
                 0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY, DAT_IntroBlendStrength);
         }

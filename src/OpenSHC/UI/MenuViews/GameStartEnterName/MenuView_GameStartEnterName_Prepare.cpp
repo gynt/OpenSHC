@@ -3,6 +3,8 @@
 
 #include "../GameStartEnterName.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
@@ -64,7 +66,7 @@ namespace UI {
             // a name already entered: straight on to the main menu
             if (strlen(DAT_UserTextHandlerState.getTextArrayPointer(0)) != 0) {
                 DAT_GameCore.isNameEntryActive = TRUE;
-                DAT_GameCore.nameEntryStartTime = timeGetTime();
+                DAT_GameCore.nameEntryStartTime = OpenSHC::Util::Timing::currentTimeMs();
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);
                 DAT_GameCore.processMenuViewSwitch();
                 OpenSHC::UI::MenuViews::MainMenu::MenuView_MainMenu_Prepare();

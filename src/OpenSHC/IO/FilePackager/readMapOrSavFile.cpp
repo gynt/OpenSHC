@@ -1,5 +1,7 @@
 #include "../FilePackager.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Global.func.hpp"
@@ -289,7 +291,7 @@ namespace IO {
             }
         }
 
-        DAT_GameCore.timeSum_2 = timeGetTime() - DAT_GameCore.gameDuration;
+        DAT_GameCore.timeSum_2 = OpenSHC::Util::Timing::currentTimeMs() - DAT_GameCore.gameDuration;
         TIME_ReceivedMessage_2 = 0;
     }
 

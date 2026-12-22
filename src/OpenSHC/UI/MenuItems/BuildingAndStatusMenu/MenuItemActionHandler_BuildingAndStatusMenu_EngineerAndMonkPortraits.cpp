@@ -1,5 +1,7 @@
 #include "../BuildingAndStatusMenu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
@@ -47,7 +49,7 @@ namespace UI {
                     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::CheckIfEnoughGoldForLadderman();
                     DAT_SFXState.scheduleSFX(Audio::SFX::SEID_BUTTON_CLICK_01);
                     // The unit answers when it differs from the last one clicked, or 8 seconds after that.
-                    if (unitType != INT_00df3368 || timeGetTime() - DWORD_00df3364 > 8000) {
+                    if (unitType != INT_00df3368 || OpenSHC::Util::Timing::currentTimeMs() - DWORD_00df3364 > 8000) {
                         // One call per voice: choosing the file first loads it into a register instead.
                         if (unitType == Map::Units::UT_E_LADDER) {
                             // "ladder_s1.wav": "Okay, sir"
@@ -57,7 +59,7 @@ namespace UI {
                             DAT_SFXState.playWAVSFX(s_engineer_s2_wav_005a4a94);
                         }
                         INT_00df3368 = unitType;
-                        DWORD_00df3364 = timeGetTime();
+                        DWORD_00df3364 = OpenSHC::Util::Timing::currentTimeMs();
                     }
                     return;
                 }

@@ -1,5 +1,7 @@
 #include "../NewEventCondition.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/UI/MenuItems/EditScenario.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -317,7 +319,7 @@ namespace UI {
                 if (DAT_MenuModalComposition2.activeModalDialogID != UI::Enums::MMT_NONE) {
                     return;
                 }
-                if (timeGetTime() - DAT_UnknownTime_01 <= 1000 && DAT_UnknownTime_01 != 0) {
+                if (OpenSHC::Util::Timing::currentTimeMs() - DAT_UnknownTime_01 <= 1000 && DAT_UnknownTime_01 != 0) {
                     return;
                 }
                 DAT_UnknownTime_01 = 0;

@@ -1,5 +1,7 @@
 #include "../ScenarioDescription.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
@@ -111,7 +113,7 @@ namespace UI {
             INT_00ed27bc = 0;
             DAT_00ed2794 = 0;
             if (DAT_MenuView_TriggerPrepare != 2 && !DAT_GameCore.gameSuspended) {
-                DAT_00ed2794 = timeGetTime();
+                DAT_00ed2794 = OpenSHC::Util::Timing::currentTimeMs();
             }
             OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
         }

@@ -1,5 +1,7 @@
 #include "../BuildingAndStatusMenu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 
@@ -27,7 +29,7 @@ namespace UI {
         {
             BuildingType const _building = DAT_BuildingsState.getBuildingStorageTypeForResourceType(resource);
             int const _playerSlot = DAT_GameSynchronyState.currentPlayerSlotID;
-            DWORD const _currentTime = timeGetTime();
+            DWORD const _currentTime = OpenSHC::Util::Timing::currentTimeMs();
             DAT_GameState.playerDataArray[_playerSlot].timeStorageMarketFailState = _currentTime;
             if (state == SMFS_NO_STORAGE_BUILDING) {
                 if (_building == OpenSHC::Map::Buildings::BT_STOCKPILE) {

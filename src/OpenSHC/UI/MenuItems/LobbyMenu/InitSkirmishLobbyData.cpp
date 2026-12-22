@@ -1,5 +1,7 @@
 #include "../LobbyMenu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/AI/AIVState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
@@ -43,7 +45,7 @@ namespace UI {
             memset(DAT_MinimapViewState.loadedMiniMap, 0, sizeof(DAT_MinimapViewState.loadedMiniMap));
             DAT_ButtonBackgroundBlendStrength = 32;
             DAT_00b960dc = -3;
-            DWORD_00b95b1c = timeGetTime();
+            DWORD_00b95b1c = OpenSHC::Util::Timing::currentTimeMs();
             memset(
                 DAT_GameSynchronyState.playerPositionsArray, -10, sizeof(DAT_GameSynchronyState.playerPositionsArray));
             INT_00b95960 = -1;

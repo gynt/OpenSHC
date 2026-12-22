@@ -1,5 +1,7 @@
 #include "../SFXState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -16,10 +18,10 @@ namespace Audio {
             if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY) {
                 return;
             }
-            if (60000 <= timeGetTime() - DAT_SFX_Cooldown_WeAreUnderAttack) {
+            if (60000 <= OpenSHC::Util::Timing::currentTimeMs() - DAT_SFX_Cooldown_WeAreUnderAttack) {
                 DAT_SFXState.playWAVSFX(s_General_Warning10_wav_005a4dd8);
             }
-            DAT_SFX_Cooldown_WeAreUnderAttack = timeGetTime();
+            DAT_SFX_Cooldown_WeAreUnderAttack = OpenSHC::Util::Timing::currentTimeMs();
         }
 
     }

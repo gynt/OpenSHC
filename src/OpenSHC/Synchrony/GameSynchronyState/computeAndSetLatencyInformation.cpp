@@ -1,5 +1,7 @@
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -25,7 +27,7 @@ namespace Synchrony {
         }
         // The answer to this player's ping: half the round trip in map ticks and in milliseconds.
         uint const player = this->translateMultiplayerIDsIntoPlayerIDs(this->DPLAYX_ReceivedPlayerID);
-        this->connectionLagInfoArray[player].time = timeGetTime();
+        this->connectionLagInfoArray[player].time = OpenSHC::Util::Timing::currentTimeMs();
         if (this->connectionLagInfoArray[player].counter
             != this->DPLAY_ReceiveData.prefixedPacket.packet.commandProtocol) {
             return;
@@ -33,7 +35,7 @@ namespace Synchrony {
         this->connectionLagInfoArray[player].subtractedMapTicks
             = (int)(DAT_GameCore.mapTimeInTicks - this->connectionLagInfoArray[player].mapTimeInTicks) / 2;
         this->connectionLagInfoArray[player].subtractedTime
-            = (timeGetTime() - this->connectionLagInfoArray[player].now) / 2;
+            = (OpenSHC::Util::Timing::currentTimeMs() - this->connectionLagInfoArray[player].now) / 2;
         if (!DAT_GameCore.getAreWeInAInGameMenu()) {
             return;
         }

@@ -2,6 +2,8 @@
 
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
@@ -25,7 +27,7 @@ namespace Synchrony {
             && this->isHost && this->skirmishAutoSaveEveryMinutes && this->timeSkirmishGameStart) {
             BOOLEnum _inGameMenu = DAT_GameCore.getAreWeInAInGameMenu();
             if (_inGameMenu && !this->syncStatus && !this->isSaveInProgress) {
-                DWORD _now = timeGetTime();
+                DWORD _now = OpenSHC::Util::Timing::currentTimeMs();
                 int _elapsed = _now - this->timeSkirmishGameStart;
                 if (_elapsed > this->skirmishAutoSaveEveryMinutes * 60000) {
                     this->lastAutoSaveTime = _now;

@@ -1,5 +1,7 @@
 #include "../BinkControlClass.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
@@ -27,7 +29,7 @@ namespace Rendering {
                 if (this->soundStreamIndex[binkObjIndex] != OpenSHC::Audio::MSS::enums::SND_STR_MUSIC) {
                     if (!DAT_SoundSystemState.isSampleOrStreamPlaying(
                             (SHC_SoundStream)this->soundStreamIndex[binkObjIndex])
-                        || timeGetTime() - this->startTime[binkObjIndex] > 20000) {
+                        || OpenSHC::Util::Timing::currentTimeMs() - this->startTime[binkObjIndex] > 20000) {
                         this->soundStreamIndex[binkObjIndex] = OpenSHC::Audio::MSS::enums::SND_STR_MUSIC;
                     }
                 }

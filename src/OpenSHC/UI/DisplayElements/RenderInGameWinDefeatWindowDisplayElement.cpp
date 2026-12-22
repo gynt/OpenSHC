@@ -1,5 +1,7 @@
 #include "../DisplayElements.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
@@ -29,7 +31,7 @@ namespace UI {
         char unused[8];
         char* unusedPointer = unused;
         // eight seconds after the game is over, on to the next screen
-        if (8000 < timeGetTime() - DAT_GameState.mapAndTime.gameOverTime) {
+        if (8000 < OpenSHC::Util::Timing::currentTimeMs() - DAT_GameState.mapAndTime.gameOverTime) {
             if (DAT_GameState.mapAndTime.playerIsAlive[DAT_GameSynchronyState.currentPlayerSlotID] != 0) {
                 DAT_GameCore.isVictoryPending = 0;
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);

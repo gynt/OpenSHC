@@ -1,5 +1,7 @@
 #include "../Units.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
@@ -21,9 +23,9 @@ namespace Map {
         // guard of the function-local static holding the last warning time
         if (!(BOOLEnum_00ee0fe0 & TRUE)) {
             BOOLEnum_00ee0fe0 |= TRUE;
-            DWORD_00ee0fdc = timeGetTime() - 60000;
+            DWORD_00ee0fdc = OpenSHC::Util::Timing::currentTimeMs() - 60000;
         }
-        if (timeGetTime() - DWORD_00ee0fdc <= 60000) {
+        if (OpenSHC::Util::Timing::currentTimeMs() - DWORD_00ee0fdc <= 60000) {
             return;
         }
         int const currentPlayer = DAT_GameSynchronyState.currentPlayerSlotID;
@@ -33,7 +35,7 @@ namespace Map {
                 && DAT_BuildingsState.buildings[buildingID].owner == currentPlayer) {
                 // "The armory is full my lord"
                 DAT_SFXState.playWAVSFX(s_placement_warning12_wav_005abc08);
-                DWORD_00ee0fdc = timeGetTime() - SEC_RNG.currentNumber2 % 5000;
+                DWORD_00ee0fdc = OpenSHC::Util::Timing::currentTimeMs() - SEC_RNG.currentNumber2 % 5000;
                 return;
             }
         }

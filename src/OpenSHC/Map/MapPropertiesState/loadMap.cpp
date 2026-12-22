@@ -1,5 +1,7 @@
 #include "../MapPropertiesState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
@@ -215,7 +217,7 @@ namespace Map {
         DAT_GameCore.spearProducible_logic = DAT_MapPropertiesState.SEC_SpearProducible_save;
         DAT_GameCore.swordProducible_logic = DAT_MapPropertiesState.SEC_SwordProducible_save;
         DAT_GameCore.maceProducible_logic = DAT_MapPropertiesState.SEC_MaceProducible_save;
-        DAT_GameCore.timeSum_2 = timeGetTime();
+        DAT_GameCore.timeSum_2 = OpenSHC::Util::Timing::currentTimeMs();
         DAT_GameCore.gameDuration = 0;
         TIME_ReceivedMessage_2 = 0;
     }

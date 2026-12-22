@@ -1,5 +1,7 @@
 #include "../Commands.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
@@ -103,10 +105,10 @@ namespace Synchrony {
         DAT_WildlifeState.updateSection1034Info();
         DAT_WildlifeState.updateNofFpoints();
         if (DAT_GameSynchronyState.isHost) {
-            DAT_GameSynchronyState.announcementReceiveTime = timeGetTime();
+            DAT_GameSynchronyState.announcementReceiveTime = OpenSHC::Util::Timing::currentTimeMs();
             DAT_GameSynchronyState.announcementReceivedBool = FALSE;
         }
-        DAT_GameSynchronyState.timeSkirmishGameStart = timeGetTime();
+        DAT_GameSynchronyState.timeSkirmishGameStart = OpenSHC::Util::Timing::currentTimeMs();
         DAT_GameSynchronyState.recomputeHashesAndSendResync(1);
         DAT_GameSynchronyState.DAT_HashCountdown = 1;
         for (int player = 0; player < countof(DAT_GameSynchronyState.DAT_PlayerMatchTimes); ++player) {

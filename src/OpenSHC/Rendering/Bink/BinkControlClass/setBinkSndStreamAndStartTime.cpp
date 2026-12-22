@@ -1,5 +1,7 @@
 #include "../BinkControlClass.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -16,7 +18,7 @@ namespace Rendering {
         {
             if ((DAT_SoundSystemState.isWaveOutOpen) && (DAT_SoundSystemState.isSoundEnabled != 0)) {
                 this->soundStreamIndex[binkObjIndex] = soundStreamIndexUnk;
-                this->startTime[binkObjIndex] = timeGetTime();
+                this->startTime[binkObjIndex] = OpenSHC::Util::Timing::currentTimeMs();
             }
         }
 

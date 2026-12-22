@@ -1,5 +1,7 @@
 #include "../MenuItem.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
@@ -51,7 +53,7 @@ namespace UI {
             return 0;
         }
         if (this->clicked
-            && (int)(timeGetTime() - this->secondItemTypeData.buttonState.clickTimestamp_0x4)
+            && (int)(OpenSHC::Util::Timing::currentTimeMs() - this->secondItemTypeData.buttonState.clickTimestamp_0x4)
                 > this->menuPointer->clickHighlightDuration) {
             this->clicked = 0;
         }
@@ -95,7 +97,7 @@ namespace UI {
             this->hovering = 1;
             if (type == OpenSHC::UI::Enums::MIT_RIGHT_CLICK_BUTTON) {
                 if (DAT_MouseState.rightClickStart) {
-                    DWORD const now = timeGetTime();
+                    DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
                     this->secondItemTypeData.buttonState.clickTimestamp_0x4 = now;
                     this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0 = now;
                     this->clicked = 1;
@@ -108,7 +110,7 @@ namespace UI {
                 return 0;
             }
             if (DAT_MouseState.leftClickStart) {
-                DWORD const now = timeGetTime();
+                DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
                 this->secondItemTypeData.buttonState.clickTimestamp_0x4 = now;
                 this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0 = now;
                 this->clicked = 1;
@@ -119,7 +121,7 @@ namespace UI {
                 return DAT_StopHandlingMenuItems;
             }
             if (DAT_MouseState.leftClickState && type == ((MenuItemType)2)) {
-                DWORD const now = timeGetTime();
+                DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
                 this->secondItemTypeData.buttonState.clickTimestamp_0x4 = now;
                 int const elapsed = now - this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0;
                 this->clicked = 1;
@@ -145,7 +147,7 @@ namespace UI {
                 return DAT_StopHandlingMenuItems;
             }
             if (DAT_MouseState.draggingStopped && type == ((MenuItemType)10)) {
-                DWORD const now = timeGetTime();
+                DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
                 this->secondItemTypeData.buttonState.clickTimestamp_0x4 = now;
                 this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0 = now;
                 this->clicked = 1;
@@ -167,7 +169,7 @@ namespace UI {
             } else {
                 return 0;
             }
-            DWORD const now = timeGetTime();
+            DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
             this->secondItemTypeData.buttonState.clickTimestamp_0x4 = now;
             this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0 = now;
             this->clicked = 1;

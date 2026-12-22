@@ -3,6 +3,8 @@
 
 #include "../SingleplayerMapChoice.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
@@ -45,13 +47,13 @@ namespace UI {
                 if (DAT_00b960dc != 0) {
                     DAT_GameCore.isMenuFading = 1;
                     if ((int)DAT_00b960dc < 0) {
-                        DAT_ButtonBackgroundBlendStrength -= (timeGetTime() - DWORD_00b95b1c) / 40;
+                        DAT_ButtonBackgroundBlendStrength -= (OpenSHC::Util::Timing::currentTimeMs() - DWORD_00b95b1c) / 40;
                         if (DAT_ButtonBackgroundBlendStrength <= 0) {
                             DAT_ButtonBackgroundBlendStrength = 0;
                             DAT_00b960dc = 0;
                         }
                     } else {
-                        DAT_ButtonBackgroundBlendStrength += (timeGetTime() - DWORD_00b95b1c) / 40;
+                        DAT_ButtonBackgroundBlendStrength += (OpenSHC::Util::Timing::currentTimeMs() - DWORD_00b95b1c) / 40;
                         if (DAT_ButtonBackgroundBlendStrength >= 32) {
                             DAT_ButtonBackgroundBlendStrength = 32;
                             DAT_GameCore.menuSwitchDelay = 0;
@@ -133,7 +135,7 @@ namespace UI {
                         DAT_GameSynchronyState.skirmishRelated1 = 1;
                         DAT_GameCore.standaloneFilename[0] = '\0';
                     }
-                    DWORD_00b95b1c = timeGetTime();
+                    DWORD_00b95b1c = OpenSHC::Util::Timing::currentTimeMs();
                 }
 
                 // the map table's box, narrower for sieges

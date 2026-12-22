@@ -1,5 +1,7 @@
 #include "../DisplayElements.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementPositionModifier.hpp"
@@ -18,7 +20,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004AF700
         void RenderActiveDisplayElements()
         {
-            DWORD const now = timeGetTime();
+            DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
             for (DisplayElement* displayElement = DAT_PointerToDisplayElementStackTop; displayElement != NULL;
                 displayElement = displayElement->nextDisplayElement_0x20) {
                 if (displayElement->elementState_0xc == 0) {

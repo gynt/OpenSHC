@@ -1,5 +1,7 @@
 #include "../ScrollingHandler.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/ScrollDirection.hpp"
 #include "OpenSHC/UI/ScrollSpeed.hpp"
@@ -61,7 +63,7 @@ namespace UI {
         // no direction: back to the minimum distance; the stop time and the scrolling time are both now
         if (!this->isScrolling_0x0) {
             this->scrollDistanceBase = this->scrollDistanceMin;
-            DWORD const now = timeGetTime();
+            DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
             this->scrollDown = FALSE;
             this->scrollUp = FALSE;
             this->scrollRight = FALSE;
@@ -82,7 +84,7 @@ namespace UI {
             break;
         }
         // the longer the scrolling lasts, the further a step goes, up to the maximum
-        this->timeScrolling_0x44 = timeGetTime() - this->timeOfLastNotScroll_0x40;
+        this->timeScrolling_0x44 = OpenSHC::Util::Timing::currentTimeMs() - this->timeOfLastNotScroll_0x40;
         this->scrollDistanceBase = this->timeScrolling_0x44 / interval;
         if (this->scrollDistanceBase > maxDistance) {
             this->scrollDistanceBase = maxDistance;

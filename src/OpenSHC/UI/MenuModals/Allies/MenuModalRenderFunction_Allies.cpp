@@ -1,5 +1,7 @@
 #include "../Allies.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/Skirmish.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/MenuItems/Allies.func.hpp"
@@ -20,7 +22,7 @@ namespace UI {
         void Allies::MenuModalRenderFunction_Allies(int x, int y, int width, int height)
         {
             OpenSHC::UI::MenuItems::Allies::RecalculateAllies();
-            DWORD const now = timeGetTime();
+            DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
             if (500 < now - DAT_Time_Allies1) {
                 DAT_Time_Allies1 = now;
                 ++DAT_00df42b0;

@@ -1,5 +1,7 @@
 #include "../IntroLogos.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -25,7 +27,7 @@ namespace UI {
                 DAT_TextureRenderCoreObject.loadGfxFile(s_logo2_tgx_005a1f68);
             }
             DAT_IntroBlendStrength = 0;
-            DAT_IntroTimestamp = timeGetTime();
+            DAT_IntroTimestamp = OpenSHC::Util::Timing::currentTimeMs();
         }
 
     }

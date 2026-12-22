@@ -1,5 +1,7 @@
 #include "../GameLost.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Game/Skirmish.func.hpp"
@@ -57,8 +59,8 @@ namespace UI {
                     && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER
                     && DAT_BinkControlState.holdingLastFrame[0] != 0) {
                     if (DWORD_00ed27b4 == 0) {
-                        DWORD_00ed27b4 = timeGetTime();
-                    } else if (timeGetTime() - DWORD_00ed27b4 > 5000) {
+                        DWORD_00ed27b4 = OpenSHC::Util::Timing::currentTimeMs();
+                    } else if (OpenSHC::Util::Timing::currentTimeMs() - DWORD_00ed27b4 > 5000) {
                         timedOut = TRUE;
                     }
                 }

@@ -1,5 +1,7 @@
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/DirectPlay/EnumSessionsFlagsEnum.hpp"
@@ -15,7 +17,7 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x00487390
     void GameSynchronyState::restartDPlaySessionEnumeration(BOOLEnum respectTimeout)
     {
-        DWORD const now = timeGetTime();
+        DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
         GUID selectedSession = GUID_NULL;
         this->fetchSessionGUID(&selectedSession);
         // With respectTimeout, the sessions are enumerated again at most every 3 seconds. It is compared with TRUE,
@@ -37,7 +39,7 @@ namespace Synchrony {
         }
         this->isEnumeratingSessions = false;
         this->resolveEqualEntries(&selectedSession);
-        TIME_EnumerateSessionsMoment = timeGetTime();
+        TIME_EnumerateSessionsMoment = OpenSHC::Util::Timing::currentTimeMs();
     }
 
 }

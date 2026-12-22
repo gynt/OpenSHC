@@ -1,5 +1,7 @@
 #include "../UnusedDemoBuyItScreen.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
@@ -27,7 +29,7 @@ namespace UI {
             DAT_TextureRenderCoreObject.loadGfxFile(s_demo_buy_it_screen_tgx_005a20f8);
             DAT_PencilRenderCore.drawColorBox(
                 0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
-            INT_00b95b34 = timeGetTime();
+            INT_00b95b34 = OpenSHC::Util::Timing::currentTimeMs();
             INT_00b960e0 = 0;
             if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
                 INT_00b960e0 = 24;

@@ -1,5 +1,7 @@
 #include "../Commands.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -19,7 +21,7 @@ namespace Synchrony {
         if ((DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_EXECUTE)
             && (DAT_GameSynchronyState.isHost)) {
             DAT_GameSynchronyState.announcementReceivedByPlayer[DAT_GameSynchronyState.protocolInvokerPlayerID] = 1;
-            DAT_GameSynchronyState.announcementReceiveTime = timeGetTime();
+            DAT_GameSynchronyState.announcementReceiveTime = OpenSHC::Util::Timing::currentTimeMs();
             DAT_GameSynchronyState.announcementReceivedBool = TRUE;
         }
     }

@@ -1,5 +1,7 @@
 #include "../Units.func.hpp"
 
+#include "OpenSHC/Map/Units/UnitsState.mod.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
@@ -201,18 +203,26 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
                 }
             } else {
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementRunUpTime != 0
+                bool charging = !(DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementRunUpTime != 0
                     || DAT_UnitsState.units[DAT_CurrentUnitSlotID].chasedEnemyUnitID == 0
                         && (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isMatchingSpeed != false
                             || DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
                                     > OpenSHC::Map::Units::CEDI_MELEE_ENGAGE
-                                && DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY)) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
-                } else {
+                                && DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY));
+                    // running-units: whether this unit closes at a run. The original decides it
+                    // per unit type in that type's own update function, which is why UCP3 needs a
+                    // separate detour for each; here each of those decisions offers the same point
+                    // the answer it arrived at, and the module answers once for all of them.
+                charging = mod::unitShouldRun.decide(charging,
+                    (int) DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitType, (int) DAT_CurrentUnitSlotID,
+                    (int) DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner);
+                if (charging) {
                     // charging
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
+                } else {
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
                 }
             }
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {

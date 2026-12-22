@@ -1,5 +1,7 @@
 #include "../LobbyMenu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
@@ -87,7 +89,7 @@ namespace UI {
             DAT_UserTextHandlerState.allowUserTextInput = 0;
             DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_CHAT_MESSAGE);
             DAT_UserTextHandlerState.clearTextAndCursor();
-            INT_00b960fc = timeGetTime();
+            INT_00b960fc = OpenSHC::Util::Timing::currentTimeMs();
             INT_00b95f6c = 0;
             INT_00b960f0 = INT_00b960fc;
         }

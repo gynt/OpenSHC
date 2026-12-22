@@ -1,5 +1,7 @@
 #include "../SingleplayerMapChoice.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
@@ -61,7 +63,7 @@ namespace UI {
             }
             DAT_ButtonBackgroundBlendStrength = 32;
             DAT_00b960dc = -3;
-            DWORD_00b95b1c = timeGetTime();
+            DWORD_00b95b1c = OpenSHC::Util::Timing::currentTimeMs();
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             if ((int)DAT_MapMissionType < 2) {
                 // "frontend_economics2.tgx"

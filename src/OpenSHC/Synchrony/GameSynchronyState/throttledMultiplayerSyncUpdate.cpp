@@ -1,5 +1,7 @@
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameMode.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -16,7 +18,7 @@ namespace Synchrony {
             || DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
             return;
         }
-        DWORD const now = timeGetTime();
+        DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
         if (now - this->lastCommandReceiveTime > 10) {
             this->lastCommandReceiveTime = now;
             this->sendPeriodicSyncMessages();

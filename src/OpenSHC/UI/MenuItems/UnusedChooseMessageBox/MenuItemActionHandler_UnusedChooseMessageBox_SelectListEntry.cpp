@@ -1,5 +1,7 @@
 #include "../UnusedChooseMessageBox.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Globals/DAT_MapPropertiesState.hpp"
 
 namespace OpenSHC {
@@ -9,7 +11,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004BF720
         void UnusedChooseMessageBox::MenuItemActionHandler_UnusedChooseMessageBox_SelectListEntry(int row)
         {
-            DWORD const currentTime = timeGetTime();
+            DWORD const currentTime = OpenSHC::Util::Timing::currentTimeMs();
             int const absoluteIndex = DAT_MapPropertiesState.offset + row;
             if (absoluteIndex < (int)DAT_MapPropertiesState.total) {
                 DAT_MapPropertiesState.indexStored = row;

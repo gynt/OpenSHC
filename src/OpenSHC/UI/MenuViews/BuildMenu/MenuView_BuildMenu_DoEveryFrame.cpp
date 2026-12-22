@@ -1,5 +1,7 @@
 #include "../BuildMenu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
@@ -71,7 +73,7 @@ namespace UI {
             if (DAT_GameCore.isVictoryPending != 0) {
                 DAT_GameCore.isVictoryPending = 0;
                 DAT_GameState.mapAndTime.gameOver = TRUE;
-                DAT_GameState.mapAndTime.gameOverTime = timeGetTime() - 6000;
+                DAT_GameState.mapAndTime.gameOverTime = OpenSHC::Util::Timing::currentTimeMs() - 6000;
                 DAT_GameState.mapAndTime.playerIsAlive[DAT_GameSynchronyState.currentPlayerSlotID] = 1;
                 DAT_GameCore.skipStoreSKMasters = 1;
                 OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(

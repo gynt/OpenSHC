@@ -3,6 +3,8 @@
 
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/OS.func.hpp"
@@ -24,7 +26,7 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x00490690
     void GameSynchronyState::receiveAllTransmittedCommands()
     {
-        this->lastCommandReceiveTime = timeGetTime();
+        this->lastCommandReceiveTime = OpenSHC::Util::Timing::currentTimeMs();
         // Reads every packet DirectPlay has queued, until there is none left.
         while (this->currentGameMode != Game::GM_SOLITARY) {
             if (this->currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER || this->DPLAYX_4A == NULL) {
@@ -63,7 +65,7 @@ namespace Synchrony {
                     // instance is needed for the match.
                     DAT_GameSynchronyState.isHost = TRUE;
                     this->DAT_HashCountdown = 2;
-                    this->timeSkirmishGameStart = timeGetTime();
+                    this->timeSkirmishGameStart = OpenSHC::Util::Timing::currentTimeMs();
                     for (int player = 0; player < 9; ++player) {
                         this->HASH_HashTotal[player] = 0;
                         this->DAT_PlayerMatchTimes[player] = 0;

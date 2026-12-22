@@ -1,5 +1,9 @@
 #include "../Units.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
+#include "OpenSHC/Map/Units/UnitsState.mod.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
@@ -226,9 +230,9 @@ namespace Map {
                     && DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumberHasJustIncremented
                     && DAT_UnitsState.findAndDestroyAdjacentEnemyLadder(DAT_CurrentUnitSlotID, 0) == 1
                     && DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner == DAT_GameSynchronyState.currentPlayerSlotID
-                    && timeGetTime() - DWORD_00ee1054 > 4000) {
+                    && OpenSHC::Util::Timing::currentTimeMs() - DWORD_00ee1054 > 4000) {
                     DAT_SFXState.playUnitSpeech(OpenSHC::Map::Units::UT_E_SPEAR, 33);
-                    DWORD_00ee1054 = timeGetTime();
+                    DWORD_00ee1054 = OpenSHC::Util::Timing::currentTimeMs();
                 }
                 if (DAT_UnitHasBecomeIdle != 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
@@ -254,14 +258,23 @@ namespace Map {
                 } else {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
                 }
-            } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementRunUpTime == 0
-                && DAT_UnitsState.units[DAT_CurrentUnitSlotID].chasedEnemyUnitID != 0) {
-                // charging
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
             } else {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
+                bool charging = DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementRunUpTime == 0
+                    && DAT_UnitsState.units[DAT_CurrentUnitSlotID].chasedEnemyUnitID != 0;
+                // running-units: whether this unit closes at a run. The original decides it
+                // per unit type in that type's own update function, which is why UCP3 needs a
+                // separate detour for each; here each of those decisions offers the same point
+                // the answer it arrived at, and the module answers once for all of them.
+                charging = mod::unitShouldRun.decide(charging,
+                    (int) DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitType, (int) DAT_CurrentUnitSlotID,
+                    (int) owner);
+                if (charging) {
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
+                } else {
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
+                }
             }
             if (!DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 return;
@@ -680,10 +693,10 @@ namespace Map {
             }
             // warn the player that the enemy fills their moat
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner != DAT_GameSynchronyState.currentPlayerSlotID
-                && timeGetTime() - DWORD_00ee1050 > 180000 && moatOwner == DAT_GameSynchronyState.currentPlayerSlotID) {
+                && OpenSHC::Util::Timing::currentTimeMs() - DWORD_00ee1050 > 180000 && moatOwner == DAT_GameSynchronyState.currentPlayerSlotID) {
                 // "General_Warning11.wav"
                 DAT_SFXState.playWAVSFX(s_General_Warning11_wav_005abe28);
-                DWORD_00ee1050 = timeGetTime();
+                DWORD_00ee1050 = OpenSHC::Util::Timing::currentTimeMs();
             }
             return;
         }

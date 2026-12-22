@@ -3,6 +3,8 @@
 
 #include "../LobbyMenu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
@@ -53,7 +55,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004482F0
         void LobbyMenu::MenuView_LobbyMenu_DoEveryFrame()
         {
-            int const now = timeGetTime();
+            int const now = OpenSHC::Util::Timing::currentTimeMs();
             DAT_TextureRenderCoreObject.drawGfxOnFlaggedSurface(0,
                 (DAT_WindowAndDirectDraw.resolutionX - DAT_TextureRenderCoreObject.loadedGfxArray[0].width) / 2,
                 (DAT_WindowAndDirectDraw.resolutionY - DAT_TextureRenderCoreObject.loadedGfxArray[0].height) / 2);
@@ -300,7 +302,7 @@ namespace UI {
                         DAT_MenuModalComposition1.activeModalDialogID = openDialog;
                     }
                     DAT_GameSynchronyState.skirmishRelated1 = -1;
-                    DWORD_00b95b1c = timeGetTime();
+                    DWORD_00b95b1c = OpenSHC::Util::Timing::currentTimeMs();
                 }
 
                 if (DAT_GameSynchronyState.mapExistenceAckCountdown != 0) {

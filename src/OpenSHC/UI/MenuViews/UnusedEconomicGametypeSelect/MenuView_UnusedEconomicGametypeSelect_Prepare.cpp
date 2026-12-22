@@ -1,5 +1,7 @@
 #include "../UnusedEconomicGametypeSelect.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -22,7 +24,7 @@ namespace UI {
             // "frontend_economics2.tgx"
             DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_economics2_tgx_005a203c);
             OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
-            DWORD const now = timeGetTime();
+            DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
             // this menu's three buttons start their animation 1600 ms apart
             for (int i = 0; i < 3; ++i) {
                 DAT_UIButtonDefinedData.ButtonGmDataArray[360 + i].animationStartTime_0x18 = now - (3 - i) * 1600;

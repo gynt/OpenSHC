@@ -1,5 +1,7 @@
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Synchrony/GameSynchronyState.mod.hpp"
+
 #include "OpenSHC/Game/GameMode.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -58,13 +60,18 @@ namespace Synchrony {
                 }
             }
         }
+        // The milliseconds in a second, which the original has as `mov eax, 1000` in five
+        // places here. timeprovider changes it to stretch or compress game time - a recorder
+        // replaying at ten times speed sets it to 100 - and UCP3 has to find and rewrite each
+        // of the five immediates to do the same thing.
+        int const msPerSecond = mod::millisecondsPerSecond;
         int tickDuration;
         if (DAT_GameCore.gameSpeedMultiplicator < 0) {
-            tickDuration = -1000 / gameSpeed * DAT_GameCore.gameSpeedMultiplicator;
+            tickDuration = -msPerSecond / gameSpeed * DAT_GameCore.gameSpeedMultiplicator;
         } else if (DAT_GameCore.gameSpeedMultiplicator > 1) {
-            tickDuration = 1000 / gameSpeed / DAT_GameCore.gameSpeedMultiplicator;
+            tickDuration = msPerSecond / gameSpeed / DAT_GameCore.gameSpeedMultiplicator;
         } else {
-            tickDuration = 1000 / gameSpeed;
+            tickDuration = msPerSecond / gameSpeed;
         }
         DAT_MillisecCarry += DAT_GameLoopStopwatch.duration_0x0 - tickDuration;
         int const millisecCarry = DAT_MillisecCarry;
@@ -77,13 +84,13 @@ namespace Synchrony {
         } else {
             // Execute game ticks
             if (DAT_GameCore.averageTimePerGameTick > tickDuration && millisecCarry >= tickDuration * 2
-                && tickDuration == 1000 / gameSpeed) {
+                && tickDuration == msPerSecond / gameSpeed) {
                 // Slow down
                 DAT_MillisecCarry = 0;
                 return 2;
             }
             if (DAT_GameCore.averageTimePerGameTick > (tickDuration * 7) / 10 && millisecCarry >= tickDuration * 2
-                && tickDuration == 1000 / gameSpeed) {
+                && tickDuration == msPerSecond / gameSpeed) {
                 // Slow down
                 DAT_MillisecCarry = 0;
                 return 3;

@@ -1,5 +1,7 @@
 #include "../TileMapState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Rocks/Enums/EditorRockType.hpp"
 
@@ -11,7 +13,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F8300
     void TileMapState::rotateFearFactorBuildingVariations()
     {
-        int now = timeGetTime();
+        int now = OpenSHC::Util::Timing::currentTimeMs();
         if (this->editorRockType == OpenSHC::Map::Rocks::Enums::ERT_BIGROCK5) {
             if (this->rockOrientation == OpenSHC::Map::Enums::MO_NORTH) {
                 this->rockOrientation = OpenSHC::Map::Enums::MO_EAST;

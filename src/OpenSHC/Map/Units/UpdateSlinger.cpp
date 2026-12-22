@@ -1,5 +1,7 @@
 #include "../Units.func.hpp"
 
+#include "OpenSHC/Map/Units/UnitsState.mod.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
@@ -154,13 +156,15 @@ namespace Map {
             } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isMatchingSpeed) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
-            } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].chasedEnemyUnitID == 0) {
-                // both arms store the same pair: the original tests the movement type (one arm loses the match)
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
             } else {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
+                // Both arms of the original's test store the same pair, so the slinger runs
+                // either way - which is the decision running-units changes. The point is given
+                // true here because that is what the original arrived at.
+                bool const running = mod::unitShouldRun.decide(true,
+                    (int) DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitType, (int) DAT_CurrentUnitSlotID,
+                    (int) owner);
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = running ? 129 : 1;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = running ? 1 : 0;
             }
             if ((DAT_TribesState.tribes[DAT_UnitsState.units[DAT_CurrentUnitSlotID].tribeID].rallyMode != 0
                     || DAT_GameSynchronyState.currentPlayerFullIDArray[owner] == -1)

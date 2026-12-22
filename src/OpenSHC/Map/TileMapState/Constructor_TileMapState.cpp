@@ -1,5 +1,7 @@
 #include "../TileMapState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Map/Enums/LoweredViewTransition.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Rocks/Enums/EditorRockType.hpp"
@@ -36,10 +38,10 @@ namespace Map {
         this->moatTileCount = 0;
         this->skipPlacementCheck = 0;
         this->gateOrientationVariant = 80;
-        this->lastTime = timeGetTime();
+        this->lastTime = OpenSHC::Util::Timing::currentTimeMs();
         this->rockOrientation = OpenSHC::Map::Enums::MO_NORTH;
         this->editorRockType = OpenSHC::Map::Rocks::Enums::ERT_NONE;
-        this->cursorAnimationTime = timeGetTime();
+        this->cursorAnimationTime = OpenSHC::Util::Timing::currentTimeMs();
         this->cursorOverlayAnimationFrame = 1;
         this->temporaryTerrainTypeIndex = 0;
         this->skipPlacementFailChecks = 0;

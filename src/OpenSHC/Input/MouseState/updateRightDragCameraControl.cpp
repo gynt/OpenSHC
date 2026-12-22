@@ -1,5 +1,7 @@
 #include "../MouseState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
@@ -17,7 +19,7 @@ namespace Input {
         this->field_0x178 = 0;
         this->activeRightDragGesture = 0;
 
-        DWORD currentTime = timeGetTime();
+        DWORD currentTime = OpenSHC::Util::Timing::currentTimeMs();
 
         this->currentTime3 = currentTime;
         this->rightDragGestureElapsed = currentTime - this->rightDragGestureTime;

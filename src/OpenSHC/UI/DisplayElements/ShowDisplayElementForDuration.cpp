@@ -1,5 +1,7 @@
 #include "../DisplayElements.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/UI/DisplayElement.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 
@@ -17,7 +19,7 @@ namespace UI {
             if (displayElement != NULL) {
                 displayElement->elementState_0xc = elementState;
                 displayElement->displayDuration_0x14 = displayDuration;
-                displayElement->activationTime_0x10 = timeGetTime();
+                displayElement->activationTime_0x10 = OpenSHC::Util::Timing::currentTimeMs();
             }
         }
 

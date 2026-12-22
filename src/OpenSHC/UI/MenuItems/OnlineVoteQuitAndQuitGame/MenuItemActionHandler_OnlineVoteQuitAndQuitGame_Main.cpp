@@ -1,5 +1,7 @@
 #include "../OnlineVoteQuitAndQuitGame.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
@@ -46,7 +48,7 @@ namespace UI {
                             = DAT_GameSynchronyState.currentPlayerFullIDArray[slot] == -1;
                     }
                     DAT_GameSynchronyState.quitGameVoteArray[DAT_GameSynchronyState.currentPlayerSlotID] = 1;
-                    DAT_GameSynchronyState.quitGameVoteRequestTime = timeGetTime();
+                    DAT_GameSynchronyState.quitGameVoteRequestTime = OpenSHC::Util::Timing::currentTimeMs();
                     break;
                 }
                 // alone in the game, the player quits at once, as with button 1: the code is repeated here rather

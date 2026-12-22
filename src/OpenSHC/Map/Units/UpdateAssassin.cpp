@@ -1,5 +1,7 @@
 #include "../Units.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
@@ -380,14 +382,14 @@ namespace Map {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner != DAT_GameSynchronyState.currentPlayerSlotID
                 && DAT_GameSynchronyState.currentPlayerSlotID
                     == (char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].ownerOfAssassinScaledObject
-                && timeGetTime() - DWORD_00ee1064 > 30000) {
+                && OpenSHC::Util::Timing::currentTimeMs() - DWORD_00ee1064 > 30000) {
                 if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
                     || DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]
                         != DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]) {
                     // "General_Warning18.wav"
                     DAT_SFXState.playWAVSFX(s_General_Warning18_wav_005abedc);
                 }
-                DWORD_00ee1064 = timeGetTime();
+                DWORD_00ee1064 = OpenSHC::Util::Timing::currentTimeMs();
             }
             break;
         case OpenSHC::Map::Units::States::US_ASSASSIN_START_CLIMBING_DOWN:

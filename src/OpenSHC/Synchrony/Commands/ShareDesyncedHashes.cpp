@@ -1,5 +1,7 @@
 #include "../Commands.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
@@ -248,7 +250,7 @@ namespace Synchrony {
             if (DAT_GameSynchronyState.isHost) {
                 DAT_GameSynchronyState.resyncStagePerPlayer[DAT_GameSynchronyState.protocolInvokerPlayerID] = 1;
                 DAT_GameSynchronyState.announcementReceivedBool = TRUE;
-                DAT_GameSynchronyState.announcementReceiveTime = timeGetTime();
+                DAT_GameSynchronyState.announcementReceiveTime = OpenSHC::Util::Timing::currentTimeMs();
             }
             DAT_GameSynchronyState.currentPacketTotalSize = 0;
             DAT_GameSynchronyState.resyncTransferTotalSize = 0;

@@ -1,5 +1,7 @@
 #include "../ViewportRenderState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Rendering/Enums/ViewportConstants.hpp"
 
 namespace OpenSHC {
@@ -12,7 +14,7 @@ namespace Rendering {
         this->viewportState.viewportY = Enums::VC_TILE_ROW_PIXEL_HEIGHT;
         this->viewportState.previousMouseTile = -1;
 
-        DWORD const now = timeGetTime();
+        DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
         this->animationFrame32PreviousTime = now;
         this->animationFrame16PreviousTime = now;
         this->slowAnimationPreviousTime = now;

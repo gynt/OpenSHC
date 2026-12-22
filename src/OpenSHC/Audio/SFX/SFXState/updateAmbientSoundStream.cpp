@@ -1,5 +1,7 @@
 #include "../SFXState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
@@ -30,7 +32,7 @@ namespace Audio {
         {
             int forcedAmbientEventUnk = -1;
             int sortedCount = 0;
-            FLOAT_00b98708 = (float)timeGetTime();
+            FLOAT_00b98708 = (float)OpenSHC::Util::Timing::currentTimeMs();
             if (FLOAT_00b98708 == FLOAT_00b98704) {
                 FLOAT_00b98704 = FLOAT_00b98708 - 1.0f;
             }

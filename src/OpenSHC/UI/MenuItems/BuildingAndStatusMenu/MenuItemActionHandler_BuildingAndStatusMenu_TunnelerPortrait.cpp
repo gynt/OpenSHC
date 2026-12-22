@@ -1,5 +1,7 @@
 #include "../BuildingAndStatusMenu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
@@ -45,10 +47,10 @@ namespace UI {
                     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::CheckIfEnoughGoldForTunneler();
                     DAT_SFXState.scheduleSFX(Audio::SFX::SEID_BUTTON_CLICK_01);
                     // The tunneler answers at most every eight seconds.
-                    if (timeGetTime() - DWORD_00df336c > 8000) {
+                    if (OpenSHC::Util::Timing::currentTimeMs() - DWORD_00df336c > 8000) {
                         // "tunnel_s2.wav": "Yeeeess?"
                         DAT_SFXState.playWAVSFX(s_tunnel_s2_wav_005a4ab4);
-                        DWORD_00df336c = timeGetTime();
+                        DWORD_00df336c = OpenSHC::Util::Timing::currentTimeMs();
                     }
                     return;
                 }

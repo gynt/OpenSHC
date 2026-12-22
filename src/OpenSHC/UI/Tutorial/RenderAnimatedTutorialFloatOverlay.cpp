@@ -1,5 +1,7 @@
 #include "../Tutorial.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -25,9 +27,9 @@ namespace UI {
         }
         if (!(INT_00df5640 & 1)) {
             INT_00df5640 |= 1;
-            INT_00df563c = timeGetTime();
+            INT_00df563c = OpenSHC::Util::Timing::currentTimeMs();
         }
-        DWORD const now = timeGetTime();
+        DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
         int frame = (now - INT_00df563c) / 60;
         if (frame >= 10) {
             frame = 0;

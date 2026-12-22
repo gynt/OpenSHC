@@ -1,5 +1,7 @@
 #include "../ChooseNetworkServiceProvider.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -31,7 +33,7 @@ namespace UI {
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 92),
                     width / 2 + x, y - 50, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 16, FALSE,
                     0);
-                if (timeGetTime() - DAT_GameSynchronyState.kickedAtTime > 5000) {
+                if (OpenSHC::Util::Timing::currentTimeMs() - DAT_GameSynchronyState.kickedAtTime > 5000) {
                     DAT_GameSynchronyState.kickedAtTime = 0;
                 }
             }

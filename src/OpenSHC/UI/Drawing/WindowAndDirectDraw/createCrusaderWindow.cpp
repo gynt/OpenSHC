@@ -1,5 +1,7 @@
 #include "../WindowAndDirectDraw.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 namespace OpenSHC {
 namespace UI {
     namespace Drawing {
@@ -17,7 +19,7 @@ namespace UI {
                 this->setupPreferredScreenResolution();
             }
             this->setWindowStyleRectAndPosition();
-            this->lastBltTime_0x1e0 = timeGetTime();
+            this->lastBltTime_0x1e0 = OpenSHC::Util::Timing::currentTimeMs();
         }
 
     }

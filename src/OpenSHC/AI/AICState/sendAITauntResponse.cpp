@@ -1,5 +1,7 @@
 #include "../AICState.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
@@ -29,7 +31,7 @@ namespace AI {
             return;
         }
 
-        if (timeGetTime() - this->aiTauntResponseTimeWindow <= AMCD_TAUNT_RESPONSE_DELAY_MS) {
+        if (OpenSHC::Util::Timing::currentTimeMs() - this->aiTauntResponseTimeWindow <= AMCD_TAUNT_RESPONSE_DELAY_MS) {
             return;
         }
 

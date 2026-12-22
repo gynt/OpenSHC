@@ -1,5 +1,8 @@
 #include "../BuildingsState.func.hpp"
 
+#include "OpenSHC/Map/Buildings/BuildingsState.mod.hpp"
+#include "OpenSHC/Mod/Types.hpp"
+
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
@@ -15,6 +18,13 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0041A7A0
         void BuildingsState::destroyBuilding(int buildingID)
         {
+            // scenario-events watches this to pay for a pillaged building, and recorder logs
+            // it. The cause is RC_DESTROYED here: the original reaches this function from
+            // damage and from a lost lord alike, and the other causes have their own callers,
+            // so a module that pays only for a destruction can tell the difference.
+            mod::buildingRemoved.publish(
+                buildingID, (int) this->buildings[buildingID].owner, ::OpenSHC::mod::RC_DESTROYED);
+
             this->buildings[buildingID].logicalState = BLS_REMOVE;
             if (DAT_TileMapState.showNoRubbleWhenDestroyingBuilding == 0) {
                 this->buildings[buildingID].noRubble = 1;

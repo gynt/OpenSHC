@@ -1,5 +1,7 @@
 #include "../GameStartEnterName.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
@@ -32,7 +34,7 @@ namespace UI {
             // the original tests the flag again after the draw call; nothing sets it there, so this branch does not run
             if (DAT_GameCore.isNameEntryActive == TRUE) {
                 // after a second, once draggingStopped is set or on a right click, back to the main menu
-                DWORD const now = timeGetTime();
+                DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
                 if (now - DAT_GameCore.nameEntryStartTime <= 1000 && !DAT_MouseState.draggingStopped
                     && !DAT_MouseState.rightClickStop) {
                     return;

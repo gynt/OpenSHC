@@ -1,5 +1,8 @@
 #include "../ViewportRenderState.func.hpp"
 
+#include "OpenSHC/Rendering/ViewportRenderState.mod.hpp"
+#include "OpenSHC/Mod/Types.hpp"
+
 #include "OpenSHC/Rendering/ScreenResolutionEnum.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
@@ -671,6 +674,35 @@ namespace Rendering {
                 this->viewportState.centerTileOffsetY = 64;
             }
         }
+        // smooth-zoom and map-render change how much of the map is on screen. The original
+        // decides it here, in one long table of resolutions, and a module that wants a zoom
+        // level the table does not have has to rewrite the numbers afterwards. The step point
+        // offers the numbers the table arrived at and takes back whatever the module makes of
+        // them; with nobody subscribed the two conversions do not happen at all.
+        if (mod::setupViewport.active()) {
+            ::OpenSHC::mod::Viewport current;
+            current.tilesPerRow = this->viewportState.viewportWidth;
+            current.rows = this->viewportState.viewportHeight;
+            current.middleX = (int) this->viewportState.screenCenterColumnOffset;
+            current.middleY = this->viewportState.screenCenterRowOffset;
+            current.centreTileOffsetX = (int) this->viewportState.centerTileOffsetX;
+            current.centreTileOffsetY = (int) this->viewportState.centerTileOffsetY;
+            current.scrollSpeedX = (int) DAT_ScrollingHandler.scrollDistanceLimit;
+            current.scrollSpeedY = (int) DAT_ScrollingHandler.scrollAccelerationInterval;
+
+            ::OpenSHC::mod::Viewport const chosen = mod::setupViewport.decide(
+                current, windowX, windowY, screenPixelWidth, screenPixelHeight);
+
+            this->viewportState.viewportWidth = chosen.tilesPerRow;
+            this->viewportState.viewportHeight = chosen.rows;
+            this->viewportState.screenCenterColumnOffset = chosen.middleX;
+            this->viewportState.screenCenterRowOffset = chosen.middleY;
+            this->viewportState.centerTileOffsetX = chosen.centreTileOffsetX;
+            this->viewportState.centerTileOffsetY = chosen.centreTileOffsetY;
+            DAT_ScrollingHandler.scrollDistanceLimit = chosen.scrollSpeedX;
+            DAT_ScrollingHandler.scrollAccelerationInterval = chosen.scrollSpeedY;
+        }
+
         this->setViewportBasedOnMapSize();
     }
 

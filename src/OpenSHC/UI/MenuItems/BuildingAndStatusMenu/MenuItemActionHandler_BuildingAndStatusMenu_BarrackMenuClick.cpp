@@ -1,5 +1,7 @@
 #include "../BuildingAndStatusMenu.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Audio/MissingResourceState.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
@@ -48,7 +50,7 @@ namespace UI {
                     DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_RECRUIT_UNIT);
                     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::SetEnoughGoldForRequestedUnitToTrue();
                     DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_BUTTON_CLICK_01);
-                    DWORD const now = timeGetTime();
+                    DWORD const now = OpenSHC::Util::Timing::currentTimeMs();
                     // the unit's own voice line, unless the same unit was clicked less than 8 seconds ago; near the
                     // army limit the genie speaks instead, at most every 30 seconds
                     if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].armySize

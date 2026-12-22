@@ -1,5 +1,7 @@
 #include "../SoundSystem.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 namespace OpenSHC {
 namespace Audio {
     namespace MSS {
@@ -12,7 +14,7 @@ namespace Audio {
             }
 
             if (this->musicFadeState == 1) {
-                DWORD _currentTime = timeGetTime();
+                DWORD _currentTime = OpenSHC::Util::Timing::currentTimeMs();
                 // This logic seems to smooth out a time difference by not having the timestamp jump directly on
                 //   bigger delays. Instead, it settles slightly behind the real time, basically pushing the current
                 //   timestamp back a small bit, but in such a way that is gets closer and closer to the real time.
@@ -20,7 +22,7 @@ namespace Audio {
                 this->musicFadeState = 2;
             } else {
                 this->musicFadeState = 2;
-                this->musicFadeStartTime = timeGetTime();
+                this->musicFadeStartTime = OpenSHC::Util::Timing::currentTimeMs();
             }
         }
     }

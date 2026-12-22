@@ -1,5 +1,7 @@
 #include "../Commands.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
@@ -23,7 +25,7 @@ namespace Synchrony {
         }
         DAT_GameSynchronyState.syncStatus = 10;
         DAT_GameSynchronyState.recomputeHashesAndSendResync(1);
-        DAT_GameSynchronyState.resyncStartTime = timeGetTime();
+        DAT_GameSynchronyState.resyncStartTime = OpenSHC::Util::Timing::currentTimeMs();
         DAT_GameSynchronyState.currentPacketTotalSize = 0;
         DAT_GameSynchronyState.connectionInfoExpanded = FALSE;
         OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
