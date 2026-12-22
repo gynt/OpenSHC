@@ -24,7 +24,9 @@ OpenSHC::Synchrony::ProtocolDefinedData DAT_ProtocolDefinedData = {
     { &OpenSHC::Global::DoNothing, &OpenSHC::Global::DoNothing, &OpenSHC::Synchrony::Commands::InitialAnnounceToHost,
         &OpenSHC::Synchrony::Commands::InitialAnnounceReply, &OpenSHC::Synchrony::Commands::AskForPlayerSlotAssignment,
         &OpenSHC::Synchrony::Commands::AssignPlayerIDToPlayerSlot, &OpenSHC::Synchrony::Commands::HostShareLobbyState,
-        &OpenSHC::Synchrony::Commands::AnnounceGameVersion, &OpenSHC::Synchrony::Commands::_REMOVED_COMMAND1_,
+        &OpenSHC::Synchrony::Commands::AnnounceGameVersion,
+        // slot 8: empty in the original, the framework's own command here
+        &OpenSHC::Synchrony::Commands::ModCommand,
         &OpenSHC::Synchrony::Commands::TriggerLobbyPlayerInformationRefresh,
         &OpenSHC::Synchrony::Commands::AnnouncePlayerInformationSuchAsNameLordTypeAndAvailableAIVS,
         &OpenSHC::Synchrony::Commands::ShareGameSeedAndMultiplayerSettingsAndStartGame,

@@ -59,6 +59,10 @@ namespace Synchrony {
 
         void __cdecl _REMOVED_COMMAND1_();
 
+        // The framework's own command, in the slot the game leaves empty. See
+        // Synchrony/Commands/ModCommand.cpp.
+        void __cdecl ModCommand();
+
         void __cdecl ClickSetBuildingProductionType();
 
         void __cdecl ClickChangeTaxes();

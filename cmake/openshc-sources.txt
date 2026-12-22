@@ -1416,6 +1416,7 @@ src/OpenSHC/Synchrony/Commands/ClickRaiseHillOrMountain.cpp
 src/OpenSHC/Synchrony/Commands/ClickPlaceBuilding.cpp
 src/OpenSHC/Synchrony/Commands/ClickDestroyBuilding.cpp
 src/OpenSHC/Synchrony/Commands/ClickRecruitUnit.cpp
+src/OpenSHC/Synchrony/Commands/ModCommand.cpp
 src/OpenSHC/Synchrony/Commands/_REMOVED_COMMAND1_.cpp
 src/OpenSHC/Synchrony/Commands/ClickSetBuildingProductionType.cpp
 src/OpenSHC/Synchrony/Commands/ClickChangeTaxes.cpp
@@ -3556,6 +3557,7 @@ src/OpenSHC/Mod/Bindings/UnitQueries.cpp
 src/OpenSHC/Mod/Bindings/Units.cpp
 src/OpenSHC/Mod/Clock.cpp
 src/OpenSHC/Mod/Host.cpp
+src/OpenSHC/Mod/ModCommand.cpp
 src/OpenSHC/Mod/Registry.cpp
 src/OpenSHC/Mod/TextOverrides.cpp
 src/OpenSHC/Mod/RuntimeLink.cpp

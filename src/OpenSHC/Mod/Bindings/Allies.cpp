@@ -12,7 +12,11 @@
  * a cheat. Queued, a module's delivery is just another player's action.
  */
 
+#include <string.h>
+
 #include "shc/mod/bind.hpp"
+
+#include "OpenSHC/Mod/ModCommand.hpp"
 
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
@@ -60,33 +64,60 @@ int panelSelectedAmount()
     return OpenSHC::DAT_SentOrRequestedGoodsAmount;
 }
 
-/* Send goods from one player to another, as the Send Goods dialog does.
+/* Send goods from one player to another, as the Send Goods dialog does, less a tax.
  *
- * Queued as a game command rather than carried out here: see this file's opening note. The answer
- * is whether the command was queued, not whether the goods arrived - the transfer happens when
- * the command runs, which is the tick on which every player's copy performs it. */
-bool gameSendGoods(int fromPlayer, int toPlayer, int good, int amount)
+ * `amount` leaves the sender and `arriving` reaches the ally; the difference is the module's
+ * tax and is destroyed. That difference is why this is not the game's own send-goods command,
+ * which moves one number both ways.
+ *
+ * Queued rather than carried out here: see this file's opening note. The answer is whether the
+ * command was queued, not whether the goods arrived - the transfer happens when the command
+ * runs, which is the tick on which every machine performs it.
+ */
+bool gameSendGoods(int fromPlayer, int toPlayer, int good, int amount, int arriving)
 {
     if (fromPlayer < 0 || fromPlayer >= 9 || toPlayer < 0 || toPlayer >= 9 || fromPlayer == toPlayer
-        || good < 0 || good > RT::RT_IRONARMOR || amount <= 0) {
+        || good < 0 || good > RT::RT_IRONARMOR || amount <= 0 || arriving < 0
+        || arriving > amount) {
         return false;
     }
-    /* Nothing to send is not a failure to report to the player every month; it is the ordinary
-     * state of a granary that has run dry, so the delivery is simply not made. */
+    /* Nothing to send is not a failure to report every month; it is the ordinary state of a
+     * granary that has run dry, so the delivery is simply not made. */
     if (OpenSHC::DAT_GameState.playerDataArray[fromPlayer].currentResources[good] <= 0) {
         return false;
     }
 
-    /* Parameter 0 selects which of the five player-to-player actions this is; 2 is sending
-     * goods, as SendPlayerToPlayerRequestOrResponse dispatches it. */
-    OpenSHC::DAT_GameSynchronyState.DAT_GameCommandParam0 = 2;
-    OpenSHC::DAT_GameSynchronyState.DAT_GameCommandParam1 = toPlayer;
-    OpenSHC::DAT_GameSynchronyState.DAT_GameCommandParam2 = good;
-    OpenSHC::DAT_GameSynchronyState.DAT_GameCommandParam3 = amount;
-    OpenSHC::DAT_GameSynchronyState.DAT_GameCommandParam4 = fromPlayer;
-    OpenSHC::DAT_GameSynchronyState.queueCommand(
-        OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
-    return true;
+    int payload[5];
+    payload[0] = fromPlayer;
+    payload[1] = toPlayer;
+    payload[2] = good;
+    payload[3] = amount;
+    payload[4] = arriving;
+    return OpenSHC::Mod::queueModCommand(
+        OpenSHC::Mod::MCK_SEND_GOODS, (const unsigned char*)payload, (int)sizeof(payload));
+}
+
+/* Send bytes to the same module on every machine. The channel name goes in front, so that the
+ * receiving side can hand the payload to the module that claimed that channel without the
+ * framework knowing what any of them mean. */
+bool networkSendModuleMessage(const char* channel, const char* payload)
+{
+    if (channel == 0 || channel[0] == 0 || payload == 0) {
+        return false;
+    }
+    const int nameLength = (int)strlen(channel);
+    const int payloadLength = (int)strlen(payload);
+    if (nameLength + 1 + payloadLength > (int)OpenSHC::Mod::MOD_COMMAND_PAYLOAD) {
+        /* Refused rather than truncated: half a message is worse than none, and the module can
+         * split it into two of its own. */
+        return false;
+    }
+    unsigned char bytes[OpenSHC::Mod::MOD_COMMAND_PAYLOAD];
+    memset(bytes, 0, sizeof(bytes));
+    memcpy(bytes, channel, (size_t)nameLength);
+    memcpy(bytes + nameLength + 1, payload, (size_t)payloadLength);
+    return OpenSHC::Mod::queueModCommand(
+        OpenSHC::Mod::MCK_MODULE_MESSAGE, bytes, (int)OpenSHC::Mod::MOD_COMMAND_PAYLOAD);
 }
 
 } // namespace
@@ -101,6 +132,8 @@ namespace Mod {
     static shc::mod::Binding bSelectedAmount
         = shc::mod::bind("UI.Panels.selectedAmount", &panelSelectedAmount);
     static shc::mod::Binding bSendGoods = shc::mod::bind("Game.sendGoods", &gameSendGoods);
+    static shc::mod::Binding bSendModuleMessage
+        = shc::mod::bind("Network.sendModuleMessage", &networkSendModuleMessage);
 
 } // namespace Mod
 } // namespace OpenSHC
