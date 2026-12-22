@@ -34,7 +34,7 @@ namespace mod {
 
     // "Game.dayPassed"
     //   used by: scenario-events
-    extern shc::mod::Event<void (int /*day*/, int /*month*/, int /*year*/)> dayPassed;
+    extern shc::mod::Event<void (int /*week*/, int /*month*/, int /*year*/)> dayPassed;
 
     // "Game.ended"
     //   used by: recorder

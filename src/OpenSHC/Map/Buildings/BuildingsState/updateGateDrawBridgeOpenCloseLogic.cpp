@@ -1,5 +1,7 @@
 #include "../BuildingsState.func.hpp"
 
+#include "OpenSHC/Map/Buildings/BuildingsState.mod.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
@@ -208,6 +210,16 @@ namespace Map {
             }
 
             // Close the gate when enemies come near, open it again when they have been gone for a while.
+            // The original measures from the gatehouse's origin tile, so a large gatehouse notices an
+            // enemy sooner on one side than the other; smarter-gatehouses measures from its centre.
+            int const rangeFromX = gateMicroX
+                + (mod::gatehouseRangeFromCentre.get()
+                        ? (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].widthOrHeight - 1) * 4
+                        : 0);
+            int const rangeFromY = gateMicroY
+                + (mod::gatehouseRangeFromCentre.get()
+                        ? (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].widthOrHeight - 1) * 4
+                        : 0);
             bool enemyNear = false;
             for (int i = 0; i < DAT_GameState.playerDataArray[gateOwner].enemies; ++i) {
                 int const enemyID = DAT_GameState.playerDataArray[gateOwner].enemyIDArray[i];
@@ -218,16 +230,16 @@ namespace Map {
                     continue;
                 }
                 int distanceX;
-                if (gateMicroX > DAT_UnitsState.units[enemyID].microXPosition) {
-                    distanceX = gateMicroX - DAT_UnitsState.units[enemyID].microXPosition;
+                if (rangeFromX > DAT_UnitsState.units[enemyID].microXPosition) {
+                    distanceX = rangeFromX - DAT_UnitsState.units[enemyID].microXPosition;
                 } else {
-                    distanceX = DAT_UnitsState.units[enemyID].microXPosition - gateMicroX;
+                    distanceX = DAT_UnitsState.units[enemyID].microXPosition - rangeFromX;
                 }
                 int distanceY;
-                if (gateMicroY > DAT_UnitsState.units[enemyID].microYPosition) {
-                    distanceY = gateMicroY - DAT_UnitsState.units[enemyID].microYPosition;
+                if (rangeFromY > DAT_UnitsState.units[enemyID].microYPosition) {
+                    distanceY = rangeFromY - DAT_UnitsState.units[enemyID].microYPosition;
                 } else {
-                    distanceY = DAT_UnitsState.units[enemyID].microYPosition - gateMicroY;
+                    distanceY = DAT_UnitsState.units[enemyID].microYPosition - rangeFromY;
                 }
                 int distance;
                 if (distanceX >= distanceY) {
@@ -240,6 +252,11 @@ namespace Map {
                     break;
                 }
             }
+            // A module may answer whether this gatehouse should shut, having looked at more than
+            // the distance to the nearest enemy: smarter-gatehouses keeps a gate open while the
+            // owner's own troops are still coming through it.
+            enemyNear = mod::gatehouseShouldClose.decide(enemyNear, DAT_CurrentBuildingID, gateX, gateY);
+
             if (enemyNear) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gateKeepClosedTimer = GAO_KEEP_CLOSED_TICKS;
                 if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gatePhase

@@ -1,5 +1,7 @@
 #include "../TextureRenderCore.func.hpp"
 
+#include "OpenSHC/UI/Drawing/TextureRenderCore.mod.hpp"
+
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -54,6 +56,11 @@ namespace UI {
                 = this->gmFileHeaderColorpaletteArray[OpenSHC::IO::Graphics::GID_FONT_STRONGHOLD_AA]
                       .numberOfPicturesInFile
                 / 5;
+
+            // Every sheet is loaded and indexed. gmResourceModifier replaces pictures in them
+            // from here, which is the earliest moment at which a picture index means anything
+            // and the last before anything is drawn.
+            mod::gmSheetsLoaded.publish();
         }
 
     }

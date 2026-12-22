@@ -12,7 +12,7 @@ namespace mod {
 
     shc::mod::Event<void ()> contentReady("Game.contentReady");
 
-    shc::mod::Event<void (int /*day*/, int /*month*/, int /*year*/)> dayPassed("Game.dayPassed");
+    shc::mod::Event<void (int /*week*/, int /*month*/, int /*year*/)> dayPassed("Game.dayPassed");
 
     shc::mod::Event<void ()> ended("Game.ended");
 

@@ -1,5 +1,7 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Game.mod.hpp"
+
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -37,6 +39,14 @@ namespace Game {
         if (UI::DisplayElements::GetIfDisplayElementStateNotZero(UI::Enums::DEID_KEEP_AND_GRANERY_PLACEMENT_INFO)) {
             return;
         }
+        // A game day has passed, and time is running: neither halted nor held by the
+        // castle-placement tutorial, both of which returned above. scenario-events evaluates its
+        // win and loss conditions here, once a day, as the original did.
+        if (this->mapAndTime.startOfDay) {
+            mod::dayPassed.publish(
+                this->mapAndTime.week, this->mapAndTime.month, this->mapAndTime.year);
+        }
+
         if (!startOfWeekAsCurrentTickIs0) {
             return;
         }
