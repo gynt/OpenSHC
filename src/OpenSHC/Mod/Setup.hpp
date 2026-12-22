@@ -24,5 +24,11 @@ namespace Mod {
     // How many of a unit type to start this player with, or 0 to leave the game's own set.
     int modStartingTroopFor(int slot, int unitType);
 
+    // Whether a module has granted this player the Travelling Fair's popularity this month, and
+    // the month passing. Read where the game works out the fair bonus, so that a granted fair
+    // looks to the player exactly like the game's own.
+    bool modFairPopularityActive(int playerID);
+    void modFairMonthPassed();
+
 }
 }

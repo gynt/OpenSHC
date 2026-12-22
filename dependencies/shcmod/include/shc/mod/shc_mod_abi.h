@@ -203,6 +203,17 @@ int shc_runtime_has_subscribers(shc_runtime* rt, int point_id);
  */
 int shc_runtime_call_callback(shc_runtime* rt, int callback, int value);
 
+/* Which action a key is bound to, or NULL.
+ *
+ * The bindings live in the runtime, because `Input.registerAction` and `Input.bind` are framework
+ * services rather than engine bindings - so the runtime is the only thing that can answer, and the
+ * engine has to ask before it can publish `Input.actionTriggered`. The key is spelled the way a
+ * module writes it in a manifest: "Ctrl+Shift+F5", "Wheel+Up".
+ *
+ * The answer points into the registry, which outlives the call: an action is never removed once
+ * registered. */
+const char* shc_runtime_action_for(shc_runtime* rt, const char* key);
+
 /* The runtime calls this (supplied by OpenSHC via shc_runtime_set_notify) when the
  * subscriber count of a point goes from zero to non-zero or back, so that the hot-path
  * check stays a plain pointer test. */

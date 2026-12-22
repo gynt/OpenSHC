@@ -1,5 +1,7 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Mod/Setup.hpp"
+
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Audio/SFX/SpeechEffectID.hpp"
@@ -23,6 +25,12 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x0045B830
     void GameStateStructures::updatePopularity()
     {
+        // A granted fair lasts a number of months, so it is counted down once a month and not
+        // once a tick: this function runs every tick and only its monthly arithmetic is monthly.
+        if (this->mapAndTime.monthChanged != 0) {
+            Mod::modFairMonthPassed();
+        }
+
         // the change of the category currently being applied, reused for every category
         int popularityChange = 0;
         if (this->mapAndTime.weekChanged == 0) {
@@ -141,7 +149,15 @@ namespace Game {
                 worstChange = 0;
                 worstChangeReason = 3;
             }
-            popularityChange = this->playerDataArray[playerID].areCarnivalUnitsPresent ? EVPE_FAIR : 0;
+            // A fair a module granted counts as a fair: scenario-events grants the Travelling
+            // Fair's popularity for a number of months, and the bonus is not a stored number but
+            // this answer, recomputed each month from whether the carnival is in town. Granting it
+            // here rather than writing the popularity is what makes the panel show the player the
+            // same number for the same stated reason as the game's own fair.
+            popularityChange = (this->playerDataArray[playerID].areCarnivalUnitsPresent
+                                   || Mod::modFairPopularityActive(playerID))
+                ? EVPE_FAIR
+                : 0;
             this->playerDataArray[playerID].popularity = popularityAfterTax + popularityChange;
             this->playerDataArray[playerID].popularityChangeBasedOnFair = popularityChange;
             if (popularityChange < worstChange) {

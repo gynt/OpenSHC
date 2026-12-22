@@ -17,6 +17,8 @@
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
+#include "OpenSHC/Mod/Characters2.hpp"
+
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_MapPropertiesState.hpp"
@@ -121,8 +123,14 @@ namespace Map {
 
             int lordID = DAT_GameState.playerDataArray[playerID].lordID;
             if (lordID == 0) {
+                // Which unit this player's lord is. The game spawns every lord as UT_LORD;
+                // aiSwapper can describe a character whose lord is something else, and this is
+                // where that is read - once, when the lord appears, so nothing on the unit's own
+                // path has to know about it.
                 lordID = DAT_UnitsState.spawnUnit(playerID, playerID, campgroundX * 8, campgroundY * 8,
-                    this->buildings[keepID].terrainHeight, OpenSHC::Map::Units::UT_LORD);
+                    this->buildings[keepID].terrainHeight,
+                    (OpenSHC::Map::Units::UnitType) Mod::modCharacterLordUnit(
+                        DAT_GameState.playerDataArray[playerID].aiType));
                 if (lordID != 0) {
                     DAT_GameState.playerDataArray[playerID].lordUID = DAT_UnitsState.units[lordID].uid;
                     DAT_GameState.playerDataArray[playerID].lordID = lordID;

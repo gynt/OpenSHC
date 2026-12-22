@@ -1,5 +1,6 @@
 #include "../Global.func.hpp"
 
+#include "OpenSHC/Input.mod.hpp"
 #include "OpenSHC/Window.mod.hpp"
 
 #include "OpenSHC/AI/AICState.func.hpp"
@@ -26,6 +27,9 @@
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/UI/Tutorial.func.hpp"
+#include "OpenSHC/Mod/Claims.hpp"
+#include "OpenSHC/Mod/Hotkeys.hpp"
+
 #include "OpenSHC/Coordinates/XYPairShort.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -155,10 +159,50 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     // Every window message, before the game decides what to do with it. winProcHandler exists
     // for exactly this: UCP3 has to chain its own window procedure in front of the game's to
     // see them, and a module that wants WM_DEVICECHANGE or a hotkey has nowhere else to look.
-    // An event cannot swallow a message or change the result, so adding a listener here cannot
-    // break the game's input handling - which chaining a procedure can and does.
+    // A listener cannot change the result, and swallows the message only by saying so: a handler
+    // that dealt with a message claims it, and the game is then not told about it at all. That is
+    // the one thing chaining a procedure gives a module, and the one thing it gets wrong - a
+    // chained procedure that forgets to call the next one swallows everything.
+    Mod::beginClaimable(Mod::CK_WINDOW);
     Window::mod::message.publish(
         (unsigned) message, (unsigned) wParam, (long) lParam);
+    if (Mod::wasClaimed(Mod::CK_WINDOW)) {
+        return 0;
+    }
+
+    // A key or a wheel notch a module bound to an action of its own. The actions live in the
+    // runtime, because registering and binding one are framework services, so the name is asked
+    // for by the chord the player pressed; a chord nobody bound answers nothing and costs one
+    // string compare per action, of which there are a handful.
+    //
+    // custom-hotkeys is the module this is for, and smooth-zoom depends on it: a wheel notch a
+    // module claims never reaches the game's own "wheel jumps through the keeps".
+    if (message == WM_KEYDOWN || message == WM_MOUSEWHEEL) {
+        ::OpenSHC::mod::EventArgs args;
+        args.shift = (GetKeyState(VK_SHIFT) & 0x8000) != 0;
+        args.control = (GetKeyState(VK_CONTROL) & 0x8000) != 0;
+        args.alt = (GetKeyState(VK_MENU) & 0x8000) != 0;
+        if (message == WM_KEYDOWN) {
+            args.source = ::OpenSHC::mod::IS_KEY;
+            args.code = (int) wParam;
+            // Bit 30 of lParam is set on a repeat, which a module may want to ignore - a hotkey
+            // that toggles something should toggle it once per press.
+            args.repeated = (lParam & 0x40000000) != 0;
+        } else {
+            args.source = ::OpenSHC::mod::IS_MOUSE_WHEEL;
+            // 120 per notch, which is what WHEEL_DELTA is defined as; the bundled SDK's headers do
+            // not reach this translation unit, and a notch is not going to change.
+            args.code = ((short) HIWORD(wParam)) / 120;
+        }
+        const char* const action = Mod::actionForEvent(args);
+        if (action != 0) {
+            Mod::beginClaimable(Mod::CK_INPUT);
+            Input::mod::actionTriggered.publish(action, args);
+            if (Mod::wasClaimed(Mod::CK_INPUT)) {
+                return 0;
+            }
+        }
+    }
 
     switch (message) {
     case WM_CREATE:

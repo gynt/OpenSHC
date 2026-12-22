@@ -206,5 +206,13 @@ int callCallback(int callback, int value) {
     return shc_runtime_call_callback(g_runtime, callback, value);
 }
 
+/* Which action a key is bound to, or 0. The registry of actions lives in the runtime, because
+ * registering and binding one are framework services; the engine asks here so that it can publish
+ * `Input.actionTriggered` with the action's name. */
+const char* actionFor(const char* key) {
+    if (g_runtime == 0 || key == 0) return 0;
+    return shc_runtime_action_for(g_runtime, key);
+}
+
 } /* namespace mod */
 } /* namespace shc */

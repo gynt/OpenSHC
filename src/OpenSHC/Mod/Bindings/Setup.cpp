@@ -27,6 +27,7 @@
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_UserTextHandlerState.hpp"
 #include "OpenSHC/Globals/SEC_RNG.hpp"
 #include "OpenSHC/Globals/SEC_SkirmishLobbySetupStructure.hpp"
 
@@ -144,8 +145,14 @@ bool gameStartSkirmish(const char* mapName, int seed)
  *
  * The three parameters are the ones the game's own save carries: where the clock had got to, the
  * hash it checks a load against, and whether this is a save or a load. */
-bool gameSaveGame()
+bool gameSaveGame(const char* name)
 {
+    if (name == 0 || name[0] == 0) {
+        return false;
+    }
+    if (strchr(name, '/') != 0 || strchr(name, '\\') != 0 || strstr(name, "..") != 0) {
+        return false; /* as deleteSave: a save goes in the save directory and nowhere else */
+    }
     if (OpenSHC::DAT_GameSynchronyState.isSaveInProgress != 0) {
         return false; /* one already going: saying so is better than a second dialog */
     }
@@ -154,6 +161,15 @@ bool gameSaveGame()
     OpenSHC::DAT_GameSynchronyState.DAT_GameCommandParam1
         = OpenSHC::DAT_GameSynchronyState.savedUnitsCRC32Hash;
     OpenSHC::DAT_GameSynchronyState.DAT_GameCommandParam2 = 1; /* saving, not loading */
+    /* The name the save is written under. The game takes it from the text the player typed, so
+     * that is where a module's name goes - the save then happens through the same path and is
+     * indistinguishable from a manual one, which is what autosave wants. */
+    /* Text slot 2 is the save name: the slot activateLoadOrSaveMapUI resets before the player
+     * types into it. */
+    strncpy(OpenSHC::DAT_UserTextHandlerState.textArray[2], name, 249);
+    OpenSHC::DAT_UserTextHandlerState.textArray[2][249] = 0;
+    OpenSHC::DAT_UserTextHandlerState.textContentLengthArray[2]
+        = (int) strlen(OpenSHC::DAT_UserTextHandlerState.textArray[2]);
     OpenSHC::DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SAVE);
     return true;
 }
@@ -208,17 +224,24 @@ bool gameEndFor(int playerID, bool won)
     return true;
 }
 
-/* Give a player the popularity the game would give him for a fair start. `scenario-events` uses
- * it when its rules have taken a player's bread away for a month and the game would otherwise
- * have him deposed before the scenario can begin. */
-bool gameGrantFairPopularity(int playerID)
+/* The Travelling Fair's popularity, for a number of months. `scenario-events` grants it when a
+ * scenario rule says the fair has come to a player's town.
+ *
+ * The game's own fair bonus is not a number it stores but an answer it recomputes each month, from
+ * whether the carnival's units are in the town: `updatePopularity` adds EVPE_FAIR while they are.
+ * So this is a count of months during which the engine answers as though they were - which is why
+ * it is a countdown read by that function rather than a write to the popularity itself. Writing
+ * the popularity would be undone by the next month's recalculation, and the panel would never show
+ * the player why he was popular.
+ */
+int fairMonths[kPlayers];
+
+bool gameGrantFairPopularity(int playerID, int months)
 {
-    if (playerID < 0 || playerID >= kPlayers) {
+    if (playerID < 0 || playerID >= kPlayers || months < 0) {
         return false;
     }
-    /* 50 is the game's own starting popularity: the number at which nobody is arriving and
-     * nobody is leaving. */
-    OpenSHC::DAT_GameState.playerDataArray[playerID].popularity = 50;
+    fairMonths[playerID] = months;
     return true;
 }
 
@@ -289,6 +312,24 @@ namespace Mod {
         = shc::mod::bind("Game.setStartingTroop", &gameSetStartingTroop);
     static shc::mod::Binding bStartSkirmish
         = shc::mod::bind("Game.startSkirmish", &gameStartSkirmish);
+    /* Whether the fair's popularity is being granted to this player this month, and the month
+     * passing. Read where the game works out the fair bonus, so a module's fair looks to the
+     * player exactly like the game's own - the same number, in the same place on the panel, for
+     * the same stated reason. */
+    bool modFairPopularityActive(int playerID)
+    {
+        return playerID >= 0 && playerID < kPlayers && fairMonths[playerID] > 0;
+    }
+
+    void modFairMonthPassed()
+    {
+        for (int p = 0; p < kPlayers; ++p) {
+            if (fairMonths[p] > 0) {
+                --fairMonths[p];
+            }
+        }
+    }
+
     static shc::mod::Binding bSaveGame = shc::mod::bind("Game.saveGame", &gameSaveGame);
     static shc::mod::Binding bDeleteSave = shc::mod::bind("Game.deleteSave", &gameDeleteSave);
     static shc::mod::Binding bEndFor = shc::mod::bind("Game.endFor", &gameEndFor);

@@ -34,6 +34,11 @@ void shutdown();
  * unloaded does not, and reports so rather than calling into nothing. */
 int callCallback(int callback, int value);
 
+// Which action a key is bound to, or 0. The actions live in the runtime, so the engine asks
+// before publishing Input.actionTriggered; the key is spelled as a manifest spells it, e.g.
+// "Ctrl+Shift+F5" or "Wheel+Up".
+const char* actionFor(const char* key);
+
 } /* namespace mod */
 } /* namespace shc */
 
