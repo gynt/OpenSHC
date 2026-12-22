@@ -3530,7 +3530,9 @@ src/OpenSHC/Map/Units/TribesState.mod.cpp
 src/OpenSHC/Map/Units/UnitsState.mod.cpp
 src/OpenSHC/Mod/Bindings.cpp
 src/OpenSHC/Mod/Bindings/AI.cpp
+src/OpenSHC/Mod/Bindings/AIFiles.cpp
 src/OpenSHC/Mod/Bindings/BuildingCosts.cpp
+src/OpenSHC/Mod/Bindings/Characters.cpp
 src/OpenSHC/Mod/Bindings/BuildingLists.cpp
 src/OpenSHC/Mod/Bindings/Buildings.cpp
 src/OpenSHC/Mod/Bindings/Game.cpp
@@ -3540,11 +3542,13 @@ src/OpenSHC/Mod/Bindings/Map.cpp
 src/OpenSHC/Mod/Bindings/Market.cpp
 src/OpenSHC/Mod/Bindings/Players.cpp
 src/OpenSHC/Mod/Bindings/Rendering.cpp
+src/OpenSHC/Mod/Bindings/Text.cpp
 src/OpenSHC/Mod/Bindings/Tiles.cpp
 src/OpenSHC/Mod/Bindings/Units.cpp
 src/OpenSHC/Mod/Clock.cpp
 src/OpenSHC/Mod/Host.cpp
 src/OpenSHC/Mod/Registry.cpp
+src/OpenSHC/Mod/TextOverrides.cpp
 src/OpenSHC/Mod/RuntimeLink.cpp
 src/OpenSHC/Network.mod.cpp
 src/OpenSHC/Rendering/ViewportRenderState.mod.cpp

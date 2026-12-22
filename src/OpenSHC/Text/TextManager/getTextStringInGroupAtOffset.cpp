@@ -1,5 +1,7 @@
 #include "../TextManager.func.hpp"
 
+#include "OpenSHC/Mod/TextOverrides.hpp"
+
 namespace OpenSHC {
 namespace Text {
 
