@@ -1,5 +1,7 @@
 #include "../Stopwatch.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 namespace OpenSHC {
@@ -14,7 +16,7 @@ namespace Util {
             if (!this->running_0x4) {
                 return;
             }
-            this->stopTime_0xc = timeGetTime();
+            this->stopTime_0xc = OpenSHC::Util::Timing::currentTimeMs();
             this->running_0x4 = FALSE;
             this->duration_0x0 = this->stopTime_0xc - this->startTime_0x8;
         }

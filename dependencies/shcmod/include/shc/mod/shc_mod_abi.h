@@ -1,0 +1,148 @@
+/*
+ * shc_mod_abi.h - the only interface between OpenSHC and the script runtime.
+ *
+ * OpenSHC is C++03 built with MSVC1400-SP1; Luau requires C++17 and is therefore compiled
+ * out of tree into shcluau.lib by a modern MSVC. Everything that crosses between the two
+ * does so through this header: C linkage, POD types, caller-provided storage, no exceptions
+ * and no allocation handed across. See ../../../README.md, "The toolchain boundary".
+ *
+ * This header is valid C89 so that it can also be included by the modern-toolchain side
+ * without dragging any OpenSHC header along with it.
+ */
+#ifndef SHC_MOD_ABI_H
+#define SHC_MOD_ABI_H
+
+#if defined(__cplusplus)
+extern "C" {
+#endif
+
+/* ------------------------------------------------------------------ values */
+
+/* The type of one hook argument, return value or tunable. Keep in sync with
+ * shc::mod::TypeOf<T> in hook.hpp and with the writer in shc.d.luau. */
+typedef enum shc_type {
+    SHC_TYPE_NONE    = 0,
+    SHC_TYPE_BOOL    = 1,
+    SHC_TYPE_INT     = 2,   /* signed, 32 bit */
+    SHC_TYPE_UINT    = 3,
+    SHC_TYPE_SHORT   = 4,
+    SHC_TYPE_BYTE    = 5,
+    SHC_TYPE_FLOAT   = 6,
+    SHC_TYPE_DOUBLE  = 7,
+    SHC_TYPE_CSTRING = 8,   /* const char*, NUL terminated, owned by the caller */
+    SHC_TYPE_OPAQUE  = 9,   /* a game pointer; script sees a userdata it cannot deref */
+    SHC_TYPE_ENUM    = 10   /* int whose descriptor names an enum in shc.enums */
+} shc_type;
+
+/* One value in a call frame. Values are passed by pointer so that a handler can write
+ * back to an in/out argument without a second frame. */
+typedef struct shc_value {
+    unsigned char type;     /* shc_type */
+    unsigned char is_ref;   /* non-zero when the hook declared this argument by reference */
+    unsigned short reserved;
+    void*         slot;     /* points at the actual argument in the caller's frame */
+} shc_value;
+
+/* Result of dispatching to the script side. */
+typedef enum shc_dispatch_result {
+    SHC_PROCEED   = 0,      /* nothing was overridden; run the original */
+    SHC_OVERRIDE  = 1,      /* the return slot was written; skip the original */
+    SHC_FAILED    = 2       /* a handler errored; it has been detached, proceed */
+} shc_dispatch_result;
+
+/* ------------------------------------------------------------- descriptors */
+
+typedef enum shc_point_kind {
+    SHC_POINT_GATE  = 0,
+    SHC_POINT_AROUND = 1,
+    SHC_POINT_STEP  = 2,
+    SHC_POINT_EVENT = 3
+} shc_point_kind;
+
+typedef struct shc_point_desc {
+    const char*          name;       /* "Map.TileMapState.placeWalls" */
+    unsigned char        kind;       /* shc_point_kind */
+    unsigned char        arity;      /* number of entries in arg_types */
+    unsigned char        ret_type;   /* shc_type of the return slot, SHC_TYPE_NONE for void */
+    unsigned char        reserved;
+    const unsigned char* arg_types;  /* arity entries, shc_type each */
+    const char* const*   arg_names;  /* arity entries, for diagnostics; may be null */
+} shc_point_desc;
+
+/* ------------------------------------------------------------------ runtime */
+
+typedef struct shc_runtime shc_runtime;   /* opaque; owns the lua_State(s) */
+
+/* Logging and filesystem are provided by OpenSHC so the script side never touches the CRT
+ * the game uses. */
+typedef struct shc_host {
+    void  (*log)(int level, const char* module, const char* message);
+    /* Reads a module file. Returns the byte count, or a negative error. The runtime owns
+     * `buffer` and tells the host how large it is; the host does not allocate. */
+    int   (*read_file)(const char* path, char* buffer, int capacity);
+    int   (*file_size)(const char* path);
+    /* Enumerates module directories under the configured modules root. */
+    int   (*list_modules)(char* buffer, int capacity);
+} shc_host;
+
+/* Create and destroy. `host` is copied. */
+shc_runtime* shc_runtime_create(const shc_host* host);
+void         shc_runtime_destroy(shc_runtime* rt);
+
+/* Register one extension point. The descriptor and every string it points at must outlive
+ * the runtime; OpenSHC passes statics. Returns a non-negative point id. */
+int shc_runtime_add_point(shc_runtime* rt, const shc_point_desc* desc);
+
+/* Load the modules named by the host's list_modules, compile and run their init chunk, then
+ * call enable() in dependency order. Returns the number of modules enabled, or a negative
+ * error; `err` receives a message when non-null. */
+int shc_runtime_load_modules(shc_runtime* rt, char* err, int err_capacity);
+
+/* Dispatch. `values` has desc->arity entries; `ret` points at the caller's return slot, or
+ * null for void. Never throws, never longjmps out. */
+shc_dispatch_result shc_runtime_dispatch(shc_runtime* rt, int point_id,
+                                         shc_value* values, void* ret);
+
+/* An around-hook handler needs to call the original. The host passes a continuation the
+ * runtime invokes from script; `ctx` is opaque to the runtime. */
+typedef void (*shc_continuation)(void* ctx, shc_value* values, void* ret);
+
+shc_dispatch_result shc_runtime_dispatch_around(shc_runtime* rt, int point_id,
+                                                shc_value* values, void* ret,
+                                                shc_continuation cont, void* ctx);
+
+/* Events: delivery cannot be refused and nothing is written back. */
+void shc_runtime_publish(shc_runtime* rt, int point_id, const shc_value* values);
+
+/* Does any module subscribe to this point? OpenSHC caches the answer in the point object;
+ * the runtime calls back through shc_host_point_changed when it changes. */
+int shc_runtime_has_subscribers(shc_runtime* rt, int point_id);
+
+/* The runtime calls this (supplied by OpenSHC via shc_runtime_set_notify) when the
+ * subscriber count of a point goes from zero to non-zero or back, so that the hot-path
+ * check stays a plain pointer test. */
+typedef void (*shc_notify)(int point_id, int has_subscribers);
+void shc_runtime_set_notify(shc_runtime* rt, shc_notify notify);
+
+/* ----------------------------------------------------------------- bindings */
+
+/* An engine function exposed to script. Arguments arrive marshalled; the implementation
+ * writes the return slot. `ctx` is whatever was registered with the binding - OpenSHC passes
+ * the function pointer itself, so one generated thunk per signature serves every binding
+ * with that signature. See shc::mod::bind() in bind.hpp. */
+typedef void (*shc_binding_fn)(void* ctx, shc_value* values, void* ret);
+
+int shc_runtime_add_binding(shc_runtime* rt, const shc_point_desc* desc,
+                            shc_binding_fn fn, void* ctx);
+
+/* ----------------------------------------------------------------- tunables */
+
+/* Tunables are read by OpenSHC and written by script. The runtime stores the value in
+ * memory OpenSHC owns, so reading one is a plain load with no call. */
+int shc_runtime_add_tunable(shc_runtime* rt, const shc_point_desc* desc, void* storage);
+
+#if defined(__cplusplus)
+}
+#endif
+
+#endif /* SHC_MOD_ABI_H */

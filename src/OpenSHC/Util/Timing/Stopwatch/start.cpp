@@ -1,5 +1,7 @@
 #include "../Stopwatch.func.hpp"
 
+#include "OpenSHC/Mod/Clock.hpp"
+
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 namespace OpenSHC {
@@ -11,7 +13,7 @@ namespace Util {
         // FUNCTION: STRONGHOLDCRUSADER 0x0046CED0
         void Stopwatch::start()
         {
-            this->startTime_0x8 = timeGetTime();
+            this->startTime_0x8 = OpenSHC::Util::Timing::currentTimeMs();
             this->running_0x4 = TRUE;
         }
 

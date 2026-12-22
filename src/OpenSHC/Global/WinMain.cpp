@@ -72,6 +72,8 @@
 #include "OpenSHC/Globals/DAT_RenderMiniMapOrBinkFlag.hpp"
 #include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
+
+#include "shc/mod/registry.hpp"
 #include "OpenSHC/Globals/DAT_SFXState.hpp"
 #include "OpenSHC/Globals/DAT_ScrollingHandler.hpp"
 #include "OpenSHC/Globals/DAT_SettingsFileState.hpp"
@@ -143,6 +145,16 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
         timeBeginPeriod(timerResolution);
     }
     DAT_SettingsFileState.readUserConfig();
+
+    // Modules load here: after the user configuration is read, so a module sees the
+    // player's settings, and before any content is loaded, so a module may replace it.
+    // Every extension point is registered by this call; until it runs, each one is in
+    // the unsubscribed state that costs a load and a branch.
+    if (!shc::mod::startup("ucp/modules")) {
+        // A module that fails to load must not stop the game starting. The reason is in
+        // ucp-mod.log, and the game runs as if no modules were installed.
+    }
+
     OpenSHC::Game::Skirmish::ReadSkMasters2();
     DAT_WindowAndDirectDraw.createCrusaderWindow(hInstance, s_Crusader_005a22b8, 101);
     DAT_MouseState.waitCursorToggle = 1;
@@ -401,6 +413,10 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     /*
       game loop end
      */
+
+    // The modules stop here: every point goes back to its unsubscribed state before the game
+    // tears down the subsystems a handler might still have reached into.
+    shc::mod::shutdown();
 
     if (timerResolutionSet == 1) {
         timeEndPeriod(timerResolution);

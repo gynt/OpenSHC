@@ -105,6 +105,13 @@ include_directories(
     ${CMAKE_SOURCE_DIR}/src
 )
 
+# The modding framework's C++ side: header-only, C++03, and the only header of it that crosses to
+# the script runtime is C (shc/mod/shc_mod_abi.h). The runtime itself is built separately, because
+# Luau needs C++17 while this target is MSVC1400; cmake/shcluau.cmake has that split and is
+# optional so that a build without the runtime still compiles the points.
+include_directories(${CMAKE_SOURCE_DIR}/dependencies/shcmod/include)
+include(${CMAKE_SOURCE_DIR}/cmake/shcluau.cmake OPTIONAL)
+
 # Include precomp header
 set(PCH_FILE ${CMAKE_SOURCE_DIR}/src/precomp/pch.h)
 

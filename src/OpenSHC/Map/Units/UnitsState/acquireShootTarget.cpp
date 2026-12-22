@@ -1,5 +1,7 @@
 #include "../UnitsState.func.hpp"
 
+#include "OpenSHC/Map/Units/UnitsState.mod.hpp"
+
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
@@ -33,6 +35,15 @@ namespace Map {
         BOOLEnum UnitsState::acquireShootTarget(int unitID)
 
         {
+            // A module may choose this unit's target itself and say so: improved-siegeengines
+            // searches all round for the AI's catapults and trebuchets, where the game's own
+            // search below looks one direction at a time. It sets the target through the
+            // engine's own setter, so the shot is the game's.
+            int taken;
+            if (mod::acquireShootTarget.intercepted(taken, unitID)) {
+                return taken != 0 ? TRUE : FALSE;
+            }
+
             int _entityType;
             int _targetID;
             int _validTargetID = 0;

@@ -1,5 +1,7 @@
 #include "../UnitsState.func.hpp"
 
+#include "OpenSHC/Map/Units/UnitsState.mod.hpp"
+
 #include "OpenSHC/Map/Units/Selection/UnitHitBoxFilter.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
@@ -19,6 +21,14 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0053D9C0
         uint UnitsState::getUnitInHitBox(UnitHitBoxFilter filterMode)
         {
+            // A module may answer this query itself, in which case the search below does not
+            // run: attack-move answers "no unit here" while Alt is held, which is how a click
+            // on a unit becomes a move order. Costs one load and a not-taken branch otherwise.
+            uint answered;
+            if (mod::unitInHitBox.intercepted(answered, filterMode)) {
+                return answered;
+            }
+
             int _hitboxXStart;
             int _hitboxXEnd;
             if (DAT_MouseState.hitboxXStart > DAT_MouseState.hitboxXEnd) {

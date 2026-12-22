@@ -1,5 +1,7 @@
 #include "../GameSynchronyState.func.hpp"
 
+#include "OpenSHC/Synchrony/GameSynchronyState.mod.hpp"
+
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -10,6 +12,14 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x00486A70
     int GameSynchronyState::getLordTypeForPlayer(int playerID)
     {
+        // A module may know the culture of a lord the game does not: aiSwapper replaces a
+        // character wholesale, and themed-buildings asks this question once per player per tick
+        // to decide which church sheet to draw.
+        int culture;
+        if (mod::lordCultureForPlayer.intercepted(culture, playerID)) {
+            return culture;
+        }
+
         // For an AI slot the lord's look (Crusader or Saracen) is not taken from the AIC that
         // defines the rest of the character: it is hardcoded here, per AI type.
         if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1) {
