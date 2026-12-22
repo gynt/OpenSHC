@@ -1,5 +1,7 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Mod/Setup.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -65,6 +67,28 @@ namespace Game {
                 ++resourceType) {
                 this->playerDataArray[playerID].startResources[resourceType]
                     = this->mapAndTime.startGoods[resourceType];
+            }
+            // What a module set for this player, over the map's own. startResources and gold are
+            // separate questions because a trail sets a lord's gold and leaves his goods alone;
+            // with nothing set each of these is a bounds check and a load.
+            {
+                int gold;
+                if (Mod::modStartingGoldFor(playerID, &gold)) {
+                    this->playerDataArray[playerID].startResources[Resources::RT_GOLD] = gold;
+                }
+                for (int resourceType = 0; resourceType < countof(this->playerDataArray[playerID].startResources);
+                    ++resourceType) {
+                    int const extra = Mod::modStartingGoodFor(playerID, resourceType);
+                    if (extra > 0) {
+                        this->playerDataArray[playerID].startResources[resourceType] += extra;
+                    }
+                }
+                for (int unitType = 0; unitType < countof(this->mapAndTime.startingTroops[0]); ++unitType) {
+                    int const troops = Mod::modStartingTroopFor(playerID, unitType);
+                    if (troops > 0) {
+                        this->mapAndTime.startingTroops[playerID - 1][unitType] = troops;
+                    }
+                }
             }
             OS::_memset(this->playerDataArray[playerID].snoozedBuildings, 0,
                 sizeof(this->playerDataArray[playerID].snoozedBuildings));

@@ -3550,6 +3550,7 @@ src/OpenSHC/Mod/Bindings/Outposts.cpp
 src/OpenSHC/Mod/Bindings/Players.cpp
 src/OpenSHC/Mod/Bindings/Rendering.cpp
 src/OpenSHC/Mod/Bindings/Rendering2.cpp
+src/OpenSHC/Mod/Bindings/Setup.cpp
 src/OpenSHC/Mod/Bindings/Text.cpp
 src/OpenSHC/Mod/Bindings/TileQueries.cpp
 src/OpenSHC/Mod/Bindings/Tiles.cpp
