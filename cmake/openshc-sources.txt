@@ -3531,6 +3531,7 @@ src/OpenSHC/Map/Units/UnitsState.mod.cpp
 src/OpenSHC/Mod/Bindings.cpp
 src/OpenSHC/Mod/Bindings/AI.cpp
 src/OpenSHC/Mod/Bindings/AIFiles.cpp
+src/OpenSHC/Mod/Bindings/Allies.cpp
 src/OpenSHC/Mod/Bindings/Balance.cpp
 src/OpenSHC/Mod/Bindings/BuildingCosts.cpp
 src/OpenSHC/Mod/Bindings/Characters.cpp
@@ -3548,8 +3549,10 @@ src/OpenSHC/Mod/Bindings/Outposts.cpp
 src/OpenSHC/Mod/Bindings/Players.cpp
 src/OpenSHC/Mod/Bindings/Rendering.cpp
 src/OpenSHC/Mod/Bindings/Text.cpp
+src/OpenSHC/Mod/Bindings/TileQueries.cpp
 src/OpenSHC/Mod/Bindings/Tiles.cpp
 src/OpenSHC/Mod/Bindings/UnitCommands.cpp
+src/OpenSHC/Mod/Bindings/UnitQueries.cpp
 src/OpenSHC/Mod/Bindings/Units.cpp
 src/OpenSHC/Mod/Clock.cpp
 src/OpenSHC/Mod/Host.cpp

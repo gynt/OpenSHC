@@ -15,6 +15,7 @@
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/TileMapStateConstants.hpp"
+#include "OpenSHC/Mod/BuildingAreas.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -314,6 +315,13 @@ namespace Map {
             uint const tileY = this->buildingY + y;
             if (!DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
                 this->buildingPlacementFail = BPFS_OFF_MAP;
+                return;
+            }
+            // A module may have put this area out of bounds for a while - improved-tunnelers does,
+            // to keep a tunnel entrance from being paved over the tick it is dug. With nothing
+            // denied this is a compare against a tick and a branch.
+            if (Mod::modBuildingAreaDenied((int) tileX, (int) tileY)) {
+                this->buildingPlacementFail = BPFS_BLOCKED;
                 return;
             }
             int const tile = DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile + this->buildingX + x;
