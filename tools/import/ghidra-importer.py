@@ -23,6 +23,8 @@ from skink.utils.unique import unique
 from skink.architecture.lifecycles import build_lifecycles_from_project
 
 from skink.export.context import DEFAULT, Context
+
+from size_expressions import size_options
 ctx: Context = DEFAULT.copy() # type: ignore
 ctx.class_rules.suffix = ""
 ctx.struct_rules.suffix = ""
@@ -99,6 +101,8 @@ NO_LIFECYCLE_IN_ARRAY = (
   "and destroy the array with the runtime's vector iterators, which the original does not link.")
 
 bc = BinaryContext(hash="3BB0A8C1", abbreviation="SHC", reccmp_binary="STRONGHOLDCRUSADER")
+compile_macros = pathlib.Path(__file__).parents[2] / "src" / "precomp" / "CompileMacros.h"
+
 exporter = Exporter(binary_context=bc,
                     transformation_rules=TransformationRules(use_regex = True, regex={"_HoldStrong": "OpenSHC"}),
                     file_rules = FileRules(one_file_per_function=True, one_file_per_method=True),
@@ -203,7 +207,8 @@ namespace UI {
                       0x00583D55: FunctionOverride(prefix="__declspec(noreturn)"), # _exit
                     },
                     # Ghidra has the menu item callbacks as (int, ...), as some are called with more arguments
-                    omit_varargs=lambda f: f.f.properties.additionalProperties.namespace.startswith("_HoldStrong::UI"))
+                    omit_varargs=lambda f: f.f.properties.additionalProperties.namespace.startswith("_HoldStrong::UI"),
+                    **size_options(compile_macros.read_text(encoding="utf-8")))
 
 collection = ExportedContentCollection(ignore_duplicates=True)
 
@@ -366,6 +371,9 @@ def write_patches(output_dir: pathlib.Path):
   write_injected_header(output_dir / "OpenSHC/Map/TileMapState/" / "NeighbourFlagsGlobalAsm.hpp", "NeighbourFlagsGlobalAsm.hpp")
 
   write_injected_header(output_dir / "OpenSHC/Map/Units/" / "TroopValueState.asm.hpp", "TroopValueState.asm.hpp")
+
+for path in exporter.unused_size_expressions():
+  logging.log(logging.WARNING, f"size_expressions.py: not used, is it still in Ghidra under this name? {path}")
 
 if not args.dry_run:
   # TODO: 
