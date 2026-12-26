@@ -49,6 +49,14 @@ parameters, `throw()`, `__declspec(noreturn)`), `const_globals`, `omit_varargs`,
 `injected-headers` are copied as they are. `reimport-ghidra.ps1` leaves the string headers and the `*Constants.hpp`
 headers alone, because they do not come from Ghidra.
 
+### Sizes that depend on a build option
+
+Ghidra only has the original's array bounds, enum values and type sizes. Where a build option in
+`src/precomp/CompileMacros.h` decides them, `size_expressions.py` lists the macro expressions to write instead. An
+array or constant added in Ghidra whose size depends on such an option has to be added there as well. The importer
+warns when an entry no longer fits the program. This needs a skink with
+[gynt/ghidra-skink#13](https://github.com/gynt/ghidra-skink/pull/13).
+
 ## Usage with a .sarif
 
 The headers can also be generated from a SARIF export of the program, which is slower (about ten minutes instead of
