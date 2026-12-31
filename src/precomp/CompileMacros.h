@@ -62,6 +62,26 @@
 // the cells of 5 x 5 tiles of the AI's building heat map along one side of the grid
 #define OPENSHC_MAP_AI_CELL_SIZE 5
 #define OPENSHC_MAP_AI_CELLS_PER_SIDE (OPENSHC_MAP_SIZE / OPENSHC_MAP_AI_CELL_SIZE)
+// how many of these cells from its campground the AI looks for trees, stone, iron, oil and oases: half the grid's width,
+// as in the original. HeatMap::searchDistance, a signed byte, holds one more.
+#ifndef OPENSHC_AI_SEARCH_DISTANCE
+#if OPENSHC_MAP_AI_CELLS_PER_SIDE / 2 > 126
+#define OPENSHC_AI_SEARCH_DISTANCE 126
+#else
+#define OPENSHC_AI_SEARCH_DISTANCE (OPENSHC_MAP_AI_CELLS_PER_SIDE / 2)
+#endif
+#endif
+#define OPENSHC_AI_SEARCH_DISTANCE_ORIGINAL 40
+#if OPENSHC_AI_SEARCH_DISTANCE < 1 || OPENSHC_AI_SEARCH_DISTANCE > 126
+#error "OPENSHC_AI_SEARCH_DISTANCE has to be from 1 to 126"
+#endif
+// findAppropriateWoodCutterGridLocation only takes a cell that scores more than this. Every cell of distance costs
+// AIVWS_DISTANCE_WEIGHT points, so the original's number rules out a cell with few trees from about 40 cells on.
+#if OPENSHC_AI_SEARCH_DISTANCE > OPENSHC_AI_SEARCH_DISTANCE_ORIGINAL
+#define OPENSHC_AI_WOODCUTTER_SCORE_ABOVE -10000
+#else
+#define OPENSHC_AI_WOODCUTTER_SCORE_ABOVE -100
+#endif
 
 // A screen-point table lists the tiles of one orientation in screen order, in rows that alternate between HALF and
 // HALF + 1 tiles (VC_SCREEN_POINT_SHORT_ROW and VC_SCREEN_POINT_LONG_ROW), so a pair of them, the step between two
@@ -305,17 +325,21 @@
 #endif
 
 // The version players announce to each other in the lobby, which only starts a game if all are the same. The original's
-// is 2752588; a build whose structures or path planning differ takes another, as it cannot play with the original.
+// is 2752588; a build whose structures, path planning or AI search differ takes another, as it cannot play with the
+// original.
 #if OPENSHC_MAP_SIZE == OPENSHC_MAP_SIZE_ORIGINAL && OPENSHC_UNIT_LIMIT_IS_ORIGINAL && OPENSHC_MAX_AREAS == 1000       \
-    && !OPENSHC_FIX_AREA_LAYER && !OPENSHC_CUTS_LONG_PATHS
+    && !OPENSHC_FIX_AREA_LAYER && !OPENSHC_CUTS_LONG_PATHS                                                             \
+    && OPENSHC_AI_SEARCH_DISTANCE == OPENSHC_AI_SEARCH_DISTANCE_ORIGINAL
 #define OPENSHC_MULTIPLAYER_VERSION 2752588
-#elif defined(OPENSHC_EXTREME) && OPENSHC_MAP_SIZE == OPENSHC_MAP_SIZE_ORIGINAL
+#elif defined(OPENSHC_EXTREME) && OPENSHC_MAP_SIZE == OPENSHC_MAP_SIZE_ORIGINAL                                        \
+    && OPENSHC_AI_SEARCH_DISTANCE == OPENSHC_AI_SEARCH_DISTANCE_ORIGINAL
 #define OPENSHC_MULTIPLAYER_VERSION 2752588
 #else
 #define OPENSHC_MULTIPLAYER_VERSION                                                                                    \
-    ((int)((((((((((OPENSHC_MAP_SIZE * 31u + OPENSHC_MAX_UNITS) * 31u + OPENSHC_MAX_TRIBES) * 31u                      \
-                       + OPENSHC_MAX_NOTICED_ENEMIES) * 31u + OPENSHC_MAX_ENTITIES) * 31u + OPENSHC_MAX_BUILDINGS)     \
-                     * 31u + OPENSHC_MAX_TREES) * 31u + OPENSHC_MAX_MOATS) * 31u + OPENSHC_MAX_AREAS) * 31u            \
+    ((int)(((((((((((OPENSHC_MAP_SIZE * 31u + OPENSHC_MAX_UNITS) * 31u + OPENSHC_MAX_TRIBES) * 31u                     \
+                        + OPENSHC_MAX_NOTICED_ENEMIES) * 31u + OPENSHC_MAX_ENTITIES) * 31u + OPENSHC_MAX_BUILDINGS)    \
+                      * 31u + OPENSHC_MAX_TREES) * 31u + OPENSHC_MAX_MOATS) * 31u + OPENSHC_MAX_AREAS) * 31u           \
+                   + OPENSHC_AI_SEARCH_DISTANCE) * 31u                                                                 \
                   + OPENSHC_PATH_PLAN_STEPS * 4 + (OPENSHC_FIX_AREA_LAYER) * 2 + (OPENSHC_CUTS_LONG_PATHS))            \
         & 0x3FFFFFFF))
 #endif

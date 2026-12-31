@@ -234,8 +234,9 @@ set(OPENSHC_MAX_AREAS "" CACHE STRING "Areas the path planning tells apart (1000
 set(OPENSHC_PATH_PLAN_STEPS "" CACHE STRING "Steps a unit plans ahead (a multiple of 8 from 800 to 32000)")
 set(OPENSHC_FIX_AREA_LAYER "" CACHE STRING "1 to count areas above number 255 correctly, 0 for the original's count")
 set(OPENSHC_CUTS_LONG_PATHS "" CACHE STRING "1 to walk a path longer than a unit's plan in parts, 0 for the original's plan")
+set(OPENSHC_AI_SEARCH_DISTANCE "" CACHE STRING "Cells of 5 tiles from its campground the AI looks for resources (1 to 126)")
 foreach(LIMIT OPENSHC_MAX_BUILDINGS OPENSHC_MAX_TREES OPENSHC_MAX_MOATS OPENSHC_MAX_AREAS OPENSHC_PATH_PLAN_STEPS
-        OPENSHC_FIX_AREA_LAYER OPENSHC_CUTS_LONG_PATHS)
+        OPENSHC_FIX_AREA_LAYER OPENSHC_CUTS_LONG_PATHS OPENSHC_AI_SEARCH_DISTANCE)
     if(NOT "${${LIMIT}}" STREQUAL "")
         add_compile_definitions(${LIMIT}=${${LIMIT}})
     endif()

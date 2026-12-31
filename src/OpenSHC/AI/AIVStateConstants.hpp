@@ -54,7 +54,7 @@ namespace AI {
     // findAppropriateGridLocationForBuilding, recomputeAIAvailableGridTiles: criteria for a 5x5 heat map cell to be
     // a spot for a resource building, and how far (in cells) and through which cells the search spreads
     typedef enum AIVResourceSpot {
-        AIVRS_MAX_SEARCH_DISTANCE = 40,
+        AIVRS_MAX_SEARCH_DISTANCE = OPENSHC_AI_SEARCH_DISTANCE,
         AIVRS_UNUSABLE_TILES_LIMIT = 16,
         AIVRS_SPREAD_UNUSABLE_TILES_LIMIT = 15,
         AIVRS_IRON_MAX_BLOCKED_TILES = 4,

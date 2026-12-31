@@ -13,7 +13,7 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004EE140
     void AIVState::findAppropriateWoodCutterGridLocation(int playerID)
     {
-        int bestScore = -100;
+        int bestScore = OPENSHC_AI_WOODCUTTER_SCORE_ABOVE;
         uint bestX = -1;
         uint bestY = -1;
         this->algAIndex = 0;

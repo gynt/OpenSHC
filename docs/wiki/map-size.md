@@ -227,6 +227,19 @@ the rest of the map has no area at all. The DE map Crater Lake has 420 areas: th
 1416 pairs of connected tiles in different areas. DE reads the whole number as well. The original's grid can have the fix
 with `OPENSHC_FIX_AREA_LAYER=1`, but every player of a multiplayer game then needs it.
 
+## Where the AI looks for resources
+
+An AI player looks for trees, stone, iron, oil and oases cell by cell on its heat map, starting at its campground. The
+original stops after 40 cells, 200 tiles, which is half the width of its grid. On a larger grid that left an AI without
+woodcutters once the trees nearby were cut. `OPENSHC_AI_SEARCH_DISTANCE` is that number of cells. It is half the grid's
+width unless the CMake option of the same name sets another, so 80 cells at 800. 126 is the most
+`HeatMap::searchDistance` has room for.
+
+A woodcutter's hut needs a second change. The search scores a cell by its trees minus its distance, and the original
+only takes a score above -100, which a cell with one tree misses from 39 cells on. A build that looks further than the
+original has no such floor (`OPENSHC_AI_WOODCUTTER_SCORE_ABOVE`). Near trees still win over far ones, unless the far cell
+has clearly more of them.
+
 ## Buildings, trees, moats and entities
 
 A larger map has more of everything. `OPENSHC_MAX_BUILDINGS` and `OPENSHC_MAX_TREES` grow with the width of the grid (2000
