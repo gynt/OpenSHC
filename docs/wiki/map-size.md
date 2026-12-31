@@ -199,7 +199,7 @@ siege engines and workshops in place, and went on playing: fires burnt, units mo
 ## The path planning
 
 The original's path planning has limits of its own, written for a map of 400 tiles. On the original's grid they stay; a
-larger grid takes numbers that suit it. The first two can be set for either grid.
+larger grid takes numbers that suit it. All but the two `OPENSHC_PATH_SEARCH_*` are CMake options, for either grid.
 
 | macro | 400 grid | 800 grid | meaning |
 |-------|---------:|---------:|---------|
@@ -216,7 +216,8 @@ the distance an assassin looks for a way over walls (`pathFindingWithBuildingsIn
 **Long paths.** The path is traced back from the destination. When the plan is full, the original stops there, so of a
 longer path it keeps the steps nearest the destination and the unit takes them from where it stands. With
 `OPENSHC_CUTS_LONG_PATHS` the plan keeps the steps nearest the unit instead, and `processUnitMove` plans the rest of the
-way when they are done.
+way when they are done. The original's grid can have this with `OPENSHC_CUTS_LONG_PATHS=1`, but every player of a
+multiplayer game then needs it.
 
 **The area layer.** `updateSeparateAreaTileMap` numbers the areas of tiles that are connected, and whether a unit can get
 somewhere is decided by comparing those numbers. It takes a tile without a number as the start of the next area, but the

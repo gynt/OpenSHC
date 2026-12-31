@@ -84,7 +84,7 @@
 #define OPENSHC_MAP_FILE_BUFFER_GROWTH ((OPENSHC_MAP_TILES_COUNT - 80400) * 40)
 
 // The path planning (docs/wiki/map-size.md, "The path planning"). The original's numbers suit its grid and stay with it;
-// a larger grid gets its share. Any of the first four can be set for either grid.
+// a larger grid gets its share. CMakeLists.txt has an option for each of the first four, for either grid.
 //
 // The steps a unit's path plan holds (Unit::pathPlanStart), two to a byte: twice the grid's width, as in the original.
 #ifndef OPENSHC_PATH_PLAN_STEPS
