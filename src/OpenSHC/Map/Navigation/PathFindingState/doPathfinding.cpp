@@ -51,7 +51,7 @@ namespace Map {
             BOOLEnum _found;
             if (this->forceLinkagePathfinding != 0) {
                 _found = this->findLinkageBasedPathOrWalkRadius(
-                    this->unitX, this->unitY, this->destinationX, this->destinationY, 100000, FALSE);
+                    this->unitX, this->unitY, this->destinationX, this->destinationY, OPENSHC_PATH_SEARCH_LIMIT, FALSE);
             } else {
                 if (this->isAssassinMove != 0) {
                     _found = this->findLinkageBasedPathOrWalkRadius(
@@ -62,14 +62,14 @@ namespace Map {
                 }
                 if (_found == FALSE) {
                     if (this->isAssassinMove != 0) {
-                        _found = this->pathFindingWithBuildingsIncluded(
-                            this->unitX, this->unitY, this->destinationX, this->destinationY, 100000, 0);
+                        _found = this->pathFindingWithBuildingsIncluded(this->unitX, this->unitY, this->destinationX,
+                            this->destinationY, OPENSHC_PATH_SEARCH_LIMIT, 0);
                     } else if (this->climbIsIllegal != 0) {
-                        _found = this->findPathUsingClimbingWithHeightMargin16(
-                            this->unitX, this->unitY, this->destinationX, this->destinationY, 100000, FALSE);
+                        _found = this->findPathUsingClimbingWithHeightMargin16(this->unitX, this->unitY,
+                            this->destinationX, this->destinationY, OPENSHC_PATH_SEARCH_LIMIT, FALSE);
                     } else {
-                        _found = this->findLinkageBasedPathOrWalkRadius(
-                            this->unitX, this->unitY, this->destinationX, this->destinationY, 100000, FALSE);
+                        _found = this->findLinkageBasedPathOrWalkRadius(this->unitX, this->unitY, this->destinationX,
+                            this->destinationY, OPENSHC_PATH_SEARCH_LIMIT, FALSE);
                     }
                 }
             }
@@ -86,13 +86,13 @@ namespace Map {
             if (param_2 == 0 && this->pathWallTileCount != 0) {
                 this->searchQueue.pathPlanIndex = 0;
                 if (this->calculatePathKeepAndWallsGatesNotAllowed(
-                        this->unitX, this->unitY, this->destinationX, this->destinationY, 100000)
+                        this->unitX, this->unitY, this->destinationX, this->destinationY, OPENSHC_PATH_SEARCH_LIMIT)
                     != 0) {
                     this->traceAndCommitPathPlan(this->unitX, this->unitY, this->destinationX, this->destinationY, 1);
                     return this->searchQueue.pathPlanIndex;
                 }
                 this->findLinkageBasedPathOrWalkRadius(
-                    this->unitX, this->unitY, this->destinationX, this->destinationY, 100000, FALSE);
+                    this->unitX, this->unitY, this->destinationX, this->destinationY, OPENSHC_PATH_SEARCH_LIMIT, FALSE);
                 this->traceAndCommitPathPlan(this->unitX, this->unitY, this->destinationX, this->destinationY, 1);
             }
             return this->searchQueue.pathPlanIndex;

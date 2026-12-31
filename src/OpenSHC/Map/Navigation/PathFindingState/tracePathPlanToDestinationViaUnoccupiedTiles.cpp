@@ -57,7 +57,7 @@ namespace Map {
                 mov edx, _tile
             trace_loop:
                 add dword ptr _steps, 1
-                cmp dword ptr _steps, 400
+                cmp dword ptr _steps, OPENSHC_MAP_SIZE
                 jge trace_exit
                 mov ax, word ptr _generation
                 mov word ptr [edi + edx*2], ax

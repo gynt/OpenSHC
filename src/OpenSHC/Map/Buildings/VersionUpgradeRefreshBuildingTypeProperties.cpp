@@ -15,7 +15,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A140
     void Buildings::VersionUpgradeRefreshBuildingTypeProperties(int version)
     {
-        for (int buildingID = 1; buildingID < 2000; ++buildingID) {
+        for (int buildingID = 1; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
             if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0) {
                 int buildingType = DAT_BuildingsState.buildings[buildingID].buildingType;
                 DAT_BuildingsState.buildings[buildingID].spriteSheetID

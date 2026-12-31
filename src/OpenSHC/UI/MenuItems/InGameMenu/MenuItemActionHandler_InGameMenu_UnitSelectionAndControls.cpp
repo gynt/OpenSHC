@@ -1597,7 +1597,7 @@ namespace UI {
                                     if (blocked
                                         || !DAT_PathFindingState.calculatePathKeepAndWallsGatesNotAllowed(
                                             DAT_UnitsState.units[id].x, DAT_UnitsState.units[id].y, mouseTileX,
-                                            mouseTileY, 100000)) {
+                                            mouseTileY, OPENSHC_PATH_SEARCH_LIMIT)) {
                                         canReach = FALSE;
                                     }
                                 }

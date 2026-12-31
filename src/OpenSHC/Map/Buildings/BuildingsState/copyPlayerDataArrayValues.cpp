@@ -17,7 +17,7 @@ namespace Map {
         void BuildingsState::copyPlayerDataArrayValues(int fromPlayerID, int toPlayerID)
         {
             BOOLEnum found = FALSE;
-            for (int buildingID = 1; buildingID < 2000; ++buildingID) {
+            for (int buildingID = 1; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
                 if (this->buildings[buildingID].logicalState == BLS_NORMAL
                     && this->buildings[buildingID].owner == fromPlayerID) {
                     this->buildings[buildingID].owner = toPlayerID;

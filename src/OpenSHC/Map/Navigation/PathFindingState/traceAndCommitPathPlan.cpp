@@ -26,6 +26,13 @@ namespace Map {
                 int next = 0;
                 int generation = DAT_TileMapState.WalkLayer[tileUnk];
                 DAT_PathFindingState.pathWallTileCount = 0;
+#if OPENSHC_CUTS_LONG_PATHS
+                // The trace runs back from the destination. Of a path longer than the plan it keeps the steps nearest
+                // the unit, which plans again where they end (UnitsState::processUnitMove). The original stops the
+                // trace instead, and the unit walks the steps nearest the destination from where it stands.
+                static byte tracedSteps[OPENSHC_PATH_PLAN_STEPS];
+                int tracedCount = 0;
+#endif
                 if (tileUnk != start) {
                     do {
                         uint logic = DAT_TileMapState.LogicLayer[tileUnk];
@@ -124,6 +131,23 @@ namespace Map {
                         if (best > 7) {
                             best -= 8;
                         }
+#if OPENSHC_CUTS_LONG_PATHS
+                        tracedSteps[tracedCount % OPENSHC_PATH_PLAN_STEPS] = (byte)best;
+                        tracedCount++;
+                    } while (tracedCount < OPENSHC_MAP_TILES_COUNT && tileUnk != start);
+                }
+                int const planned = tracedCount < OPENSHC_PATH_PLAN_STEPS ? tracedCount : OPENSHC_PATH_PLAN_STEPS;
+                for (int step = 0; step < planned; ++step) {
+                    // two directions per byte, the even step in the low nibble
+                    byte const direction = tracedSteps[(tracedCount - 1 - step) % OPENSHC_PATH_PLAN_STEPS];
+                    if ((step & 1) == 0) {
+                        this->searchQueue.ptrPathPlan[step / 2] = direction;
+                    } else {
+                        this->searchQueue.ptrPathPlan[step / 2] |= direction << 4;
+                    }
+                }
+                this->searchQueue.pathPlanIndex = planned;
+#else
                         /*
                           commit path plan
                          */
@@ -135,9 +159,10 @@ namespace Map {
                                 += (byte)best * '\x10';
                         }
                         this->searchQueue.pathPlanIndex++;
-                    } while ((int)this->searchQueue.pathPlanIndex < 800 && tileUnk != start);
+                    } while ((int)this->searchQueue.pathPlanIndex < OPENSHC_PATH_PLAN_STEPS && tileUnk != start);
                 }
                 this->reverseCurrentPathPlan();
+#endif
             }
         }
 

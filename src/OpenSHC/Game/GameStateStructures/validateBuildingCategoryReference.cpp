@@ -16,7 +16,7 @@ namespace Game {
     void GameStateStructures::validateBuildingCategoryReference(int playerID, int buildingCategory)
     {
         int const buildingID = this->playerDataArray[playerID].buildingEntryInfos[buildingCategory].id;
-        if (buildingID > 0 && buildingID <= 1999) {
+        if (buildingID > 0 && buildingID <= OPENSHC_MAX_BUILDINGS - 1) {
             if (buildingCategory == Player::Enums::BEIE_KEEP) {
                 if (DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_MANORHOUSE
                     && DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_STONEKEEP

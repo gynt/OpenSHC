@@ -14,6 +14,13 @@ namespace Map {
                 this->units[unitID].leftover = leftover;
                 return;
             }
+#if OPENSHC_CUTS_LONG_PATHS
+            // a plan that does not reach the destination yet: shorten the way at its end, once that is planned
+            if (this->units[unitID].totalSizeOfPathPlan == OPENSHC_PATH_PLAN_STEPS) {
+                this->units[unitID].leftover = leftover;
+                return;
+            }
+#endif
             this->units[unitID].leftover = 0;
             if (leftover < this->units[unitID].totalSizeOfPathPlan) {
                 int _destinationX = this->units[unitID].ladderExitXPosition;

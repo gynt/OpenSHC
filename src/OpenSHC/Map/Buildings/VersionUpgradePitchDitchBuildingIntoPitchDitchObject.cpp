@@ -22,7 +22,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A520
     void Buildings::VersionUpgradePitchDitchBuildingIntoPitchDitchObject()
     {
-        for (int buildingID = 1; buildingID < 2000; ++buildingID) {
+        for (int buildingID = 1; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
             if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0
                 && DAT_BuildingsState.buildings[buildingID].buildingType == Buildings::BT_PITCHDITCH) {
                 DAT_TileMapState.BuildingLayer[DAT_BuildingsState.buildings[buildingID].currentTilePositionAdjusted]

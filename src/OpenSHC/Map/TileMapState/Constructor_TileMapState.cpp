@@ -56,7 +56,7 @@ namespace Map {
         this->ptr_SpecialAreasArray = this->specialAreasArray;
         this->ptr_AIZoneLayer = this->AIZoneLayer;
         this->ptr_MiscDisplayLayer = this->MiscDisplayLayer;
-        this->currentMoatCount = 16000;
+        this->currentMoatCount = OPENSHC_MAX_MOATS;
         this->maxPitchDitchCount = 4000;
     }
 

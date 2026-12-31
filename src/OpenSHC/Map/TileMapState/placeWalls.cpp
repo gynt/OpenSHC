@@ -151,7 +151,7 @@ namespace Map {
                         }
                         if ((this->LogicLayer[tile] & L_TREE) != 0) {
                             int const organism = this->OrganismLayer[tile];
-                            if (organism < 2000) {
+                            if (organism < OPENSHC_MAX_TREES) {
                                 switch (DAT_LandscapeState.trees[organism].treeType) {
                                 case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_A:
                                 case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_B:

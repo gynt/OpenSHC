@@ -15,7 +15,7 @@ namespace Map {
     void Buildings::VersionUpgradeSetHovelBuildOrder()
     {
         short buildOrder = 0;
-        for (int buildingID = 1; buildingID < 2000; ++buildingID) {
+        for (int buildingID = 1; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
             if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0
                 && DAT_BuildingsState.buildings[buildingID].buildingType == Buildings::BT_HOVEL) {
                 DAT_BuildingsState.buildings[buildingID].buildMonthOrBuildOrder = buildOrder;

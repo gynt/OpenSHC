@@ -20,7 +20,7 @@ namespace Map {
         if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
             return;
         }
-        for (int buildingID = 1; buildingID < 2000; ++buildingID) {
+        for (int buildingID = 1; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
             if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0) {
                 DAT_BuildingsState.buildings[buildingID].renderColorPlayerID = 0;
             }

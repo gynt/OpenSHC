@@ -111,7 +111,7 @@ namespace Map {
         int dirtySectionMinColumn; // 0x00500228 length: 4
         int dirtySectionMaxColumn; // 0x0050022C length: 4
         char mapping40x40[OPENSHC_MAP_SECTORS_PER_SIDE][OPENSHC_MAP_SECTORS_PER_SIDE]; // 0x00500230 length: 1600
-        Moat moats[16000]; // 0x00500870 length: 256000
+        Moat moats[OPENSHC_MAX_MOATS]; // 0x00500870 length: 256000
         int currentMoatCount; // 0x0053F070 length: 4
         int moatTileCount; // 0x0053F074 length: 4
         undefined4 ALG_MoatXResult; // 0x0053F078 length: 4
@@ -671,8 +671,9 @@ namespace Map {
             int tile, uint x, int y, int damage, int playerID, undefined4 unused, int unitID);
     };
 
-    static_assert_cpp98_obj(
-        OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL || sizeof(TileMapState) == 5589640, TileMapState);
+    static_assert_cpp98_obj(OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
+            || OPENSHC_MAX_MOATS != OPENSHC_MAX_MOATS_ORIGINAL || sizeof(TileMapState) == 5589640,
+        TileMapState);
 
 #pragma pack(pop)
 

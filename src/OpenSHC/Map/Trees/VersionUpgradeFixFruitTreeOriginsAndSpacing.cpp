@@ -14,7 +14,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F37B0
     void Trees::VersionUpgradeFixFruitTreeOriginsAndSpacing()
     {
-        for (int treeID = 1; treeID < 2000; ++treeID) {
+        for (int treeID = 1; treeID < OPENSHC_MAX_TREES; ++treeID) {
             if (DAT_LandscapeState.trees[treeID].treeType == Trees::TT_TREE_OLIVE
                 || DAT_LandscapeState.trees[treeID].treeType == Trees::TT_TREE_DATE
                 || DAT_LandscapeState.trees[treeID].treeType == Trees::TT_TREE_COCONUT

@@ -22,7 +22,7 @@ namespace Map {
         DAT_00ed31a0 = timeGetTime();
         if (DAT_GameState.gameTicksLoadBalancer % 10 == 8) {
             this->maxTreeCount = 0;
-            for (DAT_CurrentTreeID = 1; (int)DAT_CurrentTreeID < 2000; DAT_CurrentTreeID += 1) {
+            for (DAT_CurrentTreeID = 1; (int)DAT_CurrentTreeID < OPENSHC_MAX_TREES; DAT_CurrentTreeID += 1) {
                 if (this->trees[DAT_CurrentTreeID].state != 0) {
                     this->maxTreeCount = DAT_CurrentTreeID + 1;
                 }

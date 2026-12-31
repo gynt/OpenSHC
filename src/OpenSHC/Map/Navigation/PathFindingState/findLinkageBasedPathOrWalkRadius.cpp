@@ -104,7 +104,7 @@ namespace Map {
                 mov esi, _certainPath
                 mov bx, word ptr [esi + edx*2]
                 add bx, 1
-                cmp bx, 0x320
+                cmp bx, OPENSHC_PATH_SEARCH_DISTANCE
                 jge flr_exit
                 mov word ptr _cCardinalDistance, bx
                 mov esi, _yQueue

@@ -12,7 +12,7 @@ namespace Map {
             this->gatePathLinkageUpdatePending = 0;
             this->counter = 0;
             this->clearBuildings();
-            this->maxBuildingsCount = 2000;
+            this->maxBuildingsCount = OPENSHC_MAX_BUILDINGS;
         }
 
     }

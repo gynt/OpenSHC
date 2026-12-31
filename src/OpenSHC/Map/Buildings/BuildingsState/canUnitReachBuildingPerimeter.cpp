@@ -22,7 +22,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00410440
         BOOLEnum BuildingsState::canUnitReachBuildingPerimeter(int buildingID, int unitID)
         {
-            if (buildingID == 0 || buildingID >= 2000) {
+            if (buildingID == 0 || buildingID >= OPENSHC_MAX_BUILDINGS) {
                 return FALSE;
             }
             int const unitArea = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[unitID].tile];

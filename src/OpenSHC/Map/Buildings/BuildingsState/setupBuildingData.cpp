@@ -80,7 +80,7 @@ namespace Map {
                 if (this->buildings[buildingID].logicalState == 0) {
                     break;
                 }
-                if (buildingID >= 1999) {
+                if (buildingID >= OPENSHC_MAX_BUILDINGS - 1) {
                     return 0;
                 }
             }

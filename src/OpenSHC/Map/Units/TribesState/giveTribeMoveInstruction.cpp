@@ -176,16 +176,16 @@ namespace Map {
                     if (!DAT_PathFindingState.isReachedViaLadder) {
                         if (allAssassins) {
                             if (!DAT_PathFindingState.pathFindingWithBuildingsIncluded(
-                                    x1, y1, targetUnitX, targetUnitY, 100000, 0)) {
+                                    x1, y1, targetUnitX, targetUnitY, OPENSHC_PATH_SEARCH_LIMIT, 0)) {
                                 return 0;
                             }
                         } else if (climbing) {
                             if (!DAT_PathFindingState.findPathUsingClimbingWithHeightMargin16(
-                                    x1, y1, targetUnitX, targetUnitY, 100000, FALSE)) {
+                                    x1, y1, targetUnitX, targetUnitY, OPENSHC_PATH_SEARCH_LIMIT, FALSE)) {
                                 return 0;
                             }
                         } else if (!DAT_PathFindingState.findLinkageBasedPathOrWalkRadius(
-                                       x1, y1, targetUnitX, targetUnitY, 100000, FALSE)) {
+                                       x1, y1, targetUnitX, targetUnitY, OPENSHC_PATH_SEARCH_LIMIT, FALSE)) {
                             return 0;
                         }
                     }

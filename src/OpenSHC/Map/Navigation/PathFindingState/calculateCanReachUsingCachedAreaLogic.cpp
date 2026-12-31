@@ -62,7 +62,8 @@ namespace Map {
             int _x1 = tile1 - DAT_ViewportRenderState.translationMatrix[_y1].addXgetTile;
             int _y2 = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile2];
             int _x2 = tile2 - DAT_ViewportRenderState.translationMatrix[_y2].addXgetTile;
-            BOOLEnum const _canReach = this->pathFindingWithBuildingsIncluded(_x1, _y1, _x2, _y2, 100000, 0);
+            BOOLEnum const _canReach
+                = this->pathFindingWithBuildingsIncluded(_x1, _y1, _x2, _y2, OPENSHC_PATH_SEARCH_LIMIT, 0);
             if (_canReach) {
                 for (int _index = 0; _index < countof(this->searchQueue.acceptAreaPairArray1); ++_index) {
                     if (this->searchQueue.acceptAreaPairArray1[_index].area1 == -1) {

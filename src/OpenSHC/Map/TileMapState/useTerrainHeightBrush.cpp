@@ -103,8 +103,8 @@ namespace Map {
 
             if ((this->LogicLayer[brushTile] & L_ROCKY) != 0) {
                 int const organism = this->OrganismLayer[brushTile];
-                if (organism >= 2000) {
-                    DAT_LandscapeState.removeRock(organism - 2000);
+                if (organism >= OPENSHC_MAX_TREES) {
+                    DAT_LandscapeState.removeRock(organism - OPENSHC_MAX_TREES);
                 }
             }
             this->LogicLayer[brushTile] &= ~L_ROCKY;

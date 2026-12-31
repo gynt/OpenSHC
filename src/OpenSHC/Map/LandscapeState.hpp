@@ -43,7 +43,7 @@ namespace Map {
         int maxTreeCount; // 0x00000010 length: 4
         undefined4 x; // 0x00000014 length: 4
         undefined4 y; // 0x00000018 length: 4
-        Tree trees[2000]; // 0x0000001C length: 312000
+        Tree trees[OPENSHC_MAX_TREES]; // 0x0000001C length: 312000
         WindState wind; // 0x0004C2DC length: 28
         Rock rocks[4000]; // 0x0004C2F8 length: 128000
         DWORD creationTime; // 0x0006B6F8 length: 4
@@ -118,7 +118,8 @@ namespace Map {
         void updateTrees();
     };
 
-    static_assert_cpp98_obj(sizeof(LandscapeState) == 440064, LandscapeState);
+    static_assert_cpp98_obj(
+        OPENSHC_MAX_TREES != OPENSHC_MAX_TREES_ORIGINAL || sizeof(LandscapeState) == 440064, LandscapeState);
 
 #pragma pack(pop)
 

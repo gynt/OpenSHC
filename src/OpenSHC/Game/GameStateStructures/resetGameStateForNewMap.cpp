@@ -16,7 +16,7 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x0045B1C0
     void GameStateStructures::resetGameStateForNewMap()
     {
-        DAT_BuildingsState.freeBuildingSlots = 2000;
+        DAT_BuildingsState.freeBuildingSlots = OPENSHC_MAX_BUILDINGS;
         this->gameTicksLoadBalancer = 0;
         this->computeSignPostEntryData();
         DAT_AICState.clearAIDataOfNonAIPlayers();
@@ -39,7 +39,7 @@ namespace Game {
         }
         for (int playerID = 0; playerID < 9; ++playerID) {
             this->mapAndTime.playerBuildingInfoIndex[playerID] = 0;
-            for (int buildingSlot = 0; buildingSlot < 2000; ++buildingSlot) {
+            for (int buildingSlot = 0; buildingSlot < OPENSHC_MAX_BUILDINGS; ++buildingSlot) {
                 this->mapAndTime.playerEnemyBuildingIDs[playerID][buildingSlot] = 0;
                 this->mapAndTime.playerEnemyBuildingUID[playerID][buildingSlot] = 0;
             }

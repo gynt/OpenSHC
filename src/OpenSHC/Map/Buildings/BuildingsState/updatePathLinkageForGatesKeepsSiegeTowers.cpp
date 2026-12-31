@@ -19,7 +19,7 @@ namespace Map {
             }
             this->counter += 1;
             this->gatePathLinkageUpdatePending = 0;
-            for (int buildingID = 1; buildingID < 2000; ++buildingID) {
+            for (int buildingID = 1; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
                 if (DAT_BuildingsState.buildings[buildingID].logicalState == 0
                     || DAT_BuildingsState.buildings[buildingID].logicalState == BLS_REMOVE) {
                     continue;

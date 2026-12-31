@@ -12,7 +12,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F38A0
     void Trees::VersionUpgradeOfCertainTypes()
     {
-        for (int treeID = 1; treeID < 2000; ++treeID) {
+        for (int treeID = 1; treeID < OPENSHC_MAX_TREES; ++treeID) {
             if (DAT_LandscapeState.trees[treeID].state == 2
                 && (DAT_LandscapeState.trees[treeID].treeType == Trees::TT_SHRUB_PIPE_CACTUS
                     || DAT_LandscapeState.trees[treeID].treeType == Trees::TT_SHRUB_SUCCULENT

@@ -92,6 +92,19 @@ namespace Map {
                     short _pathIndex = this->units[unitID].currentIndexInPathPlan;
                     if (_pathIndex >= this->units[unitID].totalSizeOfPathPlan
                         && this->units[unitID].blockedWaitCountdown == 0) {
+#if OPENSHC_CUTS_LONG_PATHS
+                        // the end of a plan that could not hold the whole path: plan the rest of the way
+                        if (this->units[unitID].totalSizeOfPathPlan == OPENSHC_PATH_PLAN_STEPS
+                            && (this->units[unitID].x != this->units[unitID].destinationXPosition
+                                || this->units[unitID].y != this->units[unitID].destinationYPosition)) {
+                            this->units[unitID].stepProgress = 8;
+                            if (this->setDestinationForUnit(unitID, this->units[unitID].destinationXPosition,
+                                    this->units[unitID].destinationYPosition, 0)) {
+                                this->changeDestinationByLeftover(unitID);
+                                return FALSE;
+                            }
+                        }
+#endif
                         this->units[unitID].movementCooldown = 0;
                         this->units[unitID].movementStatus = 0;
                         this->units[unitID].stepProgress = 8;

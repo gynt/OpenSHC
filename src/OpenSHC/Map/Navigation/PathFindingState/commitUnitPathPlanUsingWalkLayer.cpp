@@ -129,7 +129,7 @@ namespace Map {
                         this->searchQueue.ptrPathPlan[this->searchQueue.pathPlanIndex / 2] += bestDirection << 4;
                     }
                     this->searchQueue.pathPlanIndex++;
-                    if (this->searchQueue.pathPlanIndex >= 800) {
+                    if (this->searchQueue.pathPlanIndex >= OPENSHC_PATH_PLAN_STEPS) {
                         break;
                     }
                 }

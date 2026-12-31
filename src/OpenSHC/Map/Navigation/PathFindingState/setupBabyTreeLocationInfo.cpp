@@ -66,7 +66,7 @@ namespace Map {
                     int _candidate = DAT_TileMapState.directionTranslationMatrix[_y][_direction] + _tile;
                     if (DAT_TileMapState.WalkLayer[_candidate] != this->searchGeneration) {
                         int _organism = DAT_TileMapState.OrganismLayer[_candidate];
-                        if ((_organism == 0) || (_organism >= 2000)) {
+                        if ((_organism == 0) || (_organism >= OPENSHC_MAX_TREES)) {
                             int _building = DAT_TileMapState.BuildingLayer[_candidate];
                             if (_building != 0) {
                                 switch (DAT_BuildingsState.buildings[_building].buildingType) {

@@ -168,7 +168,7 @@ namespace Game {
             if (receivedMapVersion < 162) {
                 for (int playerID = 1; playerID < 9; ++playerID) {
                     DAT_GameState.mapAndTime.playerBuildingInfoIndex[playerID] = 0;
-                    for (int buildingSlot = 0; buildingSlot < 2000; ++buildingSlot) {
+                    for (int buildingSlot = 0; buildingSlot < OPENSHC_MAX_BUILDINGS; ++buildingSlot) {
                         DAT_GameState.mapAndTime.playerEnemyBuildingIDs[playerID][buildingSlot] = 0;
                     }
                 }

@@ -133,7 +133,7 @@ namespace Map {
             short stepProgress; // 0x000000F8 length: 2
             short currentIndexInPathPlan; // 0x000000FA length: 2
             short totalSizeOfPathPlan; // 0x000000FC length: 2
-            byte pathPlanStart[400]; // 0x000000FE length: 400
+            byte pathPlanStart[OPENSHC_PATH_PLAN_BYTES]; // 0x000000FE length: 400
             short moveInstructionSpeedDelayTracker; // 0x0000028E length: 2
             short leftover; // 0x00000290 length: 2
             short wallDataID; // 0x00000292 length: 2
@@ -339,7 +339,7 @@ namespace Map {
         } Unit;
 #pragma pack(pop)
 
-        static_assert_cpp98_obj(sizeof(Unit) == 1168, Unit);
+        static_assert_cpp98_obj(sizeof(Unit) == OPENSHC_UNIT_BYTES, Unit);
     } // namespace Units
 } // namespace Map
 } // namespace OpenSHC

@@ -1,5 +1,6 @@
 """
-The array bounds, enum values and type sizes that depend on OPENSHC_MAP_SIZE and OPENSHC_MAX_UNITS.
+The array bounds, enum values and type sizes that depend on OPENSHC_MAP_SIZE, OPENSHC_MAX_UNITS and the limits a larger
+map raises.
 
 Ghidra only knows the original's numbers. The macros are in src/precomp/CompileMacros.h; a branch without the macros of
 one of the two options gets the numbers for it.
@@ -19,6 +20,7 @@ TILES = ("[80400]", "[OPENSHC_MAP_TILES_COUNT]")
 AI_CELLS = ("[6400]", "[OPENSHC_MAP_AI_CELLS_PER_SIDE * OPENSHC_MAP_AI_CELLS_PER_SIDE]")
 SECTORS = ("[1600]", "[OPENSHC_MAP_SECTORS_PER_SIDE * OPENSHC_MAP_SECTORS_PER_SIDE]")
 SECTOR_GRID = ("[40][40]", "[OPENSHC_MAP_SECTORS_PER_SIDE][OPENSHC_MAP_SECTORS_PER_SIDE]")
+BUILDINGS = ("[2000]", "[OPENSHC_MAX_BUILDINGS]")
 MINIMAP_PICTURE = ("[80000]", "[OPENSHC_MAP_HALF * OPENSHC_MAP_SIZE]")
 UNITS = ("[2500]", "[OPENSHC_MAX_UNITS]")
 UNIT_BITMASK = ("[200]", "[OPENSHC_UNIT_BITMASK_WORDS]")
@@ -33,6 +35,13 @@ MAP_BOUNDS: Bounds = {
   "Game::RenderingDefinedData": {
     "MenuItems_NewMapMapsize": ("[7]", "[7 + (OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL)]"),
   },
+  "Map::Navigation::PathFindingState": {"zoneSizesArray": ("[1000]", "[OPENSHC_MAX_AREAS]")},
+  "Map::Units::Unit": {"pathPlanStart": ("[400]", "[OPENSHC_PATH_PLAN_BYTES]")},
+  "Map::Buildings::BuildingsState": {
+    "buildings": BUILDINGS,
+    "DAT_BuildingIDsNeedPeasantsQueue": BUILDINGS,
+  },
+  "Map::LandscapeState": {"trees": ("[2000]", "[OPENSHC_MAX_TREES]")},
   "Map::Navigation::PathFindingStatePartB": dict.fromkeys(
     ("tilesQueue", "yQueue", "xQueue", "unknownAlgLayer"), TILES),
   "Map::TileMapState": {
@@ -47,6 +56,7 @@ MAP_BOUNDS: Bounds = {
                      "AIInfoLayer", "unitDeathHeatMap", "SEC_TileMap1104"), TILES),
     "SEC_PathfindingCostTileMap1105": ("[9][80400]", "[9][OPENSHC_MAP_TILES_COUNT]"),
     "mapping40x40": SECTOR_GRID,
+    "moats": ("[16000]", "[OPENSHC_MAX_MOATS]"),
   },
   "Map::WildlifeState": {
     "grid": SECTOR_GRID,
@@ -61,6 +71,9 @@ MAP_BOUNDS: Bounds = {
   },
   "Synchrony::GameSynchronyState": {
     "HASH_HeatMaps": ("[9][80]", "[9][OPENSHC_MAP_AI_CELLS_PER_SIDE]"),
+    "HASH_Buildings": ("[9][2000]", "[9][OPENSHC_MAX_BUILDINGS]"),
+    "HASH_Trees": ("[9][2000]", "[9][OPENSHC_MAX_TREES]"),
+    "HASH_Moats": ("[9][160]", "[9][OPENSHC_MAX_MOATS / 100]"),
   },
   "UI::MinimapViewState": {
     "pixelBuffer": MINIMAP_PICTURE,
@@ -91,7 +104,9 @@ MAP_VALUES: Values = {
 UNIT_BOUNDS: Bounds = {
   "Game::Player::PlayerData": {"enemyIDArray": ("[2500]", "[OPENSHC_MAX_NOTICED_ENEMIES]")},
   "Game::State::MapAndTimeState": {
-    "playerEnemenyUnitUIDShortList": ("[9][2500]", "[9][OPENSHC_MAX_NOTICED_ENEMIES]"),
+    "playerEnemenyUnitUIDShortList": ("[9][2500]", "[9][OPENSHC_NOTICED_ENEMY_UID_SLOTS]"),
+    "playerEnemyBuildingIDs": ("[9][2000]", "[9][OPENSHC_MAX_BUILDINGS]"),
+    "playerEnemyBuildingUID": ("[9][2000]", "[9][OPENSHC_MAX_BUILDINGS]"),
   },
   "Game::State::UnitSelectionHotKeyEntry": {"units": UNITS},
   "Map::Units::Tribe": {"unitSelectionBitMasked": UNIT_BITMASK},
@@ -108,7 +123,7 @@ UNIT_BOUNDS: Bounds = {
 }
 
 # types that only hold another type that depends on the option
-MAP_HOLDERS = ("Map::Navigation::PathFindingState",)
+MAP_HOLDERS = ()
 UNIT_HOLDERS = ("Game::GameStateStructures", "Synchrony::Networking::PacketUnion",
                 "Synchrony::Networking::PrefixedPacket")
 

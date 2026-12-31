@@ -64,7 +64,7 @@ namespace Map {
             int _areaID = 1;
             DAT_LowLevelMemory.fillMemory_ByteValue(
                 sizeof(DAT_TileMapState.PathConnectionLayer), 0, (void*)(DAT_TileMapState.PathConnectionLayer));
-            DAT_LowLevelMemory.fillMemory_ByteValue(4000, 0, (void*)(this->zoneSizesArray));
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->zoneSizesArray), 0, (void*)(this->zoneSizesArray));
             DAT_BuildingsState.updatePathLinkageTileMap(1);
             int _row = 0;
             int* _rowEnd;
@@ -78,9 +78,14 @@ namespace Map {
                 /*
                   the original tests only the low byte of this 2-byte element
                   (cmp byte ptr [eax*2 + ..], 0), so an area ID that is a multiple of 256
-                  reads as unassigned here. Kept as the original has it.
+                  reads as unassigned here: each of its tiles is counted as an area again, and the area IDs run
+                  out. Kept as the original has it unless OPENSHC_FIX_AREA_LAYER is set (docs/wiki/map-size.md).
                  */
+#if OPENSHC_FIX_AREA_LAYER
+                if (DAT_TileMapState.PathConnectionLayer[_first] != 0
+#else
                 if ((char)DAT_TileMapState.PathConnectionLayer[_first] != 0
+#endif
                     || (DAT_TileMapState.LogicLayer[_first]
                            & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                                | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
@@ -145,7 +150,7 @@ namespace Map {
                 _areaID += 1;
                 // both (short) here and on the store below are load-bearing: dropping them
                 // costs an instruction, so the original kept this value 16 bits wide
-                if (1000 <= (short)_areaID) {
+                if (OPENSHC_MAX_AREAS <= (short)_areaID) {
                     break;
                 }
             }

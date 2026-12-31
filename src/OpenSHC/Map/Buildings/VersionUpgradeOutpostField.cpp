@@ -16,7 +16,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A710
     void Buildings::VersionUpgradeOutpostField()
     {
-        for (int buildingID = 1; buildingID < 2000; ++buildingID) {
+        for (int buildingID = 1; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
             if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0
                 && (DAT_BuildingsState.buildings[buildingID].buildingType
                         == OpenSHC::Map::Buildings::BT_OUTPOST_EUROPEAN

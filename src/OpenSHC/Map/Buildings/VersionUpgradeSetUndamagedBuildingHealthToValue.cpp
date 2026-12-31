@@ -15,7 +15,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A060
     void Buildings::VersionUpgradeSetUndamagedBuildingHealthToValue()
     {
-        for (int buildingID = 1; buildingID < 2000; ++buildingID) {
+        for (int buildingID = 1; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
             if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0
                 && DAT_BuildingsState.buildings[buildingID].currentHealth
                     == DAT_BuildingsState.buildings[buildingID].maxHealth) {

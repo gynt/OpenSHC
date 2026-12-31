@@ -11,7 +11,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0040F1E0
         void BuildingsState::setSignpostDataForBuildings()
         {
-            for (int buildingID = 0; buildingID < 2000; ++buildingID) {
+            for (int buildingID = 0; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
                 if (this->buildings[buildingID].logicalState != 0
                     && this->buildings[buildingID].buildingType == BT_SIGNPOST) {
                     bool alreadyListed = false;

@@ -31,7 +31,12 @@ namespace Game {
         if (zoneSize > (DAT_PathFindingState.sum * KEZS_MAX_SHARE_NUMERATOR) / KEZS_MAX_SHARE_DENOMINATOR) {
             return FALSE;
         }
+#if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
+        // a larger map gets the 400 map's limit
+        switch (min(DAT_TileMapState.mapSize, Map::MC_MAP_SIZE_400)) {
+#else
         switch (DAT_TileMapState.mapSize) {
+#endif
         case Map::MC_MAP_SIZE_160:
             if (zoneSize > KEZS_MAX_MAP_160) {
                 return FALSE;
@@ -47,10 +52,6 @@ namespace Game {
                 return FALSE;
             }
             break;
-#if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
-        // a map of the whole grid gets the 400 map's limit
-        case OPENSHC_MAP_SIZE:
-#endif
         case Map::MC_MAP_SIZE_400:
             if (zoneSize > KEZS_MAX_MAP_400) {
                 return FALSE;

@@ -14,7 +14,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A620
     void Buildings::VersionUpgradeClearBuildings1000AndHigher()
     {
-        for (int buildingID = 1000; buildingID < 2000; ++buildingID) {
+        for (int buildingID = 1000; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
             DAT_LowLevelMemory.fillMemory_ByteValue(
                 sizeof(DAT_BuildingsState.buildings[buildingID]), 0, &DAT_BuildingsState.buildings[buildingID]);
         }

@@ -96,6 +96,16 @@
         "OPENSHC_MAX_TRIBES": "1250",
         "OPENSHC_MAX_NOTICED_ENEMIES": "2500"
       }
+    },
+    {
+      "name": "BiggerMaps",
+      "inherits": "configure-base",
+      "description": "VS2005 NMake (Release with a grid of 800 tiles and 10000 units, which also reads the maps of Crusader Definitive Edition; docs/wiki/map-size.md) x86",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "OPENSHC_MAP_SIZE": "800",
+        "OPENSHC_MAX_UNITS": "10000"
+      }
     }
   ],
   "buildPresets": [
@@ -144,6 +154,11 @@
       "name": "ExtremeOriginal",
       "inherits": "build-base",
       "configurePreset": "ExtremeOriginal"
+    },
+    {
+      "name": "BiggerMaps",
+      "inherits": "build-base",
+      "configurePreset": "BiggerMaps"
     }
   ]
 }

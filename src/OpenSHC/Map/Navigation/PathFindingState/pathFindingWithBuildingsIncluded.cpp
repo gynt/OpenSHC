@@ -69,7 +69,7 @@ namespace Map {
                 int const _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
                 int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 this->searchQueue.currentDistance = DAT_TileMapState.CertainPathLayer[_tile];
-                if (this->searchQueue.currentDistance > 400) {
+                if (this->searchQueue.currentDistance > OPENSHC_MAP_SIZE) {
                     return FALSE;
                 }
                 uint const _logic = DAT_TileMapState.LogicLayer[_tile];

@@ -21,7 +21,7 @@ namespace Map {
         for (int rockID = 0; rockID < countof(this->rocks); ++rockID) {
             DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->rocks[rockID]), 0, &this->rocks[rockID]);
         }
-        this->maxTreeCount = 2000;
+        this->maxTreeCount = OPENSHC_MAX_TREES;
     }
 
 }

@@ -14,7 +14,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A650
     void Buildings::VersionUpgradeKnightsAndStables()
     {
-        for (int buildingID = 0; buildingID < 2000; ++buildingID) {
+        for (int buildingID = 0; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
             if (DAT_BuildingsState.buildings[buildingID].buildingType == Buildings::BT_STABLES) {
                 DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount = 0;
                 for (int unitID = 0; unitID < OPENSHC_MAX_UNITS; ++unitID) {

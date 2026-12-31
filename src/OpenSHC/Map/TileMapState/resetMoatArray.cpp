@@ -13,7 +13,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00500680
     void TileMapState::resetMoatArray()
     {
-        for (int i = 0; i < 16000; ++i) {
+        for (int i = 0; i < OPENSHC_MAX_MOATS; ++i) {
             DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->moats[i]), 0, &this->moats[i]);
         }
         this->moatTileCount = 0;

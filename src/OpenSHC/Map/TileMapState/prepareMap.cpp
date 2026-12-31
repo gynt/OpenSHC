@@ -80,12 +80,12 @@ namespace Map {
         DAT_ViewportRenderState.setViewportBasedOnMapSize();
         DAT_ViewportRenderState.setTileSystemMemoryLookupArrays();
         DAT_ViewportRenderState.tweakValidTilesToExcludeMapBorders();
-        DAT_BuildingsState.maxBuildingsCount = 2000;
+        DAT_BuildingsState.maxBuildingsCount = OPENSHC_MAX_BUILDINGS;
         DAT_UnitsState.maxUnitCount = OPENSHC_MAX_UNITS;
         DAT_PathFindingState.maxClimbDataCount = 200;
         DAT_EntityState.maxEntityCount = OPENSHC_MAX_ENTITIES;
-        this->currentMoatCount = 16000;
-        DAT_LandscapeState.maxTreeCount = 2000;
+        this->currentMoatCount = OPENSHC_MAX_MOATS;
+        DAT_LandscapeState.maxTreeCount = OPENSHC_MAX_TREES;
         this->maxPitchDitchCount = 4000;
         this->resetHeightAndMapBorders(this->mapSize);
         this->toggleFlatView(0);

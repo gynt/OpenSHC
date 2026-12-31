@@ -14,7 +14,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A5F0
     void Buildings::VersionUpgradeClearBuildingCapturingPlayer()
     {
-        for (int buildingID = 1; buildingID < 2000; ++buildingID) {
+        for (int buildingID = 1; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
             if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0) {
                 DAT_BuildingsState.buildings[buildingID].capturingPlayerID = 0;
             }

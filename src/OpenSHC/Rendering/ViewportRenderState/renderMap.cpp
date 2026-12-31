@@ -630,8 +630,8 @@ namespace Rendering {
                                         if ((DAT_00ed3148 & Map::LogicHelpers::L_ROCKY) != 0) {
                                             int rockID = *organism;
                                             int const randomValue = DAT_TileMapState.RandomLayer[layerTileIndex];
-                                            if (rockID >= 2000) {
-                                                rockID -= 2000;
+                                            if (rockID >= OPENSHC_MAX_TREES) {
+                                                rockID -= OPENSHC_MAX_TREES;
                                                 if (DAT_LandscapeState.rocks[rockID].size > 1) {
                                                     DAT_GmImageAddressToBeRendered
                                                         = DAT_LandscapeState.getRandomRockImageOffset(
@@ -2023,7 +2023,7 @@ namespace Rendering {
                                 break;
                         } while (entityID != 0);
                     }
-                    if ((organismID != 0) && (organismID < 2000)) {
+                    if ((organismID != 0) && (organismID < OPENSHC_MAX_TREES)) {
                         DAT_CurrentlyRenderedSpriteID = (GmIDInt)DAT_LandscapeState.trees[organismID].treeGmID;
                         int treeImage = GMFirstPictureIndex[DAT_CurrentlyRenderedSpriteID] - 1
                             + DAT_LandscapeState.trees[organismID].spriteFrame;
@@ -2177,8 +2177,8 @@ namespace Rendering {
                             } else {
                                 if ((DAT_00ed3148 & Map::LogicHelpers::L_ROCKY) != 0) {
                                     int rockID2 = DAT_TileMapState.OrganismLayer[layerTileIndex];
-                                    if (rockID2 >= 2000) {
-                                        rockID2 -= 2000;
+                                    if (rockID2 >= OPENSHC_MAX_TREES) {
+                                        rockID2 -= OPENSHC_MAX_TREES;
                                         if (DAT_LandscapeState.rocks[rockID2].size > 1) {
                                             DAT_GmImageAddressToBeRendered
                                                 = (DAT_LandscapeState.getRandomRockImageOffset(

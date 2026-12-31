@@ -63,7 +63,7 @@ namespace Map {
                     _canReachDestination = FALSE;
                 } else if (!DAT_PathFindingState.calculatePathKeepAndWallsGatesNotAllowed(
                                DAT_UnitsState.units[_combatUnitID].x, DAT_UnitsState.units[_combatUnitID].y,
-                               _destinationX, _destinationY, 100000)) {
+                               _destinationX, _destinationY, OPENSHC_PATH_SEARCH_LIMIT)) {
                     _canReachDestination = FALSE;
                 }
             }

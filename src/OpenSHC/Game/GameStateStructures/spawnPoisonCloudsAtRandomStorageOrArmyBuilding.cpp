@@ -58,7 +58,7 @@ namespace Game {
                         --targetsToSkip;
                         if (targetsToSkip < 0) {
                             this->spawnPoisonCloudsAroundBuilding(buildingID);
-                            buildingID = 2000;
+                            buildingID = OPENSHC_MAX_BUILDINGS;
                         }
                     }
                 }

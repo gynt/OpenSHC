@@ -494,7 +494,7 @@ namespace Map {
                 // declared ahead of their first assignment: folding them in changes the code (each one measured)
                 _unitTribeIndex = 0;
                 _meleeCount = 0;
-                _targetUnitOffset = id * 1168;
+                _targetUnitOffset = id * OPENSHC_UNIT_BYTES;
                 targetUnit = DAT_UnitsState.units + id;
                 if (targetUnit->uid != unitUID) {
                     return FALSE;

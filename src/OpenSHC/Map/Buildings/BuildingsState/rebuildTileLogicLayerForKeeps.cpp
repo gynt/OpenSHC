@@ -15,7 +15,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00419BE0
         void BuildingsState::rebuildTileLogicLayerForKeeps()
         {
-            for (int buildingID = 1; buildingID < 2000; ++buildingID) {
+            for (int buildingID = 1; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
                 if (DAT_BuildingsState.buildings[buildingID].logicalState != 0
                     && DAT_BuildingDefinedData
                             .BuildingIsKeepArray[DAT_BuildingsState.buildings[buildingID].buildingType]

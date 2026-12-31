@@ -12,10 +12,10 @@ namespace Map {
         void BuildingsState::clearBuildings()
         {
             this->structCount = 0;
-            for (int buildingID = 0; buildingID < 2000; ++buildingID) {
+            for (int buildingID = 0; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
                 DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(Building), 0, &this->buildings[buildingID]);
             }
-            this->maxBuildingsCount = 2000;
+            this->maxBuildingsCount = OPENSHC_MAX_BUILDINGS;
         }
 
     }

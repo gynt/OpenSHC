@@ -15,7 +15,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00419AC0
         void BuildingsState::rebuildTileLogicLayerForGatesAndWalls()
         {
-            for (int buildingID = 1; buildingID < 2000; ++buildingID) {
+            for (int buildingID = 1; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
                 if (DAT_BuildingsState.buildings[buildingID].logicalState != 0
                     && (DAT_BuildingsState.buildings[buildingID].buildingType == BT_GATEHOUSELARGE
                         || DAT_BuildingsState.buildings[buildingID].buildingType == BT_GATEHOUSESMALL

@@ -82,7 +82,7 @@ namespace Map {
             undefined1 padding_0xd0[8]; // 0x000000D0 length: 8
             int numberOfClimbTeleports; // 0x000000D8 length: 4
             int debugGreatestClimbLoading; // 0x000000DC length: 4
-            int zoneSizesArray[1000]; // 0x000000E0 length: 4000
+            int zoneSizesArray[OPENSHC_MAX_AREAS]; // 0x000000E0 length: 4000
             int sum; // 0x00001080 length: 4
             ClimbData climbData[200]; // 0x00001084 length: 103200
             PathFindingStatePartB searchQueue; // 0x0001A3A4 length: 729804
@@ -344,8 +344,9 @@ namespace Map {
             undefined4 retraceAndCommitPathPlan();
         };
 
-        static_assert_cpp98_obj(
-            OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL || sizeof(PathFindingState) == 837232, PathFindingState);
+        static_assert_cpp98_obj(OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
+                || sizeof(PathFindingState) == 837232 + (OPENSHC_MAX_AREAS - 1000) * 4,
+            PathFindingState);
 
 #pragma pack(pop)
 

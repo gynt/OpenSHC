@@ -12,7 +12,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004197C0
         void BuildingsState::updatePathLinkageLayerForAllBuildings()
         {
-            for (int buildingID = 1; buildingID < 2000; ++buildingID) {
+            for (int buildingID = 1; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
                 if (DAT_BuildingsState.buildings[buildingID].logicalState != 0) {
                     DAT_TileMapState.updatePathLinkagesForBuilding(buildingID);
                 }

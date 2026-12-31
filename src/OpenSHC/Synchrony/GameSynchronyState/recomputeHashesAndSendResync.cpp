@@ -46,7 +46,8 @@ namespace Synchrony {
             int const saved420 = DAT_UnitsState.units[unit].ropeDrawY;
             DAT_UnitsState.units[unit].ropeDrawY = 0;
             DAT_UnitsState.units[unit].ropeDrawX = 0;
-            hash = DAT_DirectionAlgorithmState.computeHash(1028, (int*)&DAT_UnitsState.units[unit].logicalState);
+            hash = DAT_DirectionAlgorithmState.computeHash(1028 + OPENSHC_UNIT_BYTES - OPENSHC_UNIT_BYTES_ORIGINAL,
+                (int*)&DAT_UnitsState.units[unit].logicalState);
             hash += DAT_UnitsState.units[unit].animationLeapTicksTotal + DAT_UnitsState.units[unit].animationSpeed
                 + DAT_UnitsState.units[unit].animationTicker;
             subTotal += hash;

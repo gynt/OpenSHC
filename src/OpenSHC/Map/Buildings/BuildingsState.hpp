@@ -42,11 +42,11 @@ namespace Map {
             int maxBuildingsCount; // 0x00000008 length: 4
             int freeBuildingSlots; // 0x0000000C length: 4
             int tileGraphicsRefreshCountdown; // 0x00000010 length: 4
-            Building buildings[2000]; // 0x00000014 length: 1624000
+            Building buildings[OPENSHC_MAX_BUILDINGS]; // 0x00000014 length: 1624000
             BuildingCostStruct buildingCosts[110]; // 0x0018C7D4 length: 2200
             int gatePathLinkageUpdatePending; // 0x0018D06C length: 4
             undefined4 counter; // 0x0018D070 length: 4
-            short DAT_BuildingIDsNeedPeasantsQueue[2000]; // 0x0018D074 length: 4000
+            short DAT_BuildingIDsNeedPeasantsQueue[OPENSHC_MAX_BUILDINGS]; // 0x0018D074 length: 4000
             int DAT_CountOfBuildingsNeedPeasants; // 0x0018E014 length: 4
             int campfireSpotX; // 0x0018E018 length: 4
             int campfireSpotY; // 0x0018E01C length: 4
@@ -429,7 +429,9 @@ namespace Map {
                 PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion);
         };
 
-        static_assert_cpp98_obj(sizeof(BuildingsState) == 1630344, BuildingsState);
+        static_assert_cpp98_obj(
+            OPENSHC_MAX_BUILDINGS != OPENSHC_MAX_BUILDINGS_ORIGINAL || sizeof(BuildingsState) == 1630344,
+            BuildingsState);
 
 #pragma pack(pop)
 

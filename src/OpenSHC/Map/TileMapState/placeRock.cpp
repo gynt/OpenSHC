@@ -145,7 +145,7 @@ namespace Map {
                 | L_RIVER | L_FORD | L_MARSH | L_MOAT | L_OIL);
             this->Logic2Layer[tile] = 0;
             this->LogicLayer[tile] |= L_ROCKY;
-            this->OrganismLayer[tile] = rockID + 2000;
+            this->OrganismLayer[tile] = rockID + OPENSHC_MAX_TREES;
         } while (index < this->constructionTileCount);
         DAT_PathFindingState.updateWalkAndPathLayer(9, x, y);
         DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;

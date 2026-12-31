@@ -96,8 +96,8 @@ namespace Map {
             }
             if ((this->LogicLayer[tile] & L_ROCKY) != 0) {
                 int rock = this->OrganismLayer[tile];
-                if (rock >= 2000) {
-                    DAT_LandscapeState.removeRock(rock - 2000);
+                if (rock >= OPENSHC_MAX_TREES) {
+                    DAT_LandscapeState.removeRock(rock - OPENSHC_MAX_TREES);
                     this->getBuildingSizeIndexMappingData(index, buildingSize);
                     DAT_PathFindingState.updateWalkAndPathLayer(8, this->buildingX + x, this->buildingY + y);
                 }
@@ -108,7 +108,7 @@ namespace Map {
             this->DamageLayer[tile] = 0;
             if ((this->LogicLayer[tile] & L_TREE) != 0) {
                 int tree = this->OrganismLayer[tile];
-                if (tree < 2000) {
+                if (tree < OPENSHC_MAX_TREES) {
                     switch (DAT_LandscapeState.trees[tree].treeType) {
                     case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_A:
                     case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_B:

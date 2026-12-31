@@ -24,7 +24,7 @@ namespace Map {
         {
             // Swaps all buildings of the players param_1 and param_2
             BOOLEnum swapped = FALSE;
-            for (int i = 1; i < 2000; ++i) {
+            for (int i = 1; i < OPENSHC_MAX_BUILDINGS; ++i) {
                 if (this->buildings[i].logicalState != BLS_NORMAL) {
                     continue;
                 }

@@ -1438,8 +1438,8 @@ namespace Map {
                                     = GMFirstPictureIndex[9] + this->wallCornerRotation - 1;
                                 this->MiscDisplayLayer[this->scanTile] |= MD_PILLAR_Y_OFFSETUnk;
                                 rockIndexId = this->OrganismLayer[this->scanTile];
-                                if (rockIndexId >= 2000) {
-                                    rockIndexId -= 2000;
+                                if (rockIndexId >= OPENSHC_MAX_TREES) {
+                                    rockIndexId -= OPENSHC_MAX_TREES;
                                     if (DAT_LandscapeState.rocks[rockIndexId].tile != this->scanTile) {
                                         continue;
                                     }

@@ -65,7 +65,7 @@ namespace Synchrony {
             index = 0;
         case 1:
             if (this->sharedDesyncFlags[1]) {
-                for (; index < 2000; ++index) {
+                for (; index < OPENSHC_MAX_BUILDINGS; ++index) {
                     for (int player = 1; player < 9; ++player) {
                         if (this->currentPlayerFullIDArray[player] != -1
                             && this->HASH_Buildings[DAT_GameSynchronyState.currentPlayerSlotID][index]
@@ -88,7 +88,7 @@ namespace Synchrony {
             index = 0;
         case 2:
             if (this->sharedDesyncFlags[2]) {
-                for (; index < 2000; ++index) {
+                for (; index < OPENSHC_MAX_TREES; ++index) {
                     for (int player = 1; player < 9; ++player) {
                         if (this->currentPlayerFullIDArray[player] != -1
                             && this->HASH_Trees[DAT_GameSynchronyState.currentPlayerSlotID][index]
@@ -203,7 +203,7 @@ namespace Synchrony {
             index = 0;
         case 7:
             if (this->sharedDesyncFlags[8]) {
-                for (; index < 160; ++index) {
+                for (; index < countof(this->HASH_Moats[0]); ++index) {
                     for (int player = 1; player < 9; ++player) {
                         if (this->currentPlayerFullIDArray[player] != -1
                             && this->HASH_Moats[DAT_GameSynchronyState.currentPlayerSlotID][index]

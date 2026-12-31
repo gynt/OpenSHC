@@ -15,7 +15,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A390
     void Buildings::VersionUpgradeSetBuildingsEmployeeCountToValue()
     {
-        for (int buildingID = 1; buildingID < 2000; ++buildingID) {
+        for (int buildingID = 1; buildingID < OPENSHC_MAX_BUILDINGS; ++buildingID) {
             if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0) {
                 DAT_BuildingsState.buildings[buildingID].buildingTypeBasedEmployeeCount
                     = DAT_BuildingDefinedData

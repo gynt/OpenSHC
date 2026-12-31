@@ -19,13 +19,13 @@ namespace Map {
             if (horseAndRamCount != 0) {
                 DAT_PathFindingState.calculatePathKeepAndWallsGatesNotAllowed(
                     DAT_UnitsState.units[selectionTargetUnitID].x, DAT_UnitsState.units[selectionTargetUnitID].y, -1,
-                    -1, 100000);
+                    -1, OPENSHC_PATH_SEARCH_LIMIT);
             } else if (allAssassins) {
                 DAT_PathFindingState.pathFindingWithBuildingsIncluded(DAT_UnitsState.units[selectionTargetUnitID].x,
-                    DAT_UnitsState.units[selectionTargetUnitID].y, -1, -1, 100000, 0);
+                    DAT_UnitsState.units[selectionTargetUnitID].y, -1, -1, OPENSHC_PATH_SEARCH_LIMIT, 0);
             } else {
                 DAT_PathFindingState.findLinkageBasedPathOrWalkRadius(DAT_UnitsState.units[selectionTargetUnitID].x,
-                    DAT_UnitsState.units[selectionTargetUnitID].y, -1, -1, 100000, FALSE);
+                    DAT_UnitsState.units[selectionTargetUnitID].y, -1, -1, OPENSHC_PATH_SEARCH_LIMIT, FALSE);
             }
             for (int i = 0; DAT_PathFindingState.searchQueue.destinationsArray[i].tile1 != 0; ++i) {
                 if (DAT_TileMapState.WalkLayer[DAT_PathFindingState.searchQueue.destinationsArray[i].tile1]

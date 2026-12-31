@@ -10,7 +10,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x005002D0
     void TileMapState::clearMoatData(uint moatID)
     {
-        if (moatID > 15999) {
+        if (moatID > OPENSHC_MAX_MOATS - 1) {
             return;
         }
         DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->moats[moatID]), 0, &this->moats[moatID]);

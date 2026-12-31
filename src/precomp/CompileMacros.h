@@ -83,6 +83,56 @@
 // makes it 40 bytes larger.
 #define OPENSHC_MAP_FILE_BUFFER_GROWTH ((OPENSHC_MAP_TILES_COUNT - 80400) * 40)
 
+// The path planning (docs/wiki/map-size.md, "The path planning"). The original's numbers suit its grid and stay with it;
+// a larger grid gets its share. Any of the first four can be set for either grid.
+//
+// The steps a unit's path plan holds (Unit::pathPlanStart), two to a byte: twice the grid's width, as in the original.
+#ifndef OPENSHC_PATH_PLAN_STEPS
+#define OPENSHC_PATH_PLAN_STEPS (2 * OPENSHC_MAP_SIZE)
+#endif
+#define OPENSHC_PATH_PLAN_STEPS_ORIGINAL 800
+#define OPENSHC_PATH_PLAN_BYTES (OPENSHC_PATH_PLAN_STEPS / 2)
+#define OPENSHC_UNIT_BYTES_ORIGINAL 1168
+#define OPENSHC_UNIT_BYTES                                                                                             \
+    (OPENSHC_UNIT_BYTES_ORIGINAL + OPENSHC_PATH_PLAN_BYTES - OPENSHC_PATH_PLAN_STEPS_ORIGINAL / 2)
+
+// The areas updateSeparateAreaTileMap counts, area 0 included; the tiles of any further area stay without one. An area
+// ID is a short.
+#ifndef OPENSHC_MAX_AREAS
+#if OPENSHC_MAP_SIZE == OPENSHC_MAP_SIZE_ORIGINAL
+#define OPENSHC_MAX_AREAS 1000
+#else
+#define OPENSHC_MAX_AREAS (OPENSHC_MAP_TILES_COUNT / 80)
+#endif
+#endif
+
+// Whether the count of the areas reads an area's whole ID, not only its low byte as the original does, and whether a
+// path longer than a unit's plan is walked in parts.
+#ifndef OPENSHC_FIX_AREA_LAYER
+#define OPENSHC_FIX_AREA_LAYER (OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL)
+#endif
+#ifndef OPENSHC_CUTS_LONG_PATHS
+#define OPENSHC_CUTS_LONG_PATHS (OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL)
+#endif
+
+// The tiles a search for a path visits, more than the grid has, and the path cost it gives up at, where a straight step
+// costs one and a diagonal one two. Another grid's cost only has to fit the short CertainPathLayer keeps it in.
+#if OPENSHC_MAP_SIZE == OPENSHC_MAP_SIZE_ORIGINAL
+#define OPENSHC_PATH_SEARCH_LIMIT 100000
+#define OPENSHC_PATH_SEARCH_DISTANCE 800
+#else
+#define OPENSHC_PATH_SEARCH_LIMIT (OPENSHC_MAP_TILES_COUNT / 4 * 5)
+#define OPENSHC_PATH_SEARCH_DISTANCE 32000
+#endif
+
+#if OPENSHC_PATH_PLAN_STEPS % 8 != 0 || OPENSHC_PATH_PLAN_STEPS < OPENSHC_PATH_PLAN_STEPS_ORIGINAL                     \
+    || OPENSHC_PATH_PLAN_STEPS > 32000
+#error "OPENSHC_PATH_PLAN_STEPS has to be a multiple of 8 from 800 to 32000"
+#endif
+#if OPENSHC_MAX_AREAS < 1000 || OPENSHC_MAX_AREAS > 32767
+#error "OPENSHC_MAX_AREAS has to be from 1000 to 32767"
+#endif
+
 // The diamond needs an even grid and the sectors and heat-map cells a whole number of them per side. The map sizes a
 // game can be started with go up to 400 (MC_MAP_SIZE_400), and they have to fit.
 #if OPENSHC_MAP_SIZE % 10 != 0
@@ -142,23 +192,56 @@
 // The entities: projectiles, fires, smoke and the other things on the map that are not units or buildings. The
 // original has 3000, entity 0 unused.
 #ifndef OPENSHC_MAX_ENTITIES
+#if OPENSHC_MAP_SIZE == OPENSHC_MAP_SIZE_ORIGINAL
 #define OPENSHC_MAX_ENTITIES 3000
+#else
+#define OPENSHC_MAX_ENTITIES 6000
+#endif
 #endif
 #define OPENSHC_MAX_ENTITIES_ORIGINAL 3000
 
-// Whether all four are the original's. The sizes asserted for the structures that hold units, tribes, enemies and
-// entities, and the offsets in their comments, are the original's, so those asserts only apply then.
+// The buildings, trees and moat tiles, which a larger map has more of: see docs/wiki/map-size.md. Slot 0 of each is
+// unused. The numbers of a larger grid are those of Crusader DE at 800. A tile's OrganismLayer holds the ID of its tree,
+// or that of its rock behind the trees' (OPENSHC_MAX_TREES + the rock's ID), so the two have to fit a short together.
+#define OPENSHC_MAX_BUILDINGS_ORIGINAL 2000
+#define OPENSHC_MAX_TREES_ORIGINAL 2000
+#define OPENSHC_MAX_MOATS_ORIGINAL 16000
+#ifndef OPENSHC_MAX_BUILDINGS
+#define OPENSHC_MAX_BUILDINGS (OPENSHC_MAP_SIZE / 100 * 500)
+#endif
+#ifndef OPENSHC_MAX_TREES
+#define OPENSHC_MAX_TREES (OPENSHC_MAP_SIZE / 100 * 500)
+#endif
+#ifndef OPENSHC_MAX_MOATS
+#define OPENSHC_MAX_MOATS (OPENSHC_MAP_SIZE / 100 * OPENSHC_MAP_SIZE / 100 * 1000)
+#endif
+#if OPENSHC_MAX_BUILDINGS < OPENSHC_MAX_BUILDINGS_ORIGINAL || OPENSHC_MAX_BUILDINGS > 32767
+#error "OPENSHC_MAX_BUILDINGS has to be from 2000 to 32767"
+#endif
+#if OPENSHC_MAX_TREES < OPENSHC_MAX_TREES_ORIGINAL || OPENSHC_MAX_TREES > 28767
+#error "OPENSHC_MAX_TREES has to be from 2000 to 28767"
+#endif
+#if OPENSHC_MAX_MOATS < OPENSHC_MAX_MOATS_ORIGINAL || OPENSHC_MAX_MOATS % 100 != 0
+#error "OPENSHC_MAX_MOATS has to be a multiple of 100, at least 16000"
+#endif
+
+// Whether all limits are the original's. The sizes asserted for the structures that hold units, tribes, enemies,
+// entities and lists of buildings, and the offsets in their comments, are the original's, so those asserts only apply
+// then.
 #define OPENSHC_UNIT_LIMIT_IS_ORIGINAL                                                                                 \
     (OPENSHC_MAX_UNITS == OPENSHC_MAX_UNITS_ORIGINAL && OPENSHC_MAX_TRIBES == OPENSHC_MAX_TRIBES_ORIGINAL              \
         && OPENSHC_MAX_NOTICED_ENEMIES == OPENSHC_MAX_NOTICED_ENEMIES_ORIGINAL                                         \
-        && OPENSHC_MAX_ENTITIES == OPENSHC_MAX_ENTITIES_ORIGINAL)
+        && OPENSHC_MAX_ENTITIES == OPENSHC_MAX_ENTITIES_ORIGINAL                                                       \
+        && OPENSHC_MAX_BUILDINGS == OPENSHC_MAX_BUILDINGS_ORIGINAL && OPENSHC_MAX_TREES == OPENSHC_MAX_TREES_ORIGINAL  \
+        && OPENSHC_MAX_MOATS == OPENSHC_MAX_MOATS_ORIGINAL && OPENSHC_UNIT_BYTES == OPENSHC_UNIT_BYTES_ORIGINAL)
 
-// Whether maps and saved games of the original's limits are converted as they are read. Crusader Extreme reads its
-// own files, of its own limits, as they are.
+// Whether maps and saved games of other sizes are converted as they are read (FilePackager/FileConversion.hpp): those of
+// the original, Crusader Extreme and Crusader DE, and of builds with smaller limits. Crusader Extreme reads its own files,
+// of its own limits, as they are.
 #ifdef OPENSHC_EXTREME
-#define OPENSHC_CONVERTS_ORIGINAL_FILES 0
+#define OPENSHC_CONVERTS_FILES (OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL)
 #else
-#define OPENSHC_CONVERTS_ORIGINAL_FILES (!OPENSHC_UNIT_LIMIT_IS_ORIGINAL)
+#define OPENSHC_CONVERTS_FILES (OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL || !OPENSHC_UNIT_LIMIT_IS_ORIGINAL)
 #endif
 
 // A selection, and the units of a tribe, are a bitmask of one bit per unit slot in words of 16 bits. The original's
@@ -183,7 +266,8 @@
 // The desync check hashes the map and time state from its syncedStateBase on in parts of 14566 bytes, 18 of them and a
 // last one of 16 bytes in the original. The enemy lists in it make it larger.
 #define OPENSHC_MAP_AND_TIME_SYNCED_BYTES                                                                              \
-    (262204 + 9 * 4 * (OPENSHC_NOTICED_ENEMY_UID_SLOTS - OPENSHC_MAX_NOTICED_ENEMIES_ORIGINAL))
+    (262204 + 9 * 4 * (OPENSHC_NOTICED_ENEMY_UID_SLOTS - OPENSHC_MAX_NOTICED_ENEMIES_ORIGINAL)                         \
+        + 9 * 2 * 4 * (OPENSHC_MAX_BUILDINGS - OPENSHC_MAX_BUILDINGS_ORIGINAL))
 #ifndef OPENSHC_MAP_AND_TIME_SYNC_PART_BYTES
 #define OPENSHC_MAP_AND_TIME_SYNC_PART_BYTES 14566
 #endif
@@ -197,7 +281,10 @@
 // one player's data, which holds the enemy list.
 #define OPENSHC_SHARED_HASHES_GROWTH                                                                                   \
     (4 * (OPENSHC_MAX_UNITS - OPENSHC_MAX_UNITS_ORIGINAL) + 4 * (OPENSHC_MAX_TRIBES - OPENSHC_MAX_TRIBES_ORIGINAL)     \
-        + 4 * (OPENSHC_MAP_AND_TIME_SYNC_PARTS - 18))
+        + 4 * (OPENSHC_MAX_BUILDINGS - OPENSHC_MAX_BUILDINGS_ORIGINAL)                                                 \
+        + 4 * (OPENSHC_MAX_TREES - OPENSHC_MAX_TREES_ORIGINAL)                                                         \
+        + 4 * (OPENSHC_MAX_ENTITIES - OPENSHC_MAX_ENTITIES_ORIGINAL)                                                   \
+        + 4 * (OPENSHC_MAX_MOATS - OPENSHC_MAX_MOATS_ORIGINAL) / 100 + 4 * (OPENSHC_MAP_AND_TIME_SYNC_PARTS - 18))
 #define OPENSHC_PLAYER_DATA_RESYNC_BYTES                                                                               \
     (14840 + 2 * (OPENSHC_MAX_NOTICED_ENEMIES - OPENSHC_MAX_NOTICED_ENEMIES_ORIGINAL))
 #ifdef OPENSHC_COMMAND_BUFFER_SIZE
@@ -212,11 +299,17 @@
 
 // Maps and saves are read and written through a buffer that holds every section of the file, 6000000 bytes in the
 // original. Each section that holds units, tribes or enemies adds what it grows by, uncompressed: the units (1168
-// bytes each) and the hotkey groups (ten of 8 bytes a unit slot), the tribes, the players' enemy lists (nine of 2
-// bytes an enemy) and the map and time state's (nine of 4 bytes). A larger grid adds its tiles.
+// bytes each, or more with a longer path plan) and the hotkey groups (ten of 8 bytes a unit slot), the tribes, the players' enemy lists (nine of 2
+// bytes an enemy) and the map and time state's (nine of 4 bytes). So do
+// the buildings (812 bytes and nine list entries of 8), trees, moats and entities, and a larger grid's tiles.
 #ifndef OPENSHC_FILE_BUFFER_SIZE
 #define OPENSHC_FILE_BUFFER_SIZE                                                                                       \
-    (6000000 + (1168 + 80) * (OPENSHC_MAX_UNITS - OPENSHC_MAX_UNITS_ORIGINAL)                                          \
+    (6000000 + (OPENSHC_UNIT_BYTES + 80) * OPENSHC_MAX_UNITS                                                           \
+        - (OPENSHC_UNIT_BYTES_ORIGINAL + 80) * OPENSHC_MAX_UNITS_ORIGINAL                                              \
+        + (812 + 72) * (OPENSHC_MAX_BUILDINGS - OPENSHC_MAX_BUILDINGS_ORIGINAL)                                        \
+        + 156 * (OPENSHC_MAX_TREES - OPENSHC_MAX_TREES_ORIGINAL)                                                       \
+        + 16 * (OPENSHC_MAX_MOATS - OPENSHC_MAX_MOATS_ORIGINAL)                                                        \
+        + 232 * (OPENSHC_MAX_ENTITIES - OPENSHC_MAX_ENTITIES_ORIGINAL)                                                 \
         + OPENSHC_MAX_TRIBES * OPENSHC_TRIBE_BYTES - OPENSHC_MAX_TRIBES_ORIGINAL * 820                                 \
         + 18 * (OPENSHC_MAX_NOTICED_ENEMIES - OPENSHC_MAX_NOTICED_ENEMIES_ORIGINAL)                                    \
         + 36 * (OPENSHC_NOTICED_ENEMY_UID_SLOTS - OPENSHC_MAX_NOTICED_ENEMIES_ORIGINAL)                                        + OPENSHC_MAP_FILE_BUFFER_GROWTH)

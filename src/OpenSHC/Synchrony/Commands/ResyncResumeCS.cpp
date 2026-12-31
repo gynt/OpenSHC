@@ -91,8 +91,8 @@ namespace Synchrony {
         }
         DAT_MinimapViewState.triggerMinimapRedraw(1);
         DAT_EntityState.maxEntityCount = OPENSHC_MAX_ENTITIES;
-        DAT_BuildingsState.maxBuildingsCount = 2000;
-        DAT_LandscapeState.maxTreeCount = 2000;
+        DAT_BuildingsState.maxBuildingsCount = OPENSHC_MAX_BUILDINGS;
+        DAT_LandscapeState.maxTreeCount = OPENSHC_MAX_TREES;
         DAT_UnitsState.maxUnitCount = OPENSHC_MAX_UNITS;
         DAT_TileMapState.currentMoatCount = 16000;
         DAT_TileMapState.maxPitchDitchCount = 4000;

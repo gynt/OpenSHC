@@ -223,10 +223,22 @@ elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
 endif()
 
 # The width and height of the map grid; the original's is 400. src/precomp/CompileMacros.h derives every
-# size-dependent constant from it (docs/wiki/map-size.md). A build with another value no longer reads the original's
-# maps and saves, and reccmp only compares a build with 400.
+# size-dependent constant from it (docs/wiki/map-size.md). reccmp only compares a build with 400.
 set(OPENSHC_MAP_SIZE 400 CACHE STRING "Width and height of the map grid (even, a multiple of 10, at least 400)")
 add_compile_definitions(OPENSHC_MAP_SIZE=${OPENSHC_MAP_SIZE})
+# The limits a larger map needs more of. Empty takes the number that suits the grid, on 400 the original's.
+set(OPENSHC_MAX_BUILDINGS "" CACHE STRING "Building slots (2000 to 32767)")
+set(OPENSHC_MAX_TREES "" CACHE STRING "Tree slots (2000 to 28767)")
+set(OPENSHC_MAX_MOATS "" CACHE STRING "Moat tiles (a multiple of 100, at least 16000)")
+set(OPENSHC_MAX_AREAS "" CACHE STRING "Areas the path planning tells apart (1000 to 32767)")
+set(OPENSHC_PATH_PLAN_STEPS "" CACHE STRING "Steps a unit plans ahead (a multiple of 8 from 800 to 32000)")
+set(OPENSHC_FIX_AREA_LAYER "" CACHE STRING "1 to count areas above number 255 correctly, 0 for the original's count")
+foreach(LIMIT OPENSHC_MAX_BUILDINGS OPENSHC_MAX_TREES OPENSHC_MAX_MOATS OPENSHC_MAX_AREAS OPENSHC_PATH_PLAN_STEPS
+        OPENSHC_FIX_AREA_LAYER)
+    if(NOT "${${LIMIT}}" STREQUAL "")
+        add_compile_definitions(${LIMIT}=${${LIMIT}})
+    endif()
+endforeach()
 
 # The unit limit (docs/wiki/unit-limit.md); src/precomp/CompileMacros.h derives the other counts from it
 set(OPENSHC_MAX_UNITS 2500 CACHE STRING "Unit slots (at least 2500, at most 32767)")

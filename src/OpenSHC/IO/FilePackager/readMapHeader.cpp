@@ -12,6 +12,9 @@
 #include "OpenSHC/Globals/DAT_MapPropertiesState.hpp"
 #include "OpenSHC/Globals/DAT_MinimapViewState.hpp"
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
+#if OPENSHC_CONVERTS_FILES
+#include "FileConversion.hpp"
+#endif
 
 namespace OpenSHC {
 namespace IO {
@@ -55,7 +58,34 @@ namespace IO {
         // The last element in this line is a "size of content" == 0, indicating the end of the structure.
 
         OS::_ucrt_read(_fileHandle, &this->directorySize, sizeof(this->directorySize));
-        if (this->directorySize < 0) {
+#if OPENSHC_CONVERTS_FILES
+        if (this->directorySize == definitiveHeaderMarker) {
+            DefinitiveHeader header;
+            readDefinitiveHeader(
+                _fileHandle, header, (char*)_dynamicHeaderBuffer, _dynamicHeaderBuffer != NULL ? 100000 : 0);
+            if (header.preview != NULL && header.previewSize <= 100000) {
+                DAT_DecoderState.decodeData(header.preview, DAT_MinimapViewState.loadedMiniMap);
+                DAT_MinimapViewState.convertLoadedMinimapColors();
+            }
+            strcpy(DAT_GameCore.mapDescription, header.description);
+            DAT_GameSynchronyState.savedMapTimeInTicks = header.timeInTicks;
+            DAT_GameSynchronyState.savedUnitsCRC32Hash = header.unitsHash;
+            *(int*)&DAT_GameCore.mapType = header.mapType;
+            memcpy(DAT_GameCore.sh1MapKeeps, header.keeps, sizeof(DAT_GameCore.sh1MapKeeps));
+            *(int*)&DAT_GameCore.mapPlayerCount = header.playersCount;
+            *(int*)&DAT_MapPropertiesState.scenarionMissionType = header.missionType;
+            *(int*)&DAT_MapPropertiesState.scenarioMissionSiegeOrInvasion = header.siegeOrInvasion;
+            *(int*)&DAT_GameCore.savedMapLocked = header.lockedState;
+            strcpy(DAT_GameCore.standaloneFilename, header.name);
+            DAT_GameCore.savedMapEndInt2 = header.lastInt;
+            *(int*)&DAT_GameCore.mapU4Int0_2 = header.balance[0];
+            *(int*)&DAT_GameCore.mapU4Int1_2 = header.balance[1];
+            *(int*)&DAT_GameSynchronyState.DAT_MapU4Int2_2 = header.balance[2];
+            *(int*)&DAT_GameCore.savedMapBalance = header.balance[3];
+            memcpy(DAT_GameCore.keepPositions, header.keepPositions, sizeof(DAT_GameCore.keepPositions));
+        } else
+#endif
+            if (this->directorySize < 0) {
             int _dataLength;
 
             OS::_ucrt_read(_fileHandle, &_dataLength, sizeof(_dataLength));

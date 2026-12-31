@@ -2,8 +2,12 @@
 
 The original game plays on a grid of 400 by 400 tiles. OpenSHC derives every number that depends on that size from
 one build option, `OPENSHC_MAP_SIZE`, so that a build can use a larger grid. The default, 400, builds byte for byte
-the same game as before the option existed. A larger grid compiles and links, but it does not make a playable game yet: what is
-still missing is listed under [What a larger map still needs](#what-a-larger-map-still-needs).
+the original game. A larger grid plays maps of its whole size, the original's maps in its middle, and, from 800 on, the
+maps of Crusader Definitive Edition ("DE" below). What is still missing is listed under
+[What a larger map still needs](#what-a-larger-map-still-needs).
+
+The preset `BiggerMaps` builds a grid of 800 tiles with 10000 units (see [the unit limit](unit-limit.md)):
+`build.bat BiggerMaps`.
 
 ## The grid and the diamond
 
@@ -78,7 +82,7 @@ Not every 400 in the code is the grid:
   border of `SIZE - mapSize` cells around it. The largest option stays 400, and the game starts on it, as it reads
   a map saved without a size as one; the code that means the grid, such as that border, uses `OPENSHC_MAP_SIZE`.
 - **Screen and menu coordinates, timers, distances, counters and graphics numbers** that happen to be 400, 200, 80 or
-  40. `Unit::pathPlanStart[400]`, `AttackInfo[201]`, `aiTribeIDs[200]` and the AIV's `steps[100][100]` are not the
+  40. `AttackInfo[201]`, `aiTribeIDs[200]` and the AIV's `steps[100][100]` are not the
   grid either.
 - **The data tables** of the `DAT_*DefinedData` globals hold the original's values.
 - **Counts of things rather than tiles**: the moats, pitch ditches and climb data the desync hash covers in blocks,
@@ -142,7 +146,8 @@ build with the original.
   - timers, countdowns, distances and thresholds: `closestEnemyMicroDistance > 400` in the unit updates, the
     `countdown = 400` of `WallAndPitchState`, the seagulls' timers, `searchGeneration > 32000`
     (`PFC_SEARCH_GENERATION_LIMIT`), `highestPopularity = 8000`, a search distance of 400 in
-    `pathFindingWithBuildingsIncluded`, the 400 steps of a unit's path plan;
+    `pathFindingWithBuildingsIncluded` (since then the grid's size), the 400 bytes of a unit's path plan (since then an
+    option);
   - unit, building and graphics numbers (`UT_*` compares, `gfxNumber = 400`, `animationFrame + 400`) and heights;
   - structure field offsets and the sizes of structures that are not per tile (`signpostsMapEdge`, 6400 bytes;
     `GameSynchronyState`'s per-player hash container, 3840 ints; a unit selection command of 402 bytes);
@@ -179,29 +184,7 @@ On a grid larger than the original's (`OPENSHC_MAP_SIZE` above 400), the game ha
   build of another size with a stack that leaves the original's room beside that array (`/STACK`, 2.8 MB at 800).
   `UpgradeMapLogicToVersion_102` copies the logic layer to the stack too (640 KB at 800); it runs before the lookup
   is built, not inside it. Moving both arrays off the stack would remove the need.
-- **Files of another grid.** Maps and saves store each layer by its `sizeof`, so the original's files have layers of
-  another size. `readMapOrSavFile` compares the logic layer's size with its own. A map or saved game of the original's
-  grid is converted: it is centred in the larger grid, as the original centres a 160 or 200 tile map in its own, so
-  the tile at (x, y) moves to (x + 200, y + 200) at 800. Each tile layer is read into a buffer and copied row by row
-  to its place (the pathfinding costs of section 1105 are nine planes); the tiles around it are zero, and the random
-  layer gets random numbers there. The AI heat maps (1114), one cell per five by five tiles, move by 40 cells; the
-  wildlife grid (1034) is left out, `prepareMap` rebuilds it. Then everything that holds a position moves: tile
-  coordinates by 200, micro positions (eight per tile) by 1600, and tile numbers to their new tile.
-  `convertOriginalGridObjects` moves the buildings, trees, rocks, units, entities, seagulls, moats, pitch ditches and
-  climb data; `convertOriginalGridState` the attack information (1091), the players' entries, parade grounds,
-  assembly points and AIV unit slots (1022), the keeps, animal spawns, signposts, move destinations and attack
-  vectors of section 1023, the tribes' targets and rally points (1016) and the AIV build steps and wall locations
-  (1107). A file of the original's grid, map or save, therefore keeps its size from section 1050 and plays as a 400
-  map in the middle of the grid. A file of any other grid is not read: it still gives an empty map of the whole grid.
-
-  Crusader DE did the same for its larger maps: it converts files older than its version 0xD2 with the same offset
-  (`FUN_180046030` and `FUN_180046150` in CrusaderDE.dll). The conversion follows its list of fields, named by
-  OpenSHC's structures, and adds a few it leaves out: a tower's `defensePointX`/`defensePointY`, a building's
-  `gmOverlayTile` and `miscDisplayLayerTile`, the mercenary assembly points, the people lists of each player's attack
-  information, a tribe's `attackTargetDestinationTile` and an AIV's keep position. DE's `MapAndTimeState` holds four
-  more bytes before the signposts, so its offsets from there on are four higher than OpenSHC's; DE's section 1096 has
-  no counterpart here. DE also gave the converted sections new IDs (1001 becomes 3003) to tell the formats apart;
-  OpenSHC tells them apart by the logic layer's size and keeps the IDs.
+- **Files of another grid** are converted, see [Maps and saved games of other sizes](#maps-and-saved-games-of-other-sizes).
 
 At 800 this was tried in the game: a new map of the whole grid, edited in its far corners, saved and loaded again;
 two keeps placed in the editor, so the map shows in the skirmish list as a two-player map with its keeps on the
@@ -213,15 +196,124 @@ siege engines and workshops in place, and went on playing: fires burnt, units mo
 
 `VC_MAP_SURFACE_HEIGHT` (2076) is not the grid's: its uses clamp a screen y in two building renderers.
 
+## The path planning
+
+The original's path planning has limits of its own, written for a map of 400 tiles. On the original's grid they stay; a
+larger grid takes numbers that suit it. The first two can be set for either grid.
+
+| macro | 400 grid | 800 grid | meaning |
+|-------|---------:|---------:|---------|
+| `OPENSHC_PATH_PLAN_STEPS` | 800 | 1600 | the steps a unit plans ahead, two to a byte in `Unit::pathPlanStart` |
+| `OPENSHC_MAX_AREAS` | 1000 | 4010 | the areas `updateSeparateAreaTileMap` tells apart |
+| `OPENSHC_PATH_SEARCH_LIMIT` | 100000 | 401000 | the tiles a search visits, more than the grid has (DE: 400000) |
+| `OPENSHC_PATH_SEARCH_DISTANCE` | 800 | 32000 | the path cost `findLinkageBasedPathOrWalkRadius` gives up at; a diagonal step costs two |
+| `OPENSHC_CUTS_LONG_PATHS` | 0 | 1 | whether a path longer than the plan is walked in parts |
+| `OPENSHC_FIX_AREA_LAYER` | 0 | 1 | whether the areas above number 255 are counted correctly |
+
+Two more limits are the grid's size: the steps of a straight walk (`tracePathPlanToDestinationViaUnoccupiedTiles`) and
+the distance an assassin looks for a way over walls (`pathFindingWithBuildingsIncluded`).
+
+**Long paths.** The path is traced back from the destination. When the plan is full, the original stops there, so of a
+longer path it keeps the steps nearest the destination and the unit takes them from where it stands. With
+`OPENSHC_CUTS_LONG_PATHS` the plan keeps the steps nearest the unit instead, and `processUnitMove` plans the rest of the
+way when they are done.
+
+**The area layer.** `updateSeparateAreaTileMap` numbers the areas of tiles that are connected, and whether a unit can get
+somewhere is decided by comparing those numbers. It takes a tile without a number as the start of the next area, but the
+original reads only the low byte of the number: a tile of area 256, 512 or 768 looks as if it had none. Each of its tiles
+starts another area, which leaves an area in pieces that count as unconnected, and uses up the 1000 numbers, after which
+the rest of the map has no area at all. The DE map Crater Lake has 420 areas: the original's count makes 633 of them, with
+1416 pairs of connected tiles in different areas. DE reads the whole number as well. The original's grid can have the fix
+with `OPENSHC_FIX_AREA_LAYER=1`, but every player of a multiplayer game then needs it.
+
+## Buildings, trees, moats and entities
+
+A larger map has more of everything. `OPENSHC_MAX_BUILDINGS` and `OPENSHC_MAX_TREES` grow with the width of the grid (2000
+on the original's, 4000 at 800), `OPENSHC_MAX_MOATS` with its area (16000 and 64000), and there are 6000 entities in place
+of 3000. At 800 these are DE's numbers. The organism layer holds a tree's ID, or a rock's behind the trees'
+(`OPENSHC_MAX_TREES` + the rock's ID), so the IDs of the rocks move with the number of trees. The lists of the buildings
+each player notices, the hashes of the desync check and the buffers for packets and files grow with them.
+
+## Maps and saved games of other sizes
+
+A file says how large each of its sections is. `FilePackager/FileConversion.hpp` works out from that how many records a
+section has and how they are laid out, and copies them into this build's structures; `FilePackager/GridConversion.hpp`
+then moves the map to the middle of the grid. Builds with another grid or other limits than the original's read
+
+- the original's files of every version,
+- Crusader Extreme's,
+- DE's, if the grid is 800 or larger,
+- those of OpenSHC builds with a smaller grid or smaller limits.
+
+A file of a larger grid, or one that uses more units, buildings, trees or moats than the build has slots for, gives an
+empty map of the whole grid.
+
+**The grid.** A map is centred in the larger grid, as the original centres a 160 or 200 tile map in its own: at 800 the
+tile (x, y) of an original map moves to (x + 200, y + 200). Each tile layer is copied row by row to its place (the
+pathfinding costs of section 1105 are nine planes); the tiles around it are zero, and the random layer gets random numbers
+there. The AI heat maps (1114) move by whole cells of five tiles; the wildlife grid (1034) is left out, `prepareMap`
+rebuilds it. Then everything that holds a position moves: tile coordinates, micro positions (eight per tile) and tile
+numbers. `convertGridObjects` moves the buildings, trees, rocks, units, entities, seagulls, moats, pitch ditches and climb
+data; `convertGridState` the attack information (1091), the players' entries, parade grounds, assembly points and AIV unit
+slots (1022), the keeps, animal spawns, signposts, move destinations and attack vectors of section 1023, the tribes'
+targets and rally points (1016) and the AIV build steps and wall locations (1107). The map keeps its size from section
+1050 and plays as a 400 map in the middle of the grid. DE converts the original's files the same way (`FUN_180046030` and
+`FUN_180046150` in CrusaderDE.dll); the conversion follows its list of fields and adds a few it leaves out: a tower's
+`defensePointX`/`defensePointY`, a building's `gmOverlayTile` and `miscDisplayLayerTile`, the mercenary assembly points,
+the people lists of each player's attack information, a tribe's `attackTargetDestinationTile` and an AIV's keep position.
+
+**The versions of the original.** Older versions wrote less of the map and time state (1023): 262600 bytes up to version
+170 and 27832 in version 161, in place of 262608. What is missing is at the end and counts as zero.
+
+### Crusader Definitive Edition
+
+DE's own maps have a grid of 800 tiles. The differences, from CrusaderDE.dll and maps of its versions 227 and 236:
+
+- **The header** starts with -2 in place of -1. Its blocks are the original's with more fields: the name of the map is as
+  long as the number in front of it says, and the description, if there is one, is UTF-16 text behind the preview picture,
+  with its size after it and 1234567 in place of the number of a text.
+- **The directory** has room for 200 sections (4036 bytes) in version 236 and for 150 in version 227.
+- **The section IDs.** A section that became larger got a new ID, 1000, 2000 or 3000 higher: 1005, the height layer, is
+  3005. A file can hold a section under more than one ID (1016 and 2016, the tribes); the last one counts.
+
+| section | DE's ID | what differs |
+|---------|---------|--------------|
+| tile layers | 3003 to 3118 | 800 grid; the layers of pictures (1001, 1002, 1033) are not in the file and are worked out again |
+| 1034 wildlife grid | 3934 | not read, rebuilt |
+| 1013 buildings | 1013, 4013 | 2000 slots, 4000 in version 236 |
+| 1014 trees | 1014 | 4000 slots, so the rocks start at 4000 in the organism layer |
+| 1041 moats | 3041 | 64000 slots |
+| 1015 units | 3015 | 10000 slots of the original's 1168 bytes |
+| 1025 entities | 2025 | 6000 slots |
+| 1016 tribes | 2016 | 4500 slots of 1672 bytes, with a bitmask of 10000 units |
+| 1099 hotkey groups | 3099 | 10000 entries |
+| 1022 players | 2022 | 22588 bytes: the original's record and larger copies of some lists behind it |
+| 1023 map and time state | 1023 | in version 236 one more int in front of `armySizeLimit`; a longer table of starting troops |
+| 1105 path costs | 3105, 4105 | shorts in version 236 |
+| 1114 AI heat maps | 1114 | 800 grid |
+
+- **What the original does not have**, such as DE's new animals (units 87 and 88), building 109 and entity 50, is taken off
+  the map. DE's other sections are left out.
+
+### How it was checked
+
+The maps Archipelago, Back to Back, Crater Lake (version 227), Confusing Cliffs and TriRiver Island (version 236) were
+loaded in the exe, on their own and as skirmishes against up to seven AI lords for up to 3000 ticks. Every unit and building
+stood on the tile its coordinates give, every tree and rock was the organism of its tile, connected tiles were in the same
+area, and the terrain and the minimap looked like DE's preview. A skirmish with 512 units was saved and loaded again. Maps
+of the original's versions 161, 168 and 170 and of Crusader Extreme were loaded the same way, at 800 and on the original's
+grid with 10000 units. A path of 858 steps was walked to its end with a plan of 400 steps, in three parts. These runs drove
+the game's functions directly, without its menus.
+
 ## What a larger map still needs
 
 - **The map-size settings.** `MapSizes`, `MC_MAP_SIZE_*`, the editor's quick map-type change and the settings that
   depend on the map size, such as `getCastleBuildRangeForMapSize`, know only 100 to 400.
-- **Narrow tile numbers and coordinates.** Some structures, commands and network packets keep a tile number or a
-  coordinate in 16 bits or fewer. A tile number above 65535 or a coordinate above 32767 does not fit.
+- **DE's additions.** Its new units, animals and buildings, and the rules that came with them, do not exist here. Files are
+  written in the original's format, with the original's section IDs, which DE does not read at this size.
 - **Network packets.** The resync commands grow with the grid: a chunk of a tile layer is 10024 bytes at 800, and the
   heat-map hashes are `OPENSHC_MAP_AI_CELLS_PER_SIDE` cells. Checked in the code, not in a game: a chunk and its
   eight bytes of header fit the packet's 60995 bytes and the 61100 bytes it is decoded into, and `transmitCommand`
   sends it guaranteed, which DirectPlay splits up. The heat-map hashes are 320 bytes at 800, the size
   `ShareDesyncedHashes` sets aside for them. The click commands send x and y in two bytes and tile numbers in four.
-  A game between builds of different sizes cannot work.
+  A game between builds of different sizes or limits cannot work.

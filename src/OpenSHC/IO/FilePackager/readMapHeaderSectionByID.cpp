@@ -8,6 +8,9 @@
 #include "OpenSHC/Globals/DAT_DecoderState.hpp"
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
+#if OPENSHC_CONVERTS_FILES
+#include "FileConversion.hpp"
+#endif
 
 namespace OpenSHC {
 namespace IO {
@@ -47,11 +50,22 @@ namespace IO {
         if (this->directorySize == sizeof(this->directorySize) + sizeof(this->oldDirectory)) {
             OS::_ucrt_read(_fileDescriptor, &this->oldDirectory, sizeof(this->oldDirectory));
             this->copyFromOldToNewMapDirectory();
+#if OPENSHC_CONVERTS_FILES
+        } else if (!readFileDirectory(_fileDescriptor, this->directorySize, this->directory)) {
+            this->directory.sectionCount = 0;
+        }
+
+        // the sections asked for here are the same in every file
+        if (this->directory.sectionCount != 0 && !readFilePayload(_fileDescriptor, *this)) {
+            this->directory.sectionCount = 0;
+        }
+#else
         } else {
             OS::_ucrt_read(_fileDescriptor, &this->directory, this->directorySize - sizeof(this->directorySize));
         }
 
         OS::_ucrt_read(_fileDescriptor, this->tempMem, this->directory.filePayloadSize);
+#endif
         OS::_ucrt_close(_fileDescriptor);
         this->loadedFileVersion = this->directory.magicNumOfFileType;
 

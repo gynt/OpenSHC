@@ -15,7 +15,7 @@ namespace Map {
         for (int rockID = 1; rockID < 4000; ++rockID) {
             if (DAT_LandscapeState.rocks[rockID].isInUse != 0) {
                 uint tile = DAT_LandscapeState.rocks[rockID].tile;
-                if (DAT_TileMapState.OrganismLayer[tile] != rockID + 2000
+                if (DAT_TileMapState.OrganismLayer[tile] != rockID + OPENSHC_MAX_TREES
                     || (DAT_TileMapState.LogicLayer[tile] & LogicHelpers::L_ROCKY) == 0) {
                     DAT_LandscapeState.removeRock(rockID);
                 }

@@ -19,10 +19,10 @@ namespace Synchrony {
             DAT_GameSynchronyState.DAT_CommandSize = sizeof(DAT_GameSynchronyState.HASH_Units[0]);
         }
         if (DAT_GameSynchronyState.sharedDesyncFlags[1] != 0) {
-            DAT_GameSynchronyState.DAT_CommandSize += 8000;
+            DAT_GameSynchronyState.DAT_CommandSize += sizeof(DAT_GameSynchronyState.HASH_Buildings[0]);
         }
         if (DAT_GameSynchronyState.sharedDesyncFlags[2] != 0) {
-            DAT_GameSynchronyState.DAT_CommandSize += 8000;
+            DAT_GameSynchronyState.DAT_CommandSize += sizeof(DAT_GameSynchronyState.HASH_Trees[0]);
         }
         if (DAT_GameSynchronyState.sharedDesyncFlags[3] != 0) {
             DAT_GameSynchronyState.DAT_CommandSize += sizeof(DAT_GameSynchronyState.HASH_Tribes[0]);
@@ -40,7 +40,7 @@ namespace Synchrony {
             DAT_GameSynchronyState.DAT_CommandSize += sizeof(DAT_GameSynchronyState.HASH_Entities[0]);
         }
         if (DAT_GameSynchronyState.sharedDesyncFlags[8] != 0) {
-            DAT_GameSynchronyState.DAT_CommandSize += 640;
+            DAT_GameSynchronyState.DAT_CommandSize += sizeof(DAT_GameSynchronyState.HASH_Moats[0]);
         }
         if (DAT_GameSynchronyState.sharedDesyncFlags[9] != 0) {
             DAT_GameSynchronyState.DAT_CommandSize += 800;

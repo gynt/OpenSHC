@@ -81,15 +81,14 @@ limit can play together.
 
 The sections of a map or saved game that hold the units (1015), the tribes (1016), the players (1022), the map and time
 state (1023) and the hotkey groups (1099) are larger with another unit limit, and the section table in
-`DAT_MapDefinedData` takes their sizes from the structures. `readMapOrSavFile` converts a section of the original's
-size as it reads it: each record keeps its fields, its list of units, bitmask words or enemies is followed by empty
-entries (`-1` for a hotkey slot, `0` otherwise), and the tribes past the original's 1250 are empty. The maps of
-versions below 169, whose tribes are smaller still, are read as the original reads them, and
-`upgradeTribeArrayLayoutForMapVersion` widens their 1250 tribes.
+`DAT_MapDefinedData` takes their sizes from the structures. `readMapOrSavFile` converts the sections of files with other
+limits as it reads them: each record keeps its fields, and its list of units, bitmask words or enemies is followed by empty
+entries (`-1` for a hotkey slot, `0` otherwise). [The size of the map](map-size.md#maps-and-saved-games-of-other-sizes)
+describes which files can be read. The maps of versions below 169, whose tribes are smaller still, are read as the original
+reads them, and `upgradeTribeArrayLayoutForMapVersion` widens their 1250 tribes.
 
-A file written by a build with another unit limit is not one the original can read. A file of a higher limit than the
-build's is not read at all, as a file that cannot be opened; one of a lower limit other than the original's is not
-supported.
+A file written by a build with another unit limit is not one the original can read. A file that uses more units or tribes
+than the build has gives an empty map.
 
 ## What did not change
 
