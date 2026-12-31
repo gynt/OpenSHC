@@ -25,7 +25,7 @@
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BinkControlState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -55,7 +55,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00444B80
-        void InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons(int buttonID, ...)
+        void InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons(int buttonID)
         {
             if (buttonID == -1 || buttonID == -6) {
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
@@ -130,7 +130,7 @@ namespace UI {
                     DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_ALLIES, FALSE);
                     if (DAT_GameCore.genieVoiceActive) {
                         // "Genie_11.wav"
-                        DAT_SFXState.playWAVSFX(SFX_YourAllies);
+                        DAT_SFXState.playWAVSFX(SFX_YOURALLIES);
                     }
                 } else {
                     if (buttonID == -91) {

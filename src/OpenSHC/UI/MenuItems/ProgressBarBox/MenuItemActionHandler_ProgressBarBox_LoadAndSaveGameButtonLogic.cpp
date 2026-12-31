@@ -60,7 +60,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004950B0
-        void ProgressBarBox::MenuItemActionHandler_ProgressBarBox_LoadAndSaveGameButtonLogic(int button, ...)
+        void ProgressBarBox::MenuItemActionHandler_ProgressBarBox_LoadAndSaveGameButtonLogic(int button)
         {
             // in multiplayer only while saveRelated is not set
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
@@ -153,7 +153,6 @@ namespace UI {
                             strcat(fileName, S__MSV_005A7498);
                         }
                         DAT_TileMapState.setupAllMapSections();
-                        DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                     } else {
                         strcpy(fileName,
                             DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
@@ -162,8 +161,8 @@ namespace UI {
                             OpenSHC::Text::TAIT_TWO__FILTER_A, fileName);
                         // ".sav"
                         strcat(fileName, S__SAV_005A75A0);
-                        DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                     }
+                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                 } else {
                     strcpy(fileName,
                         DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(

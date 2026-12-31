@@ -5,14 +5,14 @@
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
-#include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_RenderingDefinedData2.hpp"
 
 namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00433370
-        void InGameMenu::MenuItemActionHandler_InGameMenu_ProcessScribeAnimationChange(int unused, ...)
+        void InGameMenu::MenuItemActionHandler_InGameMenu_ProcessScribeAnimationChange(int unused)
         {
             if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                 || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
@@ -70,7 +70,7 @@ namespace UI {
             case 1:
                 if (DAT_GameCore.scribeAnimationPhase == 1) {
                     int const entry
-                        = DAT_RenderingDefinedData.ScribeAnimationFrames1[DAT_GameCore.scribeAnimationFrame2];
+                        = DAT_RenderingDefinedData2.ScribeAnimationFrames1[DAT_GameCore.scribeAnimationFrame2];
                     if (entry != 0) {
                         DAT_GameCore.scribeAnimationFrame = entry;
                     } else {
@@ -81,7 +81,7 @@ namespace UI {
             case 2:
                 if (DAT_GameCore.scribeAnimationPhase == 1) {
                     int const entry
-                        = DAT_RenderingDefinedData.ScribeAnimationFrames2[DAT_GameCore.scribeAnimationFrame2];
+                        = DAT_RenderingDefinedData2.ScribeAnimationFrames2[DAT_GameCore.scribeAnimationFrame2];
                     if (entry != 0) {
                         DAT_GameCore.scribeAnimationFrame = entry;
                     } else {
@@ -92,7 +92,7 @@ namespace UI {
             case 3:
                 if (DAT_GameCore.scribeAnimationPhase == 1) {
                     int const entry
-                        = DAT_RenderingDefinedData.ScribeAnimationFrames3[DAT_GameCore.scribeAnimationFrame2];
+                        = DAT_RenderingDefinedData2.ScribeAnimationFrames3[DAT_GameCore.scribeAnimationFrame2];
                     if (entry != 0) {
                         DAT_GameCore.scribeAnimationFrame = entry;
                     } else {

@@ -26,6 +26,7 @@
 #if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
+
 #include "OpenSHC/Globals/DAT_AIVState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
@@ -37,14 +38,18 @@
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 #include "OpenSHC/Globals/SEC_RNG.hpp"
 #endif
+#if OPENSHC_CONVERTS_ORIGINAL_FILES
+#include "OpenSHC/Globals/DAT_TribesState.hpp"
+#include "OpenSHC/Globals/DAT_UnitsState.hpp"
+#endif
 
 namespace OpenSHC {
 namespace IO {
 
 #if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
     // A map of the original's 400 tile grid is centred in the larger grid, as the original centres a 160 or 200 tile
-    // map in its own: the tile at (x, y) moves to (x + gridShift, y + gridShift). Crusader DE converts its maps the same
-    // way (its map version 0xD2).
+    // map in its own: the tile at (x, y) moves to (x + gridShift, y + gridShift). Crusader DE converts its maps the
+    // same way (its map version 0xD2).
     namespace {
         int const originalHalf = OPENSHC_MAP_SIZE_ORIGINAL / 2;
         int const originalTilesCount = 2 * originalHalf * (originalHalf + 1);
@@ -90,10 +95,7 @@ namespace IO {
             return firstTileOfRow(y, OPENSHC_MAP_SIZE) + x - firstColumnOfRow(y, OPENSHC_MAP_SIZE);
         }
 
-        int convertOptionalTile(int tile)
-        {
-            return tile != 0 ? convertOriginalTile(tile) : 0;
-        }
+        int convertOptionalTile(int tile) { return tile != 0 ? convertOriginalTile(tile) : 0; }
 
         void shiftPosition(short& x, short& y)
         {
@@ -146,8 +148,8 @@ namespace IO {
         // Reads a section of an original grid's file whose size depends on the grid. Tile layers and the AI heat maps
         // (1114) are converted; the wildlife grid (1034) is left out, prepareMap rebuilds it. Returns false for any
         // other section, which is read as it is.
-        bool readOriginalGridSection(int sectionId, void* memory, int memorySize, void* data, int dataSize,
-            bool isCompressed, char* layerBuffer)
+        bool readOriginalGridSection(
+            int sectionId, void* memory, int memorySize, void* data, int dataSize, bool isCompressed, char* layerBuffer)
         {
             if (sectionId == 1034) {
                 return true;
@@ -280,9 +282,9 @@ namespace IO {
                 if (unit.isSelectable_OR_matchTime != 0
                     && unit.digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 != 0
                     && type != Map::Units::UT_S_CATAPULT && type != Map::Units::UT_S_TREBUCHET
-                    && type != Map::Units::UT_S_MANGONEL && type != Map::Units::UT_GHOST
-                    && type != Map::Units::UT_LORD && type != Map::Units::UT_LADY
-                    && type != Map::Units::UT_JESTER && type != Map::Units::UT_S_FBALLISTA) {
+                    && type != Map::Units::UT_S_MANGONEL && type != Map::Units::UT_GHOST && type != Map::Units::UT_LORD
+                    && type != Map::Units::UT_LADY && type != Map::Units::UT_JESTER
+                    && type != Map::Units::UT_S_FBALLISTA) {
                     shiftPosition(unit.digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300,
                         unit.digTileY__OR__countLifeCycleEngineersSentToManSiegeEngine);
                 }
@@ -373,8 +375,9 @@ namespace IO {
         }
 
         // Moves what the players, their AI and their tribes remember of the map, which a saved game holds once the game
-        // has started: the fields Crusader DE converts for its files of version 0xD2 and older, named by our structures.
-        // DE's MapAndTimeState holds four more bytes before the signposts, so its offsets differ from there on.
+        // has started: the fields Crusader DE converts for its files of version 0xD2 and older, named by our
+        // structures. DE's MapAndTimeState holds four more bytes before the signposts, so its offsets differ from there
+        // on.
         void convertOriginalGridState()
         {
             Map::AttackInfo& attack = DAT_TroopValueState.attackInfo;
@@ -385,8 +388,8 @@ namespace IO {
             convertAttackPoints(attack.archerPointArray, attack.archerPoints, countof(attack.archerPointArray));
             convertAttackPoints(attack.supportPointsArray, attack.supportPoints, countof(attack.supportPointsArray));
             convertAttackPoints(attack.tentPointsValues, attack.tentPoints, countof(attack.tentPointsValues));
-            for (int i = 0;
-                i < attack.targetedBuildingTilesArraySize && i < countof(attack.targetedBuildingTilesArray); ++i) {
+            for (int i = 0; i < attack.targetedBuildingTilesArraySize && i < countof(attack.targetedBuildingTilesArray);
+                ++i) {
                 attack.targetedBuildingTilesArray[i] = convertOptionalTile(attack.targetedBuildingTilesArray[i]);
             }
             for (int i = 0; i < attack.nof_fpoints && i < countof(attack.nof_fpointsArray); ++i) {
@@ -563,13 +566,147 @@ namespace IO {
     }
 #endif
 
+#if OPENSHC_CONVERTS_ORIGINAL_FILES
+    // With another unit limit the sections that hold the units, the tribes and the enemy lists are larger (see
+    // docs/wiki/unit-limit.md). A map or saved game of the original's limit holds them in the original's layout, and
+    // they are converted as they are read. A file of a higher limit is not read.
+    namespace {
+        // Such a section is a row of records, each a head, one or more lists of units, unit IDs or enemies, and a tail.
+        // With another limit each list is longer, its new entries empty, and there can be more records, all empty.
+        struct UnitLimitSection {
+            int sectionId;
+            int originalRecords;
+            int records;
+            int headBytes;
+            int lists;
+            int originalListBytes;
+            int listBytes;
+            int tailBytes;
+            char emptyEntryByte;
+        };
+
+        UnitLimitSection const unitLimitSections[] = {
+            // the units
+            { 1015, 1, 1, 0, 1, OPENSHC_MAX_UNITS_ORIGINAL * sizeof(DAT_UnitsState.units[0]),
+                sizeof(DAT_UnitsState.units), 0, 0 },
+            // the tribes and the bitmasks of their units
+            { 1016, OPENSHC_MAX_TRIBES_ORIGINAL, OPENSHC_MAX_TRIBES,
+                offsetof(Map::Units::Tribe, unitSelectionBitMasked), 1,
+                OPENSHC_UNIT_BITMASK_WORDS_ORIGINAL * sizeof(DAT_TribesState.tribes[0].unitSelectionBitMasked[0]),
+                sizeof(DAT_TribesState.tribes[0].unitSelectionBitMasked),
+                sizeof(Map::Units::Tribe) - offsetof(Map::Units::Tribe, unitSelectionBitMasked)
+                    - sizeof(DAT_TribesState.tribes[0].unitSelectionBitMasked),
+                0 },
+            // the players and the enemies each noticed
+            { 1022, countof(DAT_GameState.playerDataArray), countof(DAT_GameState.playerDataArray),
+                offsetof(Game::Player::PlayerData, enemyIDArray), 1,
+                OPENSHC_MAX_NOTICED_ENEMIES_ORIGINAL * sizeof(DAT_GameState.playerDataArray[0].enemyIDArray[0]),
+                sizeof(DAT_GameState.playerDataArray[0].enemyIDArray),
+                sizeof(Game::Player::PlayerData) - offsetof(Game::Player::PlayerData, enemyIDArray)
+                    - sizeof(DAT_GameState.playerDataArray[0].enemyIDArray),
+                0 },
+            // the map and time state, with the UIDs of those enemies
+            { 1023, 1, 1, offsetof(Game::State::MapAndTimeState, playerEnemenyUnitUIDShortList),
+                countof(DAT_GameState.mapAndTime.playerEnemenyUnitUIDShortList),
+                OPENSHC_MAX_NOTICED_ENEMIES_ORIGINAL
+                    * sizeof(DAT_GameState.mapAndTime.playerEnemenyUnitUIDShortList[0][0]),
+                sizeof(DAT_GameState.mapAndTime.playerEnemenyUnitUIDShortList[0]),
+                sizeof(Game::State::MapAndTimeState)
+                    - offsetof(Game::State::MapAndTimeState, playerEnemenyUnitUIDShortList)
+                    - sizeof(DAT_GameState.mapAndTime.playerEnemenyUnitUIDShortList),
+                0 },
+            // the hotkey groups, whose empty slots are -1
+            { 1099, countof(DAT_GameState.hotkeyTribes), countof(DAT_GameState.hotkeyTribes), 0, 1,
+                OPENSHC_MAX_UNITS_ORIGINAL * sizeof(DAT_GameState.hotkeyTribes[0].units[0]),
+                sizeof(DAT_GameState.hotkeyTribes[0]), 0, (char)0xFF },
+        };
+
+        UnitLimitSection const* findUnitLimitSection(int sectionId)
+        {
+            for (int i = 0; i < countof(unitLimitSections); ++i) {
+                if (unitLimitSections[i].sectionId == sectionId) {
+                    return &unitLimitSections[i];
+                }
+            }
+            return NULL;
+        }
+
+        int originalSectionBytes(UnitLimitSection const& section)
+        {
+            return section.originalRecords
+                * (section.headBytes + section.lists * section.originalListBytes + section.tailBytes);
+        }
+
+        int sectionBytes(UnitLimitSection const& section)
+        {
+            return section.records * (section.headBytes + section.lists * section.listBytes + section.tailBytes);
+        }
+
+        // Whether each of these sections a file holds fits this build's. One that does not is from a file of a higher
+        // limit. A smaller one that is not the original's size is read as it is, as the original reads it: the maps of
+        // versions below 169 hold smaller tribes, which upgradeTribeArrayLayoutForMapVersion widens after reading.
+        bool fitsUnitLimit(DirectoryStructNew const& directory)
+        {
+            for (int i = 0; i < directory.sectionCount; ++i) {
+                UnitLimitSection const* const section = findUnitLimitSection(directory.id[i]);
+                if (section != NULL && directory.uncompressedSize[i] > sectionBytes(*section)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // Spreads the original's records, read to the start of memory, out to this build's layout. Every piece moves
+        // to an address at or after its own, so working back from the end overwrites nothing that has yet to move.
+        void expandOriginalUnitLimitSection(UnitLimitSection const& section, char* memory)
+        {
+            int const originalRecordBytes
+                = section.headBytes + section.lists * section.originalListBytes + section.tailBytes;
+            int const recordBytes = section.headBytes + section.lists * section.listBytes + section.tailBytes;
+            for (int record = section.originalRecords - 1; record >= 0; --record) {
+                char* const source = memory + record * originalRecordBytes;
+                char* const destination = memory + record * recordBytes;
+                OS::_memmove(destination + section.headBytes + section.lists * section.listBytes,
+                    source + section.headBytes + section.lists * section.originalListBytes, section.tailBytes);
+                for (int list = section.lists - 1; list >= 0; --list) {
+                    char* const listDestination = destination + section.headBytes + list * section.listBytes;
+                    OS::_memmove(listDestination, source + section.headBytes + list * section.originalListBytes,
+                        section.originalListBytes);
+                    DAT_LowLevelMemory.fillMemory_ByteValue(section.listBytes - section.originalListBytes,
+                        section.emptyEntryByte, listDestination + section.originalListBytes);
+                }
+                OS::_memmove(destination, source, section.headBytes);
+            }
+            int const convertedBytes = section.originalRecords * recordBytes;
+            DAT_LowLevelMemory.fillMemory_ByteValue(sectionBytes(section) - convertedBytes, 0, memory + convertedBytes);
+        }
+
+        // Reads a section of the original's unit limit that is larger in this build. Returns false for any other
+        // section, which is read as it is.
+        bool readOriginalUnitLimitSection(int sectionId, void* memory, void* data, int dataSize, bool isCompressed)
+        {
+            UnitLimitSection const* const section = findUnitLimitSection(sectionId);
+            if (section == NULL || dataSize == sectionBytes(*section) || dataSize != originalSectionBytes(*section)) {
+                return false;
+            }
+            if (isCompressed) {
+                DAT_DecoderState.decodeData(data, memory);
+            } else {
+                DAT_LowLevelMemory.copyData(dataSize, data, memory);
+            }
+            expandOriginalUnitLimitSection(*section, (char*)memory);
+            return true;
+        }
+    }
+#endif
+
     // FUNCTION: STRONGHOLDCRUSADER 0x00474A20
     void FilePackager::readMapOrSavFile(MapSectionAddress* mapSectionAddrArray)
     {
         RenderLoadAndSaveBar* _loadAndSaveBarFunc = this->loadAndSaveBarFunc;
         this->loadAndSaveBarFunc = NULL;
 
-        this->tempMem = OS::_malloc(OPENSHC_MAP_FILE_BUFFER_SIZE);
+        this->tempMem = OS::_malloc(OPENSHC_FILE_BUFFER_SIZE);
         if (!this->tempMem) {
             return;
         }
@@ -727,6 +864,17 @@ namespace IO {
             OS::_ucrt_read(_fileDescriptor, &this->directory, this->directorySize - sizeof(this->directorySize));
         }
 
+#if OPENSHC_CONVERTS_ORIGINAL_FILES
+        // a file of a higher unit limit is not read, as one that cannot be opened
+        if (!fitsUnitLimit(this->directory)) {
+            OS::_ucrt_close(_fileDescriptor);
+            OS::_free_base(_previewOrDescriptionUnk);
+            OS::_free_base(this->tempMem);
+            this->tempMem = NULL;
+            return;
+        }
+#endif
+
 #if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
         // A file of another grid has tile layers of another size, and everything in it stands on that grid's tiles. A
         // map or saved game of the original's grid is converted; a file of any other grid is not read: an empty map of
@@ -801,23 +949,38 @@ namespace IO {
                 ++mapSectionAddrArray;
             }
 
+#if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL || OPENSHC_CONVERTS_ORIGINAL_FILES
+            bool isRead = this->currentlyReadFileSectionMemory > NULL && !mapSectionAddrArray->isSkipped;
 #if OPENSHC_MAP_SIZE != OPENSHC_MAP_SIZE_ORIGINAL
-            bool const isConverted = fromOriginalGrid && this->currentlyReadFileSectionMemory > NULL
-                && !mapSectionAddrArray->isSkipped
-                && readOriginalGridSection(mapSectionAddrArray->sectionId, this->currentlyReadFileSectionMemory,
-                    this->currentlyReadFileSectionSize,
+            isRead = isRead
+                && !(fromOriginalGrid
+                    && readOriginalGridSection(mapSectionAddrArray->sectionId, this->currentlyReadFileSectionMemory,
+                        this->currentlyReadFileSectionSize,
+                        (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
+                        this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
+                        this->directory.isCompressed[this->currentlyReadFileSectionIndex]
+                            && !this->isCompressionDisabled,
+                        layerBuffer));
+#endif
+#if OPENSHC_CONVERTS_ORIGINAL_FILES
+            isRead = isRead
+                && !readOriginalUnitLimitSection(mapSectionAddrArray->sectionId, this->currentlyReadFileSectionMemory,
                     (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
                     this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
-                    this->directory.isCompressed[this->currentlyReadFileSectionIndex]
-                        && !this->isCompressionDisabled,
-                    layerBuffer);
-            if (!isConverted && this->currentlyReadFileSectionMemory > NULL && !mapSectionAddrArray->isSkipped) {
+                    this->directory.isCompressed[this->currentlyReadFileSectionIndex] && !this->isCompressionDisabled);
+#endif
+            if (isRead) {
 #else
             if (this->currentlyReadFileSectionMemory > NULL && !mapSectionAddrArray->isSkipped) {
 #endif
-                if (!this->directory.isCompressed[this->currentlyReadFileSectionIndex]
-                    || this->isCompressionDisabled) {
+                if (!this->directory.isCompressed[this->currentlyReadFileSectionIndex] || this->isCompressionDisabled) {
 
+#ifdef OPENSHC_EXTREME
+                    // Crusader Extreme no longer upgrades the lobby settings of the old, shorter map names
+                    DAT_LowLevelMemory.copyData(this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
+                        (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
+                        this->currentlyReadFileSectionMemory);
+#else
                     if (mapSectionAddrArray->sectionId == 1124
                         && this->directory.uncompressedSize[this->currentlyReadFileSectionIndex]
                             == sizeof(SkirmishLobbySetupStructureLongName)) {
@@ -831,6 +994,7 @@ namespace IO {
                             (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
                             this->currentlyReadFileSectionMemory);
                     }
+#endif
 
                 } else {
                     DAT_DecoderState.decodeData(
