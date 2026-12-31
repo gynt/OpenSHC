@@ -169,7 +169,7 @@ namespace Synchrony {
         undefined4 lagNotificationTime; // 0x00000CD0 length: 4
         undefined4 lagNotificationCode; // 0x00000CD4 length: 4
         PacketUnion DPLAY_ReceiveData; // 0x00000CD8 length: 61000
-        byte DAT_PacketDecodingDestination[61100]; // 0x0000FB20 length: 61100
+        byte DAT_PacketDecodingDestination[OPENSHC_COMMAND_BUFFER_SIZE + 100]; // 0x0000FB20 length: 61100
         PacketUnion DAT_Packet; // 0x0001E9CC length: 61000
         undefined1 syncPacket2Type; // 0x0002D814 length: 1
         undefined3 mapTimeInTicksLower3Bytes; // 0x0002D815 length: 3

@@ -16,7 +16,7 @@ namespace Synchrony {
         DAT_GameSynchronyState.DAT_CommandSize = 4;
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
-            DAT_GameSynchronyState.DAT_GameCommandParam0 = 2752588;
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = OPENSHC_MULTIPLAYER_VERSION;
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam0,
                 4, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);

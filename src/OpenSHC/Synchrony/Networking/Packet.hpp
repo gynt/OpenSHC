@@ -20,7 +20,7 @@ namespace Synchrony {
             char commandProtocol; // 0x00000000 length: 1
             short time; // 0x00000001 length: 2
             byte unknown; // 0x00000003 length: 1
-            byte payload[OPENSHC_COMMAND_BUFFER_SIZE - 5]; // 0x00000004 length: 60995
+            byte payload[OPENSHC_PACKET_BYTES - 5]; // 0x00000004 length: 60995
 
         } Packet;
 #pragma pack(pop)

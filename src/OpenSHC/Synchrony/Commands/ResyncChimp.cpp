@@ -16,7 +16,7 @@ namespace Synchrony {
     void Commands::ResyncChimp()
     {
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
-        DAT_GameSynchronyState.DAT_CommandSize = 1172;
+        DAT_GameSynchronyState.DAT_CommandSize = 4 + sizeof(DAT_UnitsState.units[0]);
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             // the unit goes out unselected
             int const wasSelected = DAT_UnitsState.units[DAT_GameSynchronyState.DAT_GameCommandParam0].isSelected;

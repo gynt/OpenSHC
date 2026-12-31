@@ -114,12 +114,13 @@ UNIT_BOUNDS: Bounds = {
   "Map::Units::UnitsState": {"selectedUnitsBitFlags": UNIT_BITMASK, "units": UNITS, "unusedUnitIDArray": UNITS},
   "Synchrony::GameCommand": {"padding_0xb": ("[1261]", "[OPENSHC_GAME_COMMAND_PARAMETERS_SIZE + 1]")},
   "Synchrony::GameSynchronyState": {
+    "DAT_PacketDecodingDestination": ("[61100]", "[OPENSHC_COMMAND_BUFFER_SIZE + 100]"),
     "DAT_GameCommandFixedParameterLocation": ("[61000]", "[OPENSHC_COMMAND_BUFFER_SIZE]"),
     "HASH_Units": ("[9][2500]", "[9][OPENSHC_MAX_UNITS]"),
     "HASH_Tribes": ("[9][1250]", "[9][OPENSHC_MAX_TRIBES]"),
     "HASH_Section1023": ("[9][20]", "[9][OPENSHC_MAP_AND_TIME_SYNC_PARTS + 2]"),
   },
-  "Synchrony::Networking::Packet": {"payload": ("[60995]", "[OPENSHC_COMMAND_BUFFER_SIZE - 5]")},
+  "Synchrony::Networking::Packet": {"payload": ("[60995]", "[OPENSHC_PACKET_BYTES - 5]")},
 }
 
 # types that only hold another type that depends on the option

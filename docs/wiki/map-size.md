@@ -306,15 +306,27 @@ of the original's versions 161, 168 and 170 and of Crusader Extreme were loaded 
 grid with 10000 units. A path of 858 steps was walked to its end with a plan of 400 steps, in three parts. These runs drove
 the game's functions directly, without its menus.
 
+## Multiplayer
+
+The commands that repair a desync carry whole records, rows of the grids and the hashes of everything, so they grow with
+the structures, up to 134788 bytes for the hashes at 800 tiles and 10000 units. `OPENSHC_COMMAND_BUFFER_SIZE` is that of
+the largest, and `OPENSHC_PACKET_BYTES` leaves room for a packet that the compression makes larger. DirectPlay sends
+packets of this size.
+
+Only builds of the same sizes can play together. `OPENSHC_MULTIPLAYER_VERSION` is the original's version number for the
+original's sizes and another for each other combination, so the lobby's version check does not let players with
+different builds get ready.
+
+This was tried with two instances on one computer, connected through DirectPlay's TCP/IP, with their game loop driven by a
+test in place of the menus: two players and two to six AI lords on Crater Lake and Confusing Cliffs at 800, and on Close
+Encounters on the original's grid with 10000 units, for up to 5000 ticks. The hashes of both games were the same at every
+check. One game then spoiled its units, buildings, trees, entities, tribes, moats, heat maps, map and time state and
+heights in the slots the original does not have: the games noticed at the next check, resynchronised in under half a second
+and stayed the same from then on. Sending a map to a player who does not have it was not tried.
+
 ## What a larger map still needs
 
 - **The map-size settings.** `MapSizes`, `MC_MAP_SIZE_*`, the editor's quick map-type change and the settings that
   depend on the map size, such as `getCastleBuildRangeForMapSize`, know only 100 to 400.
 - **DE's additions.** Its new units, animals and buildings, and the rules that came with them, do not exist here. Files are
   written in the original's format, with the original's section IDs, which DE does not read at this size.
-- **Network packets.** The resync commands grow with the grid: a chunk of a tile layer is 10024 bytes at 800, and the
-  heat-map hashes are `OPENSHC_MAP_AI_CELLS_PER_SIDE` cells. Checked in the code, not in a game: a chunk and its
-  eight bytes of header fit the packet's 60995 bytes and the 61100 bytes it is decoded into, and `transmitCommand`
-  sends it guaranteed, which DirectPlay splits up. The heat-map hashes are 320 bytes at 800, the size
-  `ShareDesyncedHashes` sets aside for them. The click commands send x and y in two bytes and tile numbers in four.
-  A game between builds of different sizes or limits cannot work.

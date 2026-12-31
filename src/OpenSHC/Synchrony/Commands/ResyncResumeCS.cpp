@@ -94,7 +94,7 @@ namespace Synchrony {
         DAT_BuildingsState.maxBuildingsCount = OPENSHC_MAX_BUILDINGS;
         DAT_LandscapeState.maxTreeCount = OPENSHC_MAX_TREES;
         DAT_UnitsState.maxUnitCount = OPENSHC_MAX_UNITS;
-        DAT_TileMapState.currentMoatCount = 16000;
+        DAT_TileMapState.currentMoatCount = OPENSHC_MAX_MOATS;
         DAT_TileMapState.maxPitchDitchCount = 4000;
         DAT_GameState.processPeasantsForBuildings();
         DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;

@@ -52,7 +52,7 @@ namespace Synchrony {
             DAT_GameSynchronyState.DAT_CommandSize += 36;
         }
         if (DAT_GameSynchronyState.sharedDesyncFlags[13] != 0) {
-            DAT_GameSynchronyState.DAT_CommandSize += 320;
+            DAT_GameSynchronyState.DAT_CommandSize += sizeof(DAT_GameSynchronyState.HASH_HeatMaps[0]);
         }
         if (DAT_GameSynchronyState.sharedDesyncFlags[11] != 0) {
             DAT_GameSynchronyState.DAT_CommandSize += 160;

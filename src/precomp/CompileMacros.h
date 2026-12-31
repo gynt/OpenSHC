@@ -283,6 +283,7 @@
     (4 * (OPENSHC_MAX_UNITS - OPENSHC_MAX_UNITS_ORIGINAL) + 4 * (OPENSHC_MAX_TRIBES - OPENSHC_MAX_TRIBES_ORIGINAL)     \
         + 4 * (OPENSHC_MAX_BUILDINGS - OPENSHC_MAX_BUILDINGS_ORIGINAL)                                                 \
         + 4 * (OPENSHC_MAX_TREES - OPENSHC_MAX_TREES_ORIGINAL)                                                         \
+        + 4 * (OPENSHC_MAP_AI_CELLS_PER_SIDE - 80)                                                                     \
         + 4 * (OPENSHC_MAX_ENTITIES - OPENSHC_MAX_ENTITIES_ORIGINAL)                                                   \
         + 4 * (OPENSHC_MAX_MOATS - OPENSHC_MAX_MOATS_ORIGINAL) / 100 + 4 * (OPENSHC_MAP_AND_TIME_SYNC_PARTS - 18))
 #define OPENSHC_PLAYER_DATA_RESYNC_BYTES                                                                               \
@@ -292,6 +293,31 @@
 #define OPENSHC_COMMAND_BUFFER_SIZE OPENSHC_PLAYER_DATA_RESYNC_BYTES
 #else
 #define OPENSHC_COMMAND_BUFFER_SIZE (61000 + OPENSHC_SHARED_HASHES_GROWTH)
+#endif
+
+// The packet such a command goes out in. It is compressed, but one with few repeated bytes grows: a run of three takes
+// three bytes and splits the bytes around it, each part of which takes two more, so in the worst case four bytes become
+// six. The original leaves no room for that.
+#if OPENSHC_COMMAND_BUFFER_SIZE > 61000
+#define OPENSHC_PACKET_BYTES (OPENSHC_COMMAND_BUFFER_SIZE / 2 * 3 + 100)
+#else
+#define OPENSHC_PACKET_BYTES OPENSHC_COMMAND_BUFFER_SIZE
+#endif
+
+// The version players announce to each other in the lobby, which only starts a game if all are the same. The original's
+// is 2752588; a build whose structures or path planning differ takes another, as it cannot play with the original.
+#if OPENSHC_MAP_SIZE == OPENSHC_MAP_SIZE_ORIGINAL && OPENSHC_UNIT_LIMIT_IS_ORIGINAL && OPENSHC_MAX_AREAS == 1000       \
+    && !OPENSHC_FIX_AREA_LAYER && !OPENSHC_CUTS_LONG_PATHS
+#define OPENSHC_MULTIPLAYER_VERSION 2752588
+#elif defined(OPENSHC_EXTREME) && OPENSHC_MAP_SIZE == OPENSHC_MAP_SIZE_ORIGINAL
+#define OPENSHC_MULTIPLAYER_VERSION 2752588
+#else
+#define OPENSHC_MULTIPLAYER_VERSION                                                                                    \
+    ((int)((((((((((OPENSHC_MAP_SIZE * 31u + OPENSHC_MAX_UNITS) * 31u + OPENSHC_MAX_TRIBES) * 31u                      \
+                       + OPENSHC_MAX_NOTICED_ENEMIES) * 31u + OPENSHC_MAX_ENTITIES) * 31u + OPENSHC_MAX_BUILDINGS)     \
+                     * 31u + OPENSHC_MAX_TREES) * 31u + OPENSHC_MAX_MOATS) * 31u + OPENSHC_MAX_AREAS) * 31u            \
+                  + OPENSHC_PATH_PLAN_STEPS * 4 + (OPENSHC_FIX_AREA_LAYER) * 2 + (OPENSHC_CUTS_LONG_PATHS))            \
+        & 0x3FFFFFFF))
 #endif
 
 // A tribe is 820 bytes in the original and two more per bitmask word above 200, rounded up to a multiple of four.
