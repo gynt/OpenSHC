@@ -48,9 +48,13 @@ namespace Game {
     typedef enum AleRate { ALER_INITIAL = 30, ALER_WITH_KEEP_AND_CAMPGROUND = 36 } AleRate;
 
     // computeArmySizeLimit: troop limit per player outside the campaign, ASZL_TOTAL_FOR_ALL_PLAYERS divided by the
-    // living players minus ASZL_DEDUCTION_PER_PLAYER
+    // living players minus ASZL_DEDUCTION_PER_PLAYER. Without OPENSHC_SHARED_ARMY_LIMIT it is ASZL_UNLIMITED everywhere.
     typedef enum ArmySizeLimit {
+#if OPENSHC_MAX_UNITS > 10000
+        ASZL_UNLIMITED = OPENSHC_MAX_UNITS,
+#else
         ASZL_UNLIMITED = 10000,
+#endif
 #ifdef OPENSHC_EXTREME
         // Crusader Extreme's armies share 9900 units
         ASZL_TOTAL_FOR_ALL_PLAYERS = 9900,

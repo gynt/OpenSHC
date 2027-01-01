@@ -9,7 +9,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0052F260
         void UnitsState::setMoveDelayForUnitsOnSameTiles(int unitID, int unitIDCurrentTilePosition)
         {
-            short _unitIDArray[2010];
+            short _unitIDArray[OPENSHC_UNITS_PER_TILE + 10];
             int _lowestMovementSpeed = 20;
             this->units[unitID].unitOrderWhenOnSameTile = 0;
             if (this->units[unitID].isHidden) {
@@ -26,7 +26,7 @@ namespace Map {
             BOOLEnum _isInserted = FALSE;
             int _unitIDOfAUnitOnSameTile = DAT_TileMapState.UnitLayer[unitIDCurrentTilePosition];
             int _index;
-            for (_index = 0; _index < 2000; ++_index) {
+            for (_index = 0; _index < OPENSHC_UNITS_PER_TILE; ++_index) {
                 if (unitID < _unitIDOfAUnitOnSameTile && !_isInserted) {
                     _unitIDArray[_index] = unitID;
                     ++_index;
@@ -47,7 +47,7 @@ namespace Map {
             int _previousUnitID = _unitIDArray[0];
             DAT_TileMapState.UnitLayer[unitIDCurrentTilePosition] = _previousUnitID;
             this->units[_previousUnitID].unitOrderWhenOnSameTile = 0;
-            for (int _order = 1; _order < 2001; ++_order) {
+            for (int _order = 1; _order < OPENSHC_UNITS_PER_TILE + 1; ++_order) {
                 int _nextUnitID = _unitIDArray[_order];
                 this->units[_previousUnitID].nextUnitOnTheSameTile = _nextUnitID;
                 _previousUnitID = _nextUnitID;
@@ -68,7 +68,7 @@ namespace Map {
                     _lowestMovementSpeed = this->units[_sameTileUnitID].movementSpeed;
                 }
                 ++_speedIndex;
-            } while (_speedIndex < 2000);
+            } while (_speedIndex < OPENSHC_UNITS_PER_TILE);
             // a do loop: as a for, MSVC unrolls the constant trip count (99.1% -> 37.6%)
             int _delayIndex = 0;
             do {
@@ -85,7 +85,7 @@ namespace Map {
                     }
                 }
                 ++_delayIndex;
-            } while (_delayIndex < 2000);
+            } while (_delayIndex < OPENSHC_UNITS_PER_TILE);
         }
 
     }

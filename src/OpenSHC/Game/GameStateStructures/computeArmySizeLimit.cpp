@@ -12,6 +12,7 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x00459D80
     void GameStateStructures::computeArmySizeLimit()
     {
+#if OPENSHC_SHARED_ARMY_LIMIT
         if (DAT_GameSynchronyState.currentGameMode == GM_SOLITARY) {
             this->mapAndTime.armySizeLimit = ASZL_UNLIMITED;
             return;
@@ -33,6 +34,7 @@ namespace Game {
             this->mapAndTime.armySizeLimit = ASZL_TOTAL_FOR_ALL_PLAYERS / livingPlayers - ASZL_DEDUCTION_PER_PLAYER;
             return;
         }
+#endif
         this->mapAndTime.armySizeLimit = ASZL_UNLIMITED;
     }
 

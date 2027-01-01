@@ -44,6 +44,19 @@ A selection, and the units of a tribe, are bitmasks of one bit per unit slot in 
 original, which hold 3200 bits; `(OPENSHC_MAX_UNITS + 15) / 16` above that (625 at 10000, as in Crusader Extreme).
 `Tribe` therefore grows with the unit limit as well as the tribes.
 
+## The size of an army
+
+In a skirmish or multiplayer game the original limits every player's army as well: 2400 soldiers divided by the living
+players, minus 40, which is 260 each with eight players (`computeArmySizeLimit`). Crusader Extreme divides 9900. A build
+with more unit slots than the original has no such limit, so a player can recruit as long as there are peasants, gold and
+unit slots. All players share the slots: when they are full, nobody gets new peasants.
+
+`OPENSHC_SHARED_ARMY_LIMIT=1` keeps the original's limit in such a build, and `0` takes it out of any other. All players
+of a multiplayer game need the same setting, which the lobby checks.
+
+With so many soldiers under way, more than 2000 can stand on one tile, which the original cannot handle: its list of the
+tile's units breaks. `OPENSHC_UNITS_PER_TILE` is that number, and follows the unit slots.
+
 ## The constants
 
 `CMakeLists.txt` passes the options to the compiler. `src/precomp/CompileMacros.h` derives everything else from them.

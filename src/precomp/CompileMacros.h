@@ -192,6 +192,24 @@
 #endif
 #define OPENSHC_MAX_UNITS_ORIGINAL 2500
 
+// Whether the armies in a skirmish or multiplayer game share the original's number of soldiers, 2400 for 2500 unit slots
+// (Crusader Extreme's 9900 for 10000), or only the unit slots limit them.
+#ifndef OPENSHC_SHARED_ARMY_LIMIT
+#ifdef OPENSHC_EXTREME
+#define OPENSHC_SHARED_ARMY_LIMIT 1
+#else
+#define OPENSHC_SHARED_ARMY_LIMIT (OPENSHC_MAX_UNITS == OPENSHC_MAX_UNITS_ORIGINAL)
+#endif
+#endif
+
+// The units that can stand on one tile. Beyond 2000 the original's setMoveDelayForUnitsOnSameTiles breaks the tile's list
+// of units, which crashes the game or never ends. With more unit slots an army on its way can get there.
+#if OPENSHC_MAX_UNITS == OPENSHC_MAX_UNITS_ORIGINAL                                                                        || (defined(OPENSHC_EXTREME) && OPENSHC_MAP_SIZE == OPENSHC_MAP_SIZE_ORIGINAL)
+#define OPENSHC_UNITS_PER_TILE 2000
+#else
+#define OPENSHC_UNITS_PER_TILE OPENSHC_MAX_UNITS
+#endif
+
 // The tribes, the groups the units move and fight in. The original has one per two unit slots, 1250.
 #ifndef OPENSHC_MAX_TRIBES
 #define OPENSHC_MAX_TRIBES (OPENSHC_MAX_UNITS / 2)
@@ -325,13 +343,13 @@
 #endif
 
 // The version players announce to each other in the lobby, which only starts a game if all are the same. The original's
-// is 2752588; a build whose structures, path planning or AI search differ takes another, as it cannot play with the
-// original.
+// is 2752588; a build whose structures, path planning, AI search or army limit differ takes another, as it cannot play
+// with the original.
 #if OPENSHC_MAP_SIZE == OPENSHC_MAP_SIZE_ORIGINAL && OPENSHC_UNIT_LIMIT_IS_ORIGINAL && OPENSHC_MAX_AREAS == 1000       \
-    && !OPENSHC_FIX_AREA_LAYER && !OPENSHC_CUTS_LONG_PATHS                                                             \
+    && !OPENSHC_FIX_AREA_LAYER && !OPENSHC_CUTS_LONG_PATHS && OPENSHC_SHARED_ARMY_LIMIT                                \
     && OPENSHC_AI_SEARCH_DISTANCE == OPENSHC_AI_SEARCH_DISTANCE_ORIGINAL
 #define OPENSHC_MULTIPLAYER_VERSION 2752588
-#elif defined(OPENSHC_EXTREME) && OPENSHC_MAP_SIZE == OPENSHC_MAP_SIZE_ORIGINAL                                        \
+#elif defined(OPENSHC_EXTREME) && OPENSHC_MAP_SIZE == OPENSHC_MAP_SIZE_ORIGINAL && OPENSHC_SHARED_ARMY_LIMIT           \
     && OPENSHC_AI_SEARCH_DISTANCE == OPENSHC_AI_SEARCH_DISTANCE_ORIGINAL
 #define OPENSHC_MULTIPLAYER_VERSION 2752588
 #else
@@ -340,7 +358,8 @@
                         + OPENSHC_MAX_NOTICED_ENEMIES) * 31u + OPENSHC_MAX_ENTITIES) * 31u + OPENSHC_MAX_BUILDINGS)    \
                       * 31u + OPENSHC_MAX_TREES) * 31u + OPENSHC_MAX_MOATS) * 31u + OPENSHC_MAX_AREAS) * 31u           \
                    + OPENSHC_AI_SEARCH_DISTANCE) * 31u                                                                 \
-                  + OPENSHC_PATH_PLAN_STEPS * 4 + (OPENSHC_FIX_AREA_LAYER) * 2 + (OPENSHC_CUTS_LONG_PATHS))            \
+                  + OPENSHC_PATH_PLAN_STEPS * 4 + (OPENSHC_SHARED_ARMY_LIMIT) * 4 + (OPENSHC_FIX_AREA_LAYER) * 2       \
+                  + (OPENSHC_CUTS_LONG_PATHS))                                                                         \
         & 0x3FFFFFFF))
 #endif
 

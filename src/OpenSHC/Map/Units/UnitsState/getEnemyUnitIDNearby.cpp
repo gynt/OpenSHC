@@ -18,7 +18,7 @@ namespace Map {
             if (_otherUnitID == 0) {
                 return 0;
             }
-            for (int _visited = 0; _visited < 2000; ++_visited) {
+            for (int _visited = 0; _visited < OPENSHC_UNITS_PER_TILE; ++_visited) {
                 if (!this->units[_otherUnitID].dying && !this->units[_otherUnitID].isHidden
                     && this->units[_otherUnitID].moveRelatedFlag != 1) {
                     if (this->units[_otherUnitID].buildingHeight + this->units[_otherUnitID].terrainOrClimbHeight
