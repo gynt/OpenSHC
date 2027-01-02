@@ -50,7 +50,7 @@ namespace UI {
                 if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[conditionIndex] == 1) {
                     int const optionX = x + 158;
                     // "("
-                    DAT_TextManagerObject.renderTextToScreen(S_BRACE_CLOSE_005A2778, optionX, rowY,
+                    DAT_TextManagerObject.renderTextToScreen(S_BRACE_OPEN_005A2778, optionX, rowY,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                     // The option's text offset is read after the "(" (in the call: quick_diff 0.9476 -> 0.8429)
                     int const optionText
@@ -62,14 +62,14 @@ namespace UI {
                                                                  OpenSHC::DE::SHCDE::TEXT_SCENARIO, optionText),
                         optionX, rowY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                     // ")"
-                    DAT_TextManagerObject.renderTextToScreen(S_BRACE_OPEN_005A2774, optionX, rowY,
+                    DAT_TextManagerObject.renderTextToScreen(S_BRACE_CLOSE_005A2774, optionX, rowY,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 }
                 // Kind 2: the condition's lord
                 if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[conditionIndex] == 2) {
                     int const optionX = x + 158;
                     // "("
-                    DAT_TextManagerObject.renderTextToScreen(S_BRACE_CLOSE_005A2778, optionX, rowY,
+                    DAT_TextManagerObject.renderTextToScreen(S_BRACE_OPEN_005A2778, optionX, rowY,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                     int const optionText
                         = DAT_MissionAestheticsDefinedData
@@ -80,7 +80,7 @@ namespace UI {
                                                                  OpenSHC::DE::SHCDE::TEXT_SCENARIO, optionText),
                         optionX, rowY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                     // ")"
-                    DAT_TextManagerObject.renderTextToScreen(S_BRACE_OPEN_005A2774, optionX, rowY,
+                    DAT_TextManagerObject.renderTextToScreen(S_BRACE_CLOSE_005A2774, optionX, rowY,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 }
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(

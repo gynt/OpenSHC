@@ -401,7 +401,7 @@ namespace UI {
                     }
                     if (DAT_GameSynchronyState.finalResults.finalDateOfDeathInMonths[player] != 0) {
                         // "("
-                        DAT_TextManagerObject.renderTextToScreen(S_BRACE_CLOSE_005A2778, iconX + 8, y - 18,
+                        DAT_TextManagerObject.renderTextToScreen(S_BRACE_OPEN_005A2778, iconX + 8, y - 18,
                             OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE, 0);
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 665, iconX + 14, y - 23);
@@ -424,7 +424,7 @@ namespace UI {
                             OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, TRUE, 0);
 #endif
                         // ")"
-                        DAT_TextManagerObject.renderTextToScreen(S_BRACE_OPEN_005A2774, iconX, y - 18,
+                        DAT_TextManagerObject.renderTextToScreen(S_BRACE_CLOSE_005A2774, iconX, y - 18,
                             OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, TRUE, 0);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;

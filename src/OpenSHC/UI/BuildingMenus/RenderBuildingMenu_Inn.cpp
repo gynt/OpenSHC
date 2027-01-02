@@ -83,12 +83,12 @@ namespace UI {
         DAT_TextManagerObject.renderNumberToScreenWithBlend(
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].workingInnsCount,
             DAT_MenuHandlerState.x + 184, DAT_MenuHandlerState.y + 489, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
-        DAT_TextManagerObject.renderTextToScreen(S_BRACE_CLOSE_005A2778, DAT_MenuHandlerState.x + 194,
+        DAT_TextManagerObject.renderTextToScreen(S_BRACE_OPEN_005A2778, DAT_MenuHandlerState.x + 194,
             DAT_MenuHandlerState.y + 489, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         DAT_TextManagerObject.renderNumberToScreenWithBlend(
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].countInns,
             DAT_MenuHandlerState.x + 196, DAT_MenuHandlerState.y + 489, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
-        DAT_TextManagerObject.renderTextToScreen(S_BRACE_OPEN_005A2774, DAT_MenuHandlerState.x + 198,
+        DAT_TextManagerObject.renderTextToScreen(S_BRACE_CLOSE_005A2774, DAT_MenuHandlerState.x + 198,
             DAT_MenuHandlerState.y + 489, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         buildingIDOrAleCoverage = DAT_GameState.computeAleCoverage(DAT_GameSynchronyState.currentPlayerSlotID);
         blendStrength = 0;

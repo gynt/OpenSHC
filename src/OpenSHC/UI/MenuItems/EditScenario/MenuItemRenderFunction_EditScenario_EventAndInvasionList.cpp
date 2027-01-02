@@ -143,7 +143,7 @@ namespace UI {
                     return;
                 }
                 // "("
-                DAT_TextManagerObject.renderTextToScreen(S_BRACE_CLOSE_005A2778, DAT_ButtonX + 340, DAT_ButtonY + 4,
+                DAT_TextManagerObject.renderTextToScreen(S_BRACE_OPEN_005A2778, DAT_ButtonX + 340, DAT_ButtonY + 4,
                     OpenSHC::Text::TTA_LEFT, color, 18, FALSE, 0);
                 // 10 shows no number
                 if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.eventListScrollOffset + row]
@@ -183,8 +183,8 @@ namespace UI {
                 return;
             }
             // ")"
-            DAT_TextManagerObject.renderTextToScreen(
-                S_BRACE_OPEN_005A2774, DAT_ButtonX + 346, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE, 0);
+            DAT_TextManagerObject.renderTextToScreen(S_BRACE_CLOSE_005A2774, DAT_ButtonX + 346, DAT_ButtonY + 4,
+                OpenSHC::Text::TTA_LEFT, color, 18, TRUE, 0);
         }
 
     }

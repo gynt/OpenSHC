@@ -256,7 +256,7 @@ namespace UI {
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + column, y, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                         // ")"
-                        DAT_TextManagerObject.renderTextToScreen(S_BRACE_OPEN_005A2774,
+                        DAT_TextManagerObject.renderTextToScreen(S_BRACE_CLOSE_005A2774,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + column, y, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                         break;
@@ -296,7 +296,7 @@ namespace UI {
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + stockColumn, y, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                         // ")"
-                        DAT_TextManagerObject.renderTextToScreen(S_BRACE_OPEN_005A2774,
+                        DAT_TextManagerObject.renderTextToScreen(S_BRACE_CLOSE_005A2774,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + stockColumn, y, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                         break;

@@ -107,7 +107,7 @@ namespace Rendering {
     // Match-driven: with a constant of this file the operands of the hit point bars' additions keep the original's
     // order (they turn around with the literal itself). The compiler keeps the unused constant; it goes
     // where _bad_alloc_Message does (pch.h) and moves nothing.
-    __declspec(allocate(UNUSED_CONSTANTS_SECTION)) static char const* const braceClose = S_BRACE_CLOSE_005A2778;
+    __declspec(allocate(UNUSED_CONSTANTS_SECTION)) static char const* const braceOpen = S_BRACE_OPEN_005A2778;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004E8CF0
     void ViewportRenderState::renderMap()
@@ -2546,7 +2546,7 @@ namespace Rendering {
                 DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 // "("
                 DAT_TextManagerObject.renderInGameTextWithShadow(
-                    braceClose, iconX, iconY, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18, FALSE, 0);
+                    braceOpen, iconX, iconY, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18, FALSE, 0);
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                     DAT_TextManagerObject.renderNumberWithShadow(
                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
@@ -2571,7 +2571,7 @@ namespace Rendering {
                 DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 // "("
                 DAT_TextManagerObject.renderInGameTextWithShadow(
-                    braceClose, iconX, iconY, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18, FALSE, 0);
+                    braceOpen, iconX, iconY, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18, FALSE, 0);
                 DAT_TextManagerObject.renderNumberWithShadow(
                     (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .currentResources[OpenSHC::Game::Resources::RT_WOOD]
@@ -2582,7 +2582,7 @@ namespace Rendering {
                 goto clearFloaters;
             }
             // ")"
-            DAT_TextManagerObject.renderInGameTextWithShadow(S_BRACE_OPEN_005A2774, iconX, iconY,
+            DAT_TextManagerObject.renderInGameTextWithShadow(S_BRACE_CLOSE_005A2774, iconX, iconY,
                 OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
             DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
         }
