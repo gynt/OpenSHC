@@ -6,6 +6,7 @@
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/COL_BLUE.hpp"
@@ -33,34 +34,34 @@ namespace Map {
         int const x1 = x + 2;
         if (this->DAT_DebugDataMapDataDisplayType == 0) {
             DAT_TextManagerObject.renderTextToScreen(
-                "Connect ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
+                S_CONNECT_005ABBCC, x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 1) {
             DAT_TextManagerObject.renderTextToScreen(
-                "Chimps  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
+                S_CHIMPS_005ABBC0, x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 2) {
             DAT_TextManagerObject.renderTextToScreen(
-                "Farmland   ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
+                S_FARMLAND_005ABBB4, x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 3) {
             DAT_TextManagerObject.renderTextToScreen(
-                "Humans  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
+                S_HUMANS_005ABBA8, x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 4) {
             DAT_TextManagerObject.renderTextToScreen(
-                "Mankind  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
+                S_MANKIND_005ABB9C, x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 5) {
             DAT_TextManagerObject.renderTextToScreen(
-                "Deer  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
+                S_DEER_005ABB94, x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 6) {
             DAT_TextManagerObject.renderTextToScreen(
-                "Route  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
+                S_ROUTE_005ABB8C, x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 7) {
             DAT_TextManagerObject.renderTextToScreen(
-                "Panic  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
+                S_PANIC_005ABB84, x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 8) {
             DAT_TextManagerObject.renderTextToScreen(
-                "Siege  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
+                S_SIEGE_005ABB7C, x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 9) {
             DAT_TextManagerObject.renderTextToScreen(
-                "Slink  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
+                S_SLINK_005ABB74, x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         }
         // render the squares
         for (int line = 0; line < 41; line++) {

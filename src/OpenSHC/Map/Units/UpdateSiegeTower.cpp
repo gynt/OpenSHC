@@ -16,6 +16,7 @@
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Map/UnitsConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_AttackInfoDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -442,7 +443,7 @@ namespace Map {
                 if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
                     || DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]
                         != DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]) {
-                    DAT_SFXState.playWAVSFX("General_Warning5.wav");
+                    DAT_SFXState.playWAVSFX(S_GENERAL_WARNING5_WAV_005ABDF8);
                 }
                 TIME_LastSiegeTowerWarningMoment = timeGetTime();
             }

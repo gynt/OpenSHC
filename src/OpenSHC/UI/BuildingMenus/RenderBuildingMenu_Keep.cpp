@@ -19,6 +19,7 @@
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GMImageHeaders.hpp"
@@ -124,8 +125,8 @@ namespace UI {
             DAT_TextManagerObject.currentXOffset
                 += DAT_GMImageHeaders.imh[GMFirstPictureIndex[OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2] + 126]
                        .width;
-            DAT_TextManagerObject.renderTextToScreen(" = ", DAT_MenuHandlerState.x + 320, DAT_MenuHandlerState.y + 483,
-                OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
+            DAT_TextManagerObject.renderTextToScreen(S_EQUALS_005A276C, DAT_MenuHandlerState.x + 320,
+                DAT_MenuHandlerState.y + 483, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
             int const incomeY = DAT_MenuHandlerState.y + 483;
             int const incomeX = DAT_MenuHandlerState.x + 330;
             int const income = DAT_GameState.getNumberToDisplayPlayerTaxIncome(playerID,
@@ -147,8 +148,8 @@ namespace UI {
             DAT_TextManagerObject.currentXOffset
                 += DAT_GMImageHeaders.imh[GMFirstPictureIndex[OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2] + 126]
                        .width;
-            DAT_TextManagerObject.renderTextToScreen(" = ", DAT_MenuHandlerState.x + 320, DAT_MenuHandlerState.y + 483,
-                OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
+            DAT_TextManagerObject.renderTextToScreen(S_EQUALS_005A276C, DAT_MenuHandlerState.x + 320,
+                DAT_MenuHandlerState.y + 483, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
             int const bribeY = DAT_MenuHandlerState.y + 483;
             int const bribeX = DAT_MenuHandlerState.x + 330;
             int const bribe = -DAT_GameState.getNumberToDisplayBribeIncome(playerID,

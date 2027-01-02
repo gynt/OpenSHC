@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Enums/AttackWaveState.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_AttackInfoDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -61,7 +62,7 @@ namespace Map {
                     /*
                       "we are the macemen"
                      */
-                    DAT_SFXState.playWAVSFX("Mace_s4.wav");
+                    DAT_SFXState.playWAVSFX(S_MACE_S4_WAV_005ABB68);
                 }
             }
         }

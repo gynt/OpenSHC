@@ -11,6 +11,7 @@
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -82,13 +83,13 @@ namespace UI {
         DAT_TextManagerObject.renderNumberToScreenWithBlend(
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].workingInnsCount,
             DAT_MenuHandlerState.x + 184, DAT_MenuHandlerState.y + 489, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
-        DAT_TextManagerObject.renderTextToScreen(
-            "(", DAT_MenuHandlerState.x + 194, DAT_MenuHandlerState.y + 489, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
+        DAT_TextManagerObject.renderTextToScreen(S_BRACE_CLOSE_005A2778, DAT_MenuHandlerState.x + 194,
+            DAT_MenuHandlerState.y + 489, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         DAT_TextManagerObject.renderNumberToScreenWithBlend(
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].countInns,
             DAT_MenuHandlerState.x + 196, DAT_MenuHandlerState.y + 489, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
-        DAT_TextManagerObject.renderTextToScreen(
-            ")", DAT_MenuHandlerState.x + 198, DAT_MenuHandlerState.y + 489, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
+        DAT_TextManagerObject.renderTextToScreen(S_BRACE_OPEN_005A2774, DAT_MenuHandlerState.x + 198,
+            DAT_MenuHandlerState.y + 489, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         buildingIDOrAleCoverage = DAT_GameState.computeAleCoverage(DAT_GameSynchronyState.currentPlayerSlotID);
         blendStrength = 0;
         keepOffsetX = FALSE;
@@ -103,8 +104,8 @@ namespace UI {
             yOrBonus, alignment, color, fontSizeOrBlendStrength, keepOffsetX, blendStrength);
         DAT_TextManagerObject.renderNumberToScreenWithBlend(buildingIDOrAleCoverage, DAT_MenuHandlerState.x + 184,
             DAT_MenuHandlerState.y + 507, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
-        DAT_TextManagerObject.renderTextToScreen(
-            "%", DAT_MenuHandlerState.x + 186, DAT_MenuHandlerState.y + 507, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
+        DAT_TextManagerObject.renderTextToScreen(S_PERCENTAGE_005A2770, DAT_MenuHandlerState.x + 186,
+            DAT_MenuHandlerState.y + 507, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         if (buildingIDOrAleCoverage < 25) {
             yOrBonus = 0;
         } else if (buildingIDOrAleCoverage < 50) {
@@ -154,8 +155,8 @@ namespace UI {
             yOrBonus, alignment, color, fontSizeOrBlendStrength, keepOffsetX, blendStrength);
         DAT_TextManagerObject.renderNumberToScreenWithBlend(buildingIDOrAleCoverage, DAT_MenuHandlerState.x + 184,
             DAT_MenuHandlerState.y + 525, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
-        DAT_TextManagerObject.renderTextToScreen(
-            "%", DAT_MenuHandlerState.x + 186, DAT_MenuHandlerState.y + 525, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
+        DAT_TextManagerObject.renderTextToScreen(S_PERCENTAGE_005A2770, DAT_MenuHandlerState.x + 186,
+            DAT_MenuHandlerState.y + 525, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
     }
 
 }

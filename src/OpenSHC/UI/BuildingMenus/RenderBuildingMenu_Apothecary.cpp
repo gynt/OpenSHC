@@ -5,6 +5,7 @@
 #include "OpenSHC/Rendering/Colors/BGR24.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -52,8 +53,8 @@ namespace UI {
         }
         DAT_TextManagerObject.renderNumberToScreenWithBlend(yOrHealerCount * 20, DAT_MenuHandlerState.x + 183,
             DAT_MenuHandlerState.y + 515, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
-        DAT_TextManagerObject.renderTextToScreen(
-            "%", DAT_MenuHandlerState.x + 183, DAT_MenuHandlerState.y + 515, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
+        DAT_TextManagerObject.renderTextToScreen(S_PERCENTAGE_005A2770, DAT_MenuHandlerState.x + 183,
+            DAT_MenuHandlerState.y + 515, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
     }
 
 }

@@ -928,16 +928,16 @@ namespace Map {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumberHasJustIncremented != FALSE
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber == 16) {
                 if (owner == DAT_GameSynchronyState.currentPlayerSlotID) {
-                    DAT_SFXState.playWAVSFX("general_warning1.wav");
+                    DAT_SFXState.playWAVSFX(S_GENERAL_WARNING1_WAV_005ABEB8);
                 } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].lastEncounteredEnemyPlayerID
                     == DAT_GameSynchronyState.currentPlayerSlotID) {
                     int victorySpeech = SEC_RNG.currentNumber1 % 3;
                     if (victorySpeech == 0) {
-                        DAT_SFXState.playWAVSFX("general_victory3.wav");
+                        DAT_SFXState.playWAVSFX(S_GENERAL_VICTORY3_WAV_005ABEA0);
                     } else if (victorySpeech == 1) {
-                        DAT_SFXState.playWAVSFX("general_victory4.wav");
+                        DAT_SFXState.playWAVSFX(S_GENERAL_VICTORY4_WAV_005ABE88);
                     } else if (victorySpeech == 2) {
-                        DAT_SFXState.playWAVSFX("general_victory5.wav");
+                        DAT_SFXState.playWAVSFX(S_GENERAL_VICTORY5_WAV_005ABE70);
                     }
                 }
             }

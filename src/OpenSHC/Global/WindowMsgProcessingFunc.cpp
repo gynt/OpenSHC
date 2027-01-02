@@ -41,6 +41,7 @@
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/AlphaAndButtonSurfaceObj.hpp"
 #include "OpenSHC/Globals/DAT_00df5538.hpp"
@@ -751,14 +752,14 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                         /*
                           "Game paused"
                          */
-                        DAT_SFXState.playWAVSFX("game_paused.wav");
+                        DAT_SFXState.playWAVSFX(S_GAME_PAUSED_WAV_005A77FC);
                     }
                 } else {
                     if (DAT_GameCore.genieVoiceActive) {
                         /*
                           "Game running"
                          */
-                        DAT_SFXState.playWAVSFX("game_running.wav");
+                        DAT_SFXState.playWAVSFX(S_GAME_RUNNING_WAV_005A77E8);
                     }
                 }
             }

@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/MapPropertiesStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Map/Units/UnitTypeInt.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
@@ -209,10 +210,10 @@ namespace Map {
         }
         switch (this->invasionEventContent.crusaderArabian) {
         case 0:
-            DAT_VideoBikQueue.playEventVideoBik("", "sultan_nervous.bik", "infidel_attack.wav");
+            DAT_VideoBikQueue.playEventVideoBik("", S_SULTAN_NERVOUS_BIK_005A79D4, S_INFIDEL_ATTACK_WAV_005AA808);
             break;
         case 1:
-            DAT_VideoBikQueue.playEventVideoBik("", "good_soldier_nervous.bik", "arabian_attack.wav");
+            DAT_VideoBikQueue.playEventVideoBik("", S_GOOD_SOLDIER_NERVOUS_BIK_005AA81C, S_ARABIAN_ATTACK_WAV_005AA838);
             break;
         }
         this->eventsCount = 0;

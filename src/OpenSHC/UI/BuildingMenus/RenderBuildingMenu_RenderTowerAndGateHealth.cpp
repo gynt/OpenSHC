@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Buildings/Building.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/COL_LIME.hpp"
@@ -48,7 +49,7 @@ namespace UI {
                 innerLeft, innerTop, (percent >> 1) + left, innerBottom, healthColor.shortValue);
         }
         char text[16];
-        OpenSHC::OS::_sprintf(text, "%d/%d", (int)DAT_BuildingsState.buildings[id].currentHealth,
+        OpenSHC::OS::_sprintf(text, S_PERC_D_SLASH_PERC_D_005A2780, (int)DAT_BuildingsState.buildings[id].currentHealth,
             (int)DAT_BuildingsState.buildings[id].maxHealth);
         DAT_TextManagerObject.renderTextToScreen(text, DAT_MenuHandlerState.x + 495, DAT_MenuHandlerState.y + 482,
             OpenSHC::Text::TTA_CENTER, 0, 18, FALSE, 0);

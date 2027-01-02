@@ -16,6 +16,7 @@
 #include "OpenSHC/Text/GameLanguage.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/BOOLEnum_00ed313c.hpp"
 #include "OpenSHC/Globals/DAT_CurrentlyRenderedSpriteID.hpp"
@@ -57,7 +58,7 @@ namespace UI {
             if (DWORD_00ed311c != 0 && timeGetTime() - DWORD_00ed311c > 1000) {
                 DWORD_00ed311c = 0;
                 // "Afraid?"
-                DAT_SFXState.playWAVSFX("ri_kick_player_01.wav");
+                DAT_SFXState.playWAVSFX(S_RI_KICK_PLAYER_01_WAV_005A8B50);
             }
             int frame = (now - DWORD_00ed3138) / 50;
             if (frame > 15) {
@@ -185,7 +186,7 @@ namespace UI {
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_GameCore.skirmishTrailProgress + 1,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 10, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);
-                DAT_TextManagerObject.renderTextToScreen(".", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 11,
+                DAT_TextManagerObject.renderTextToScreen(S___005AB5D4, DAT_WindowAndDirectDraw.mainMenuBorderWidth + 11,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
                     Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
                 int const nameY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16;
@@ -230,7 +231,7 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
-                    DAT_TextManagerObject.renderTextToScreen(" n. Chr.",
+                    DAT_TextManagerObject.renderTextToScreen(S_N__CHR__005AB5D8,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 17,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
@@ -252,7 +253,7 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
-                    DAT_TextManagerObject.renderTextToScreen(" n. Chr.",
+                    DAT_TextManagerObject.renderTextToScreen(S_N__CHR__005AB5D8,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 700,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
@@ -337,7 +338,7 @@ namespace UI {
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_GameCore.warchestTrailProgress + 51,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 10, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);
-                DAT_TextManagerObject.renderTextToScreen(".", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 11,
+                DAT_TextManagerObject.renderTextToScreen(S___005AB5D4, DAT_WindowAndDirectDraw.mainMenuBorderWidth + 11,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
                     Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
                 DAT_TextManagerObject.renderTextToScreen(
@@ -381,7 +382,7 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
-                    DAT_TextManagerObject.renderTextToScreen(" n. Chr.",
+                    DAT_TextManagerObject.renderTextToScreen(S_N__CHR__005AB5D8,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 17,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
@@ -403,7 +404,7 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
-                    DAT_TextManagerObject.renderTextToScreen(" n. Chr.",
+                    DAT_TextManagerObject.renderTextToScreen(S_N__CHR__005AB5D8,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 700,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
@@ -488,7 +489,7 @@ namespace UI {
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_GameCore.extremeTrailProgress + 1,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 10, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);
-                DAT_TextManagerObject.renderTextToScreen(".", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 11,
+                DAT_TextManagerObject.renderTextToScreen(S___005AB5D4, DAT_WindowAndDirectDraw.mainMenuBorderWidth + 11,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
                     Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
                 DAT_TextManagerObject.renderTextToScreen(
@@ -532,7 +533,7 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
-                    DAT_TextManagerObject.renderTextToScreen(" n. Chr.",
+                    DAT_TextManagerObject.renderTextToScreen(S_N__CHR__005AB5D8,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 17,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
@@ -554,7 +555,7 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
-                    DAT_TextManagerObject.renderTextToScreen(" n. Chr.",
+                    DAT_TextManagerObject.renderTextToScreen(S_N__CHR__005AB5D8,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 700,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
